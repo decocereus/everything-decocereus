@@ -26,7 +26,7 @@ const jsonLd = ({ amount, now }: AuditPrice) => ({
     {
       "@type": "ProfessionalService",
       areaServed: ["US", "GB"],
-      description: withPrice(SITE.description, now),
+      description: SITE.description,
       email: SITE.email,
       founder: {
         "@type": "Person",
