@@ -168,13 +168,12 @@ Both figures use the anatomy kit copied verbatim into `src/components/iso/` (exc
 
 ## Share images
 
-`src/app/opengraph-image.tsx` renders the 1200×630 card at build time with `next/og`, using Geist from the `geist` package. `twitter-image.tsx` reuses it. The card has one job: someone who gets the link should know what this is from the thumbnail alone. It matches the hero:
+Two 1200×630 cards, rendered at build time with `next/og` and Geist from the `geist` package. Shared size, colors, font and clock loading live in `src/lib/share-image.ts`. Each platform reads one image tag and takes the first image, so there is one card per tag rather than several sizes.
 
-- Paper ground, the headline at 100px on the left and the first four chores struck through in orange beneath it.
-- On the right, the raster clock `src/assets/clock.png` (made with GPT-6.2 Sol, keyed to transparency). It is only used here; the site uses the anatomy clock.
-- One 22px line in ink soft along the bottom left: `SITE.ogTagline` and the domain ("Fixed-price AI audit · agents.decocereus.com"). Without it, a preview in Slack or LinkedIn never says the card is about AI. No price, no wordmark, no pill.
+- `src/app/opengraph-image.tsx` (`og:image`: Slack, LinkedIn, WhatsApp, iMessage, Discord). These show the page title (`SITE.shareTitle`) beside or under the image, so the card carries no headline. The raster clock `src/assets/clock.png` (made with GPT-6.2 Sol, keyed to transparency) sits inside the middle 630×630 square, because Slack and WhatsApp crop to that square. The wordmark sits bottom left, outside the square, so a crop drops it whole. Nothing may straddle the square's edge.
+- `src/app/twitter-image.tsx` (`twitter:image`: X). X shows no title under the image, so this card matches the hero: the headline at 100px on the left, the first four chores struck through in orange, the clock on the right, and one 22px line along the bottom left (`SITE.ogTagline` and the domain). It reads `HERO.headline` and `HERO.chores`, so a copy change updates the card and its alt text. Keep every line legible when the card is shrunk to 400px wide.
 
-It reads `HERO.headline` and `HERO.chores`, so a copy change updates the card and its alt text. Keep every line legible when the card is shrunk to 400px wide.
+No price on either card.
 
 ## Motion
 
