@@ -70,7 +70,7 @@ export const PORTFOLIO_BIO = [
         text: "anime",
       },
       {
-        text: " fill most of the gaps; gadgets fill most of the desk.",
+        text: " fill most of the gaps. Gadgets fill most of the desk.",
       },
     ],
   },
@@ -252,11 +252,11 @@ export const PORTFOLIO_WORK = [
           title: "The problem",
         },
         {
-          body: "I proposed moving third-party coordination behind a dedicated backend boundary, designed the layer, and built its first implementation. That gave the frontend one API for trading workflows while the backend coordinated the work between services.",
+          body: "I proposed moving third-party coordination into a dedicated backend layer, designed it, and built the first version. That gave the frontend one API for trading workflows while the backend coordinated the work between services.",
           title: "The decision",
         },
         {
-          body: "I lead the backend work and build it with the team. My ongoing work covers trading workflows, live market connections, recovery, and tools that help us understand interrupted operations. Testing and user feedback feed back into how those workflows behave.",
+          body: "I lead the backend work and build it with the team. My ongoing work covers trading workflows, live market connections, recovery, and tools that help us understand interrupted operations. Testing and user feedback shape how those workflows behave.",
           title: "What I own today",
         },
       ],
@@ -265,7 +265,7 @@ export const PORTFOLIO_WORK = [
     name: "ShieldTX",
     scope: "Backend systems",
     summary:
-      "Private trading on Hyperliquid. My work focuses on coordinating services and recovering interrupted trades, with tools to understand what happened and what needs attention.",
+      "Private trading on Hyperliquid. I coordinate the services behind each trade and recover interrupted ones. I build tools that show what happened and what needs attention.",
   },
   {
     caseStudy: {
@@ -274,11 +274,11 @@ export const PORTFOLIO_WORK = [
       linkLabel: "Explore Nexus Elements",
       sections: [
         {
-          body: "Applications needed to bring balances across chains into one flow. I built the initial SDK and UI, but packaging them together limited how teams could customize the interface and added unnecessary package weight.",
+          body: "Applications needed to bring balances across chains into one flow. I built the initial SDK and UI, but bundling them together limited how teams could customize the interface and made the package heavier than it needed to be.",
           title: "The problem",
         },
         {
-          body: "I separated the headless SDK from the UI and rebuilt the interface as shadcn components installed through a registry. The SDK handled the transaction logic; integration teams could edit the UI source in their own projects.",
+          body: "I separated the headless SDK from the UI and rebuilt the interface as shadcn components installed through a registry. The SDK handled the transaction logic. Integration teams could edit the UI source in their own projects.",
           title: "The decision",
         },
         {
@@ -307,13 +307,13 @@ export const PORTFOLIO_WORK = [
     scope: "macOS app",
     sourceHref: "https://github.com/decocereus/dex-notch",
     summary:
-      "A native macOS companion for T3 Code that shows agent activity and context usage around the notch. It is still in active development.",
+      "A native macOS companion for T3 Code that shows agent activity and context usage around the notch. Still in active development.",
   },
 ] as const;
 
 export const PORTFOLIO_CODEX = {
   description:
-    "AI is part of how I build. I use agents to explore ideas, write code, and review changes so I can move quickly from idea to working software.",
+    "AI is part of how I build. I use agents to explore ideas, write code, and review changes so I can get from idea to working software fast.",
   title: "Working with agents",
 } as const;
 
