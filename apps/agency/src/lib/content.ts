@@ -79,7 +79,7 @@ export const OFFER = {
   deliverables: [
     {
       detail:
-        "A kickoff, then 3-5 short calls with the people who do the work. I learn how the work actually runs, not how it is written down.",
+        "A kickoff, then 3-5 short calls with the people who do the work. I learn how the work actually runs, not how it's written down.",
       id: "calls",
       title: "Calls with your team",
     },
@@ -91,7 +91,7 @@ export const OFFER = {
     },
     {
       detail:
-        "Every opportunity labeled Adopt, Automate, or Build, ranked by what it gives back, plus the work that only looks automatable and isn't worth it.",
+        "Every opportunity labeled Adopt, Automate, or Build, ranked by what it gives back. Plus the work that only looks automatable and isn't worth it.",
       id: "ranked",
       title: "A ranked list",
     },
@@ -141,7 +141,7 @@ export const OFFER = {
 
 /** `{price}` is filled with the audit price from `getAuditPrice()`. */
 export const PROCESS = {
-  heading: "Four steps. The call is free, and you decide after each one.",
+  heading: "Four steps. The call is free. You decide after each one.",
   label: "Process",
   leaveLabel: "You leave with",
   more: {
@@ -204,7 +204,7 @@ export const FAQ = {
   items: [
     {
       answer:
-        "You walk me through how the work runs. I ask where the hours go and which tools you use. You leave with a yes or a not yet, and the reason.",
+        "You walk me through how the work runs. I ask where the hours go and which tools you use. You leave with a yes or a not yet, and why.",
       question: "What happens on the call?",
     },
     {
@@ -214,12 +214,12 @@ export const FAQ = {
     },
     {
       answer:
-        "Then you can skip the audit. I quote a fixed price for the build after a short call.",
+        "Then skip the audit. I quote a fixed price for the build after a short call.",
       question: "What if we already know what to build?",
     },
     {
       answer:
-        "About 4-6 hours over 7-10 days: a kickoff, a few short calls, and the walkthrough.",
+        "About 4-6 hours over 7-10 days: a kickoff, a few short calls, and the walkthrough. Between calls, we stay in touch over email, Slack or Discord.",
       question: "How much of our time does it take?",
     },
     {
@@ -237,7 +237,7 @@ export const FAQ = {
     },
     {
       answer:
-        "30 days of support for small fixes. After that, an optional monthly retainer.",
+        "30 days of support for small fixes. Then an optional monthly retainer.",
       question: "What happens after the build?",
     },
   ],
