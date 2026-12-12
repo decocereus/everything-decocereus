@@ -6,8 +6,8 @@ personal portfolio.
 ![Decocereus portfolio preview](./public/opengraph-image.png)
 
 The site is a compact, responsive profile with interactive link previews, a
-music player, a GitHub contribution graph, a privacy-safe view of Codex
-activity, and a downloadable résumé.
+music player, notes on current projects, agent usage, a GitHub contribution
+graph, and a downloadable résumé.
 
 ## Stack
 
@@ -49,16 +49,20 @@ section shows an unavailable message and a profile link. The parser reads GitHub
 public HTML calendar, not a versioned API; changes to that markup may require an
 update. Only publicly visible contribution activity is included.
 
-Codex activity is
-loaded hourly from a public aggregate and similarly falls back to
-[`src/lib/codex-usage-snapshot.json`](./src/lib/codex-usage-snapshot.json).
-The aggregate contains counts and token totals only—never prompts, titles, or
-file paths.
+"On my desk" and "Agent usage" come from one public JSON file on Vercel Blob,
+cached for an hour. A scheduled T3 Code agent refreshes it daily by following
+[`automation/README.md`](./automation/README.md). Only the projects in
+[`automation/projects.json`](./automation/projects.json) can appear. Usage covers
+every provider T3 Code tracks on this Mac over the last 90 days, and the file
+holds totals only. If it cannot be loaded, the page uses
+[`src/lib/portfolio-feed-fallback.json`](./src/lib/portfolio-feed-fallback.json).
 
-The local exporter can be checked independently from this directory with:
+Publishing needs T3 Code running and `BLOB_READ_WRITE_TOKEN` in the main
+checkout's `apps/portfolio/.env.local`. Run
+the tests with:
 
 ```bash
-python3 scripts/export-codex-usage.py --self-test
+node --test scripts/test-*.mjs
 ```
 
 ## Checks
@@ -84,8 +88,8 @@ src/app/          App Router pages, metadata, and global styles
 src/components/   Portfolio sections and interactions
 src/lib/          Content, types, and shared utilities
 public/           Static images and assets
-scripts/          Privacy-safe Codex activity export and publishing tools
-ops/              Local scheduling configuration
+scripts/          Portfolio feed publisher and tests
+automation/       Instructions and approved projects for the scheduled agent
 ```
 
 Read [AGENTS.md](./AGENTS.md) before making structural or design changes.

@@ -1,11 +1,13 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import type { CodexUsage } from "@/lib/codex-usage.ts";
 import { PORTFOLIO_WORK } from "@/lib/constants.ts";
 import type { GitHubContributions } from "@/lib/github-contributions.ts";
-import { CodexActivity } from "./codex-activity.tsx";
+import type { PortfolioFeed } from "@/lib/portfolio-feed.ts";
+import { AgentUsage } from "./agent-usage.tsx";
+import { DeskStrip } from "./desk-strip.tsx";
 import { GitHubContributionGraph } from "./github-contributions.tsx";
 import { MusicPlayerProvider } from "./music-player.tsx";
 import styles from "./portfolio.module.css";
@@ -18,11 +20,11 @@ import {
 } from "./portfolio-shell.tsx";
 
 export function Portfolio({
-  codexUsage,
   contributions,
+  feed,
 }: {
-  codexUsage: CodexUsage;
   contributions: GitHubContributions | null;
+  feed: PortfolioFeed;
 }) {
   const [theme, setTheme] = useState<"dark" | "light">("light");
 
@@ -50,6 +52,7 @@ export function Portfolio({
           }
           theme={theme}
         />
+        <DeskStrip projects={feed.projects} updatedAt={feed.updatedAt} />
         <section aria-labelledby="work-title" className={sharedStyles.section}>
           <div className={styles.workHeading}>
             <h2 id="work-title">Selected work</h2>
@@ -62,14 +65,29 @@ export function Portfolio({
             {PORTFOLIO_WORK.map((project) => (
               <li key={project.name}>
                 <article>
-                  <h3>
-                    <Link href={project.href} rel="noreferrer" target="_blank">
-                      <span>{project.name}</span>
-                      <span aria-hidden="true" className={styles.arrow}>
-                        ↗
-                      </span>
-                    </Link>
-                  </h3>
+                  <div className={styles.workTitle}>
+                    <h3>
+                      <Link
+                        href={project.href}
+                        rel="noreferrer"
+                        target="_blank"
+                      >
+                        <span>{project.name}</span>
+                        <span aria-hidden="true" className={styles.arrow}>
+                          ↗
+                        </span>
+                      </Link>
+                    </h3>
+                    {"image" in project ? (
+                      <Image
+                        alt={project.image.alt}
+                        className={styles.workGlimpse}
+                        height={62}
+                        src={project.image.src}
+                        width={118}
+                      />
+                    ) : null}
+                  </div>
                   <div className={styles.workDetails}>
                     <p className={styles.workScope}>{project.scope}</p>
                     <p>
@@ -126,7 +144,7 @@ export function Portfolio({
             ))}
           </ol>
         </section>
-        <CodexActivity usage={codexUsage} />
+        <AgentUsage usage={feed.usage} />
         <GitHubContributionGraph contributions={contributions} />
         <AnagramStory theme={theme} />
       </PortfolioShell>

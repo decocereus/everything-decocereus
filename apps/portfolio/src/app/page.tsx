@@ -1,7 +1,7 @@
 import { Portfolio } from "@/components/portfolio/portfolio.tsx";
-import { getCodexUsage } from "@/lib/codex-usage.ts";
 import { PORTFOLIO_CONTACT } from "@/lib/constants.ts";
 import { getGithubContributions } from "@/lib/github-contributions.ts";
+import { getPortfolioFeed } from "@/lib/portfolio-feed.ts";
 import { SITE } from "@/lib/site.ts";
 
 const personId = `${SITE.url}/#person`;
@@ -35,16 +35,16 @@ const structuredData = {
 };
 
 export default async function Home() {
-  const [codexUsage, contributions] = await Promise.all([
-    getCodexUsage(),
+  const [contributions, feed] = await Promise.all([
     getGithubContributions(),
+    getPortfolioFeed(),
   ]);
   return (
     <>
       <script type="application/ld+json">
         {JSON.stringify(structuredData).replace(/</g, "\\u003c")}
       </script>
-      <Portfolio codexUsage={codexUsage} contributions={contributions} />
+      <Portfolio contributions={contributions} feed={feed} />
     </>
   );
 }
