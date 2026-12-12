@@ -15,6 +15,7 @@ export const LINKS = [
   { href: "https://www.decocereus.com", label: "Portfolio" },
   { href: "https://github.com/decocereus", label: "GitHub" },
   { href: "https://www.linkedin.com/in/amartyasingh07/", label: "LinkedIn" },
+  { href: SITE.x.url, label: "Twitter" },
 ] as const;
 
 export const NAV = [

@@ -1,6 +1,6 @@
 import { Tabs } from "@base-ui/react/tabs";
 import { Artwork } from "@/components/artwork.tsx";
-import { BookLink, Brand } from "@/components/brand.tsx";
+import { BookLink } from "@/components/brand.tsx";
 import { Examples } from "@/components/examples.tsx";
 import { Experience } from "@/components/experience.tsx";
 import { Header } from "@/components/header.tsx";
@@ -246,14 +246,6 @@ export default function Home() {
           </div>
         </section>
       </main>
-      <footer>
-        <div className="wrap">
-          <Brand />
-          <a href={SITE.x.url} rel="noopener" target="_blank">
-            {SITE.x.handle} ↗
-          </a>
-        </div>
-      </footer>
     </>
   );
 }
