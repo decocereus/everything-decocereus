@@ -142,12 +142,14 @@ function About() {
             <div className="links">
               {LINKS.map((link) => (
                 <a
+                  aria-label={link.icon === "x" ? "Twitter (X)" : undefined}
                   href={link.href}
                   key={link.href}
                   rel="noopener"
                   target="_blank"
                 >
-                  {link.label} ↗
+                  <Artwork name={link.icon} />
+                  <span>{link.label}</span>
                 </a>
               ))}
             </div>

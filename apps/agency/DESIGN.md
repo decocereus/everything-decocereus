@@ -29,7 +29,7 @@ The hero opens on a shop owner, two teammates, a creator and a freelancer. Each 
 ## Layout and illustration
 
 - Cream type on cobalt carries the story. The orange stroke underlines one phrase per heading. Use navy on warm paper for the practical sections. Keep orange for emphasis and focus rings.
-- The header keeps booking and direct links to examples, About, process and FAQ available throughout. A skip link goes straight to the examples.
+- The sticky header keeps booking visible. At 820px and below, it shrinks from 54px to 48px and moves the four section links into a menu. A skip link goes straight to the examples.
 - Use the same characters in the scene and business tabs. Keep dark outlines, halftone shadows and the small machines consistent across drawings. The “d” mark with an orange dot also identifies the site in browser tabs.
 - The four example panels and FAQ answers share grid cells. Keep inactive panels mounted and inert so the tallest panel reserves space. Include an exception in every example and a text explanation of what happens.
 - Use Geist Mono for figures and timing labels.

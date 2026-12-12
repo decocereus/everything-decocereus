@@ -11,7 +11,11 @@ type Drawing =
   | "creator"
   | "artist"
   | "consultant"
-  | "cup";
+  | "cup"
+  | "portfolio"
+  | "github"
+  | "linkedin"
+  | "x";
 
 /** Keep the SVG groups in the document for CSS animation without hydrating individual paths. */
 export function Artwork({ name }: Readonly<{ name: Drawing }>) {
