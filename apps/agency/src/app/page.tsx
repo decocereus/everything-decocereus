@@ -4,7 +4,6 @@ import { BookLink, Brand } from "@/components/brand.tsx";
 import { Examples } from "@/components/examples.tsx";
 import { Experience } from "@/components/experience.tsx";
 import { Header } from "@/components/header.tsx";
-import { OrderDemo } from "@/components/order-demo.tsx";
 import { CHAPTERS, FAQ, STEPS } from "@/lib/content.ts";
 import { LINKS, SITE } from "@/lib/site.ts";
 
@@ -52,14 +51,14 @@ const jsonLd = {
 
 function Story() {
   return (
-    <div className="stage" data-cleared="false" data-stage="0">
+    <div className="stage" data-stage="0">
       <div className="intro">
         {CHAPTERS.map((chapter, index) => {
           const Title = index === 0 ? "h1" : "h2";
           return (
             <div
               aria-hidden={index !== 0}
-              data-weight={chapter.weight}
+              data-beats={chapter.beats.join(" ")}
               key={chapter.heading}
             >
               <Title>
@@ -87,7 +86,7 @@ function Process() {
   return (
     <section className="work section" id="process">
       <div className="wrap work-grid">
-        <div className="machine-copy">
+        <div>
           <h2>
             From the first call to <em>handover.</em>
           </h2>
@@ -225,11 +224,8 @@ export default function Home() {
       <Header />
       <main id="start">
         <Experience examples={<Examples />} story={<Story />} />
-        <OrderDemo>
-          <Artwork name="order" />
-        </OrderDemo>
-        <Process />
         <About />
+        <Process />
         <Questions />
         <section className="closing">
           <div className="wrap">

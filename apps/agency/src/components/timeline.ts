@@ -12,23 +12,24 @@ export function storyLength(height: number) {
   return Math.round(SCROLL_DISTANCE * clamp(height, 520, 1150));
 }
 
-export function createTimeline(weights: number[]) {
-  const total = weights.reduce((sum, w) => sum + w, 0);
+export function createTimeline(chapters: readonly (readonly number[])[]) {
+  const beats = chapters.flatMap((weights, chapter) =>
+    weights.map((weight) => ({ chapter, weight }))
+  );
+  const total = beats.reduce((sum, beat) => sum + beat.weight, 0);
   const stops = [0];
   let position = 0;
-  for (const weight of weights) {
-    position += weight / total;
-    stops.push(position);
+  for (const { weight } of beats) {
+    position += weight;
+    stops.push(position / total);
   }
   return (progress: number, still: boolean) => {
     const t = clamp(progress, 0, 1);
-    let chapter = 0;
-    while (chapter < weights.length - 1 && t >= stops[chapter + 1]) {
-      chapter += 1;
+    let stage = 0;
+    while (stage < beats.length - 1 && t >= stops[stage + 1]) {
+      stage += 1;
     }
-    const local = (t - stops[chapter]) / (stops[chapter + 1] - stops[chapter]);
-    // The unmatched refund is resolved partway through Maya's walkthrough.
-    const cleared = chapter > 6 || (chapter === 6 && local > 0.52);
+    const { chapter } = beats[stage];
     const focus = still
       ? 0
       : ease(0.034, stops[2] + 0.026, t) *
@@ -37,11 +38,11 @@ export function createTimeline(weights: number[]) {
       ? 0
       : ease(stops[3], stops[4] + 0.017, t) * (1 - ease(stops[6], stops[7], t));
     const evening = still
-      ? Number(chapter === 8)
+      ? Number(stage === 8)
       : ease(stops[6], stops[8] + 0.03, t);
     const owner = still ? 0 : 1 - ease(0.033, stops[1] + 0.042, t);
     const neighbors = still ? 0 : ease(stops[7] - 0.018, stops[8] + 0.018, t);
-    return { chapter, cleared, close, evening, focus, neighbors, owner };
+    return { chapter, close, evening, focus, neighbors, owner, stage };
   };
 }
 
@@ -56,7 +57,7 @@ export function sceneSize(
   const available = ((h - Math.max(ideal, minText + 32)) * 1600) / 658;
   let width = clamp(available, Math.min(w, 860), Math.min(w, 1740));
   if (mobile) {
-    width = clamp(available, w * 1.53, w * 2.39);
+    width = clamp(available, w * 1.53, w * 2.65);
   }
   if (compact) {
     width = Math.min(w * 0.6, (h * 1600) / 658);
@@ -64,7 +65,7 @@ export function sceneSize(
   const intro = Math.ceil(
     Math.max(
       minText + 22,
-      Math.min(h - (width * 658) / 1600, mobile ? 373 : 370)
+      Math.min(h - (width * 658) / 1600, mobile ? 285 : 370)
     )
   );
   return { intro, width };

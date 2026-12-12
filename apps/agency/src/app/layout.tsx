@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   description: SITE.description,
   metadataBase: new URL(SITE.url),
   openGraph: {
-    description: SITE.description,
+    description: SITE.shareDescription,
     siteName: SITE.name,
     title: SITE.shareTitle,
     type: "website",
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     creator: SITE.x.handle,
-    description: SITE.description,
+    description: SITE.shareDescription,
     site: SITE.x.handle,
     title: SITE.shareTitle,
   },

@@ -106,21 +106,9 @@
   .hook {
     animation: machine 0.62s var(--out) backwards;
   }
-  .pulse {
-    animation: pulse 1.8s linear infinite;
+  .sip {
+    animation: sip 5.4s ease-in-out infinite;
   }
-  .machine .envelope,
-  .machine .parcel,
-  .machine .sheet {
-    animation: feed 2.7s ease-in-out infinite;
-  }
-  .machine .sheet {
-    animation-delay: 0.52s;
-  }
-  .machine .parcel {
-    animation-delay: 1.07s;
-  }
-
   :where(.stage.frozen, .stage.off) * {
     animation-play-state: paused !important;
   }
@@ -424,24 +412,10 @@
     transform: scale(1.05);
   }
 }
-@keyframes pulse {
-  to {
-    stroke-dashoffset: -198;
-  }
-}
-@keyframes feed {
-  0%,
-  27%,
-  100% {
-    transform: none;
-  }
-  15% {
-    transform: translateY(-13px);
-  }
-}
-@keyframes switch-on {
-  from {
-    transform: translateX(-187px);
+@keyframes sip {
+  40%,
+  56% {
+    transform: rotate(-7deg);
   }
 }
 @keyframes machine {
@@ -481,7 +455,4 @@
 body.paused * {
   transition: none !important;
   animation: none !important;
-}
-.machine-panel.idle * {
-  animation-play-state: paused !important;
 }

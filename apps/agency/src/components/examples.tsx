@@ -10,7 +10,7 @@ function Avatar({ id }: Readonly<{ id: Example["id"] }>) {
     return (
       <>
         <Artwork name="leo" />
-        <Artwork name="maya" />
+        <Artwork name="sarah" />
       </>
     );
   }

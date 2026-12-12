@@ -52,17 +52,20 @@ export function attachCafe(
   const sky = required<SVGElement>(room, ".sunset");
   const header = required<HTMLElement>(document, "header");
   const lines = Array.from(
-    stage.querySelectorAll<HTMLElement>("[data-weight]")
+    stage.querySelectorAll<HTMLElement & { dataset: { beats: string } }>(
+      "[data-beats]"
+    )
   );
   const timeline = createTimeline(
-    lines.map((line) => Number(line.dataset.weight))
+    lines.map((line) => line.dataset.beats.split(" ").map(Number))
   );
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const small = matchMedia("(max-width:820px)");
   const compact = matchMedia(
     "(min-width:555px) and (max-height:650px) and (min-aspect-ratio:3/2)"
   );
-  let index = -1,
+  let previousStage = -1,
+    previousChapter = -1,
     run = 1,
     startY = 0,
     frame = 0,
@@ -83,16 +86,14 @@ export function attachCafe(
     const speed = Math.abs(y - previousY) / Math.max(10, now - previousTime);
     previousTime = now;
     previousY = y;
-    if (pose.chapter !== index) {
+    if (pose.stage !== previousStage) {
       const fast =
-        immediate || speed > 2.2 || Math.abs(pose.chapter - index) > 1;
+        immediate || speed > 2.2 || Math.abs(pose.stage - previousStage) > 1;
       stage.classList.toggle("fast", fast);
-      stage.dataset.stage = String(pose.chapter);
-      changeCaption(lines, index, pose.chapter, fast, still);
-      index = pose.chapter;
-    }
-    if (stage.dataset.cleared !== String(pose.cleared)) {
-      stage.dataset.cleared = String(pose.cleared);
+      stage.dataset.stage = String(pose.stage);
+      changeCaption(lines, previousChapter, pose.chapter, fast, still);
+      previousStage = pose.stage;
+      previousChapter = pose.chapter;
     }
     room.style.transform = camera(
       pose,
@@ -174,7 +175,7 @@ export function attachCafe(
     const node = event.target;
     if (
       !(node instanceof Element) ||
-      node.closest(".onsite,.proposal,.deploy,.building,.walkthrough,.call")
+      node.closest(".onsite,.report,.inbox,.call")
     ) {
       return;
     }
