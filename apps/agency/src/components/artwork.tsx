@@ -7,10 +7,9 @@ type Drawing =
   | "cafe"
   | "owner"
   | "leo"
-  | "maya"
+  | "sarah"
   | "creator"
   | "artist"
-  | "order"
   | "consultant"
   | "cup";
 

@@ -14,7 +14,7 @@ Individuals, independent creators, shop owners, founders and operators at small 
 
 The hero explains the value to the buyer. Amartya’s background and track record belong in About. The “How I work” section covers both recommending and setting up existing tools and building new software from scratch.
 
-Daybreak Café and its customers are fictional. The story follows Leo and Maya from duplicate orders in their exports to a weekly report in Slack. One unmatched refund shows where Maya takes over. The examples also cover a shop reorder when a delivery is late, a creator’s conflicting sponsorship dates and a freelancer’s disputed invoice. The coffee order demo lets a visitor compare manual and automatic handling when stock or a postcode is missing. Use these examples to explain decisions and safeguards. They are not client results.
+Daybreak Café and its customers are fictional. Leo and Sarah run an online store. Leo calls Amartya about copying orders by hand every Monday. Once his report arrives in Slack, Sarah calls about her backlog of delivery questions. Her system sends tracking details and asks her to step in when a parcel goes missing. The examples also cover a shop reorder when a delivery is late, a creator’s conflicting sponsorship dates and a freelancer’s disputed invoice. Use these examples to explain decisions and safeguards. They are not client results.
 
 ## How the engagement works
 
@@ -48,6 +48,6 @@ Do not invent clients, testimonials, logos, case studies or performance figures.
 
 ## Implementation
 
-The site lives in `apps/agency` and runs at agents.decocereus.com on Vercel project `decocereus-agents`. Edit the story, examples, process and FAQ in `src/lib/content.ts`. Edit the three order scenarios in `src/lib/orders.ts` and the other page copy in `src/app/page.tsx` and `src/components/order-demo.tsx`. Site identity, metadata and contact details live in `src/lib/site.ts`. JSON-LD describes the professional service, founder and visible FAQ. See `DESIGN.md` for the visual system and social assets.
+The site lives in `apps/agency` and runs at agents.decocereus.com on Vercel project `decocereus-agents`. Edit the story, examples, process and FAQ in `src/lib/content.ts`. The page opens with the café story, followed by examples, About, the process, four questions and the closing invitation. Edit the other page copy in `src/app/page.tsx`. Site identity, metadata and contact details live in `src/lib/site.ts`. JSON-LD describes the professional service, founder and visible FAQ. See `DESIGN.md` for the visual system and social assets.
 
 Search Console uses `GOOGLE_SITE_VERIFICATION`. Analytics use Amartya’s personal PostHog project only when `NEXT_PUBLIC_POSTHOG_KEY` is set. Region comes from `NEXT_PUBLIC_POSTHOG_REGION`. The first-party proxy is `/ingest` and persistence stays in memory.

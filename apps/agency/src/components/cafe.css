@@ -6,8 +6,6 @@
   .free,
   .discuss,
   .joy,
-  .chatting,
-  .driver,
   .compact,
   .begin,
   .worried,
@@ -15,33 +13,34 @@
   .strained,
   .onsite,
   .call,
-  .proposal,
-  .building,
-  .deploy,
-  .walkthrough,
-  .introduced,
-  .devhands,
-  .advise,
   .ask,
   .done,
   .team-done,
-  .inbox-stack
+  .inbox-stack,
+  .hopeful,
+  .answering,
+  .leo-typing,
+  .leo-phone,
+  .coffee-break,
+  .chatting,
+  .sarah-phone,
+  .sarah-typing,
+  .sarah-laptop,
+  .sarah-waiting,
+  .order-desk,
+  .dialing,
+  .tools-flow,
+  .report,
+  .inbox,
+  .tracking-sent
 ) {
   display: none;
 }
 .stage[data-stage="0"] .begin,
+.stage .head5 .smile,
 .stage[data-stage="1"] .urgent,
-.stage:not([data-stage="0"]):not([data-stage="7"]):not([data-stage="8"])
-  .worried,
-.stage[data-stage="1"] .scene-team .strained,
-.stage:is(
-    [data-stage="1"],
-    [data-stage="2"],
-    [data-stage="3"],
-    [data-stage="4"],
-    [data-stage="5"],
-    [data-stage="6"]
-  )
+.stage:not([data-stage="0"], [data-stage="7"], [data-stage="8"]) .worried,
+.stage:not([data-stage="0"], [data-stage="7"], [data-stage="8"])
   :is(.scene-artist, .scene-maker, .scene-shop)
   .strained,
 .stage:is(
@@ -50,72 +49,91 @@
     [data-stage="5"],
     [data-stage="6"]
   )
-  :is(.onsite, .inbox-stack),
-.stage:is([data-stage="3"], [data-stage="6"]) .advise,
-.stage:is([data-stage="4"], [data-stage="5"]) .devhands,
-.stage[data-stage="2"] .call,
-.stage[data-stage="3"] .proposal,
-.stage[data-stage="4"] .building,
-.stage[data-stage="5"] .deploy,
-.stage[data-stage="6"] .walkthrough,
-.stage[data-stage="7"] .introduced,
+  .inbox-stack,
 .stage[data-stage="7"] :is(.ask, .discuss),
-.stage[data-stage="8"] :is(.done, .smile, .joy, .device, .free, .compact),
-.stage:is([data-stage="6"], [data-stage="7"], [data-stage="8"])
-  .scene-team
-  .smile,
-.stage:is([data-stage="7"], [data-stage="8"]) .team-done,
+.stage[data-stage="8"] :is(.done, .smile, .joy, .device, .free, .compact) {
+  display: inline;
+}
+.stage:is([data-stage="7"], [data-stage="8"]) .paperwork,
+.stage[data-stage="8"] .oldmood,
+.stage:not([data-stage="0"], [data-stage="7"], [data-stage="8"])
+  :is(.scene-artist, .scene-maker, .scene-shop)
+  .calm-brows {
+  display: none;
+}
+
+/* Leo calls first. Sarah keeps working until she makes her own call. */
+.stage:is([data-stage="0"], [data-stage="1"]) :is(.order-desk, .leo-typing),
+.stage:is(
+    [data-stage="0"],
+    [data-stage="1"],
+    [data-stage="2"],
+    [data-stage="4"]
+  )
+  .sarah-waiting,
+.stage[data-stage="1"] .scene-team .strained,
+.stage:is([data-stage="2"], [data-stage="3"]) .head2 .strained,
+.stage:is([data-stage="2"], [data-stage="5"]) .dialing,
+.stage[data-stage="2"] :is(.leo-phone, .hopeful),
+.stage:is([data-stage="2"], [data-stage="3"]) .sarah-laptop,
+.stage:is([data-stage="3"], [data-stage="6"]) .sarah-typing,
+.stage[data-stage="3"] :is(.call, .answering),
 .stage:is(
     [data-stage="3"],
     [data-stage="4"],
-    [data-stage="5"],
     [data-stage="7"],
     [data-stage="8"]
   )
   .chatting,
-.stage:is([data-stage="2"], [data-stage="6"]) .driver,
-.stage:is(
-    [data-stage="2"],
-    [data-stage="3"],
-    [data-stage="4"],
-    [data-stage="5"],
-    [data-stage="6"]
-  )
-  .scene-team
-  .discuss,
-.stage .scene-team .onsite .smile,
-.stage .scene-team .call .smile {
+.stage:is([data-stage="4"], [data-stage="6"]) .onsite,
+.stage[data-stage="4"] .tools-flow,
+.stage:is([data-stage="4"], [data-stage="7"]) .report,
+.stage:is([data-stage="4"], [data-stage="5"]) .head1 .smile,
+.stage:is([data-stage="5"], [data-stage="6"]) .coffee-break,
+.stage[data-stage="5"] .sarah-phone,
+.stage[data-stage="6"] :is(.inbox, .tracking-sent),
+.stage:is([data-stage="6"], [data-stage="7"]) .scene-team .smile,
+.stage:is([data-stage="7"], [data-stage="8"]) .team-done {
   display: inline;
 }
-.stage:is([data-stage="7"], [data-stage="8"]) :is(.paperwork, .oldmood),
-.stage:not([data-stage="0"]):not([data-stage="1"]) .scene-team .paperwork,
-.stage:is([data-stage="6"], [data-stage="7"], [data-stage="8"])
-  .scene-team
-  .oldmood,
+.stage[data-stage="1"] .scene-team .calm-brows,
+.stage:is([data-stage="2"], [data-stage="3"]) .head2 .calm-brows,
+.stage:not([data-stage="0"], [data-stage="1"]) .head1 .oldmood,
+.stage:is([data-stage="6"], [data-stage="7"]) .head2 .oldmood,
+.stage .head5 .oldmood,
 .stage:is(
-    [data-stage="1"],
-    [data-stage="2"],
     [data-stage="3"],
     [data-stage="4"],
-    [data-stage="5"],
-    [data-stage="6"]
+    [data-stage="7"],
+    [data-stage="8"]
   )
-  :is(.scene-artist, .scene-maker, .scene-shop)
-  .calm-brows,
-.stage[data-stage="1"] .scene-team .calm-brows,
-.stage .scene-team .onsite .oldmood,
-.stage .scene-team .call .oldmood {
+  .leo-sleeve,
+.stage:is([data-stage="7"], [data-stage="8"]) .sarah-sleeve,
+.stage:is([data-stage="5"], [data-stage="6"]) .table-coffee {
   display: none;
 }
-.stage .call .look,
-.stage .onsite .look {
-  animation-name: nod;
+.stage[data-stage="2"] .dialing {
+  transform: translate(515px, 146px);
+}
+.stage[data-stage="6"] .presenter {
+  transform: translate(591px, 221px) scale(0.93);
+}
+.stage[data-stage="2"] .head1,
+.stage:is([data-stage="3"], [data-stage="5"]) .head2 {
+  transform: rotate(11deg);
+  animation: none;
+}
+.stage[data-stage="2"] .head1 .gaze,
+.stage:is([data-stage="3"], [data-stage="5"]) .head2 .gaze {
+  transform: translate(2px, 3px);
+  animation: none;
+}
+.stage[data-stage="4"] .head2 .gaze {
+  transform: translateX(3px);
+  animation: none;
 }
 :where(.stage .onsite) .head5 {
   transform: rotate(-7deg);
-}
-.stage[data-stage="7"] :is(.scene-shop, .scene-artist, .scene-maker) .oldmood {
-  display: inline;
 }
 @media (prefers-reduced-motion: no-preference) {
   .room .sweat {
@@ -126,9 +144,6 @@
   }
   .room .chart {
     animation: bars 3.3s var(--out) infinite;
-  }
-  .room .code {
-    animation: code 2s ease-in-out infinite;
   }
   .room .packet {
     animation: packet 1.7s infinite;
@@ -142,17 +157,8 @@
   .room .head5 {
     animation: nod 2.8s ease-in-out infinite;
   }
-  .stage:is(
-      [data-stage="2"],
-      [data-stage="3"],
-      [data-stage="4"],
-      [data-stage="5"],
-      [data-stage="6"],
-      [data-stage="7"],
-      [data-stage="8"]
-    )
-    .scene-team
-    .look {
+  :where(.stage:not([data-stage="0"], [data-stage="1"])) .scene-team .look,
+  .stage[data-stage="7"] .look {
     animation-name: nod;
   }
   .stage[data-stage="8"] .head4 {
@@ -165,10 +171,7 @@
     animation-name: groove;
     animation-duration: 2.6s;
   }
-  .stage[data-stage="7"] .look {
-    animation-name: nod;
-  }
-  .stage:is([data-stage="4"], [data-stage="5"]) .onsite .look {
+  .stage[data-stage="4"] .onsite .look {
     animation-name: watch;
   }
   .stage:is([data-stage="4"], [data-stage="5"], [data-stage="6"]) .head3 {
@@ -238,16 +241,6 @@
     transform: scaleY(1);
   }
 }
-@keyframes code {
-  0%,
-  100% {
-    transform: scaleX(0.32);
-  }
-  40%,
-  85% {
-    transform: scaleX(1);
-  }
-}
 @keyframes packet {
   0% {
     transform: translateX(0);
@@ -275,22 +268,6 @@
   }
 }
 
-/* States that follow the team from an audit to handover */
-.stage :is(.approval, .test-result, .review-alert, .missing-refund) {
-  display: none;
-}
-.stage[data-stage="4"] .test-result,
-.stage[data-stage="6"][data-cleared="true"] .approval,
-.stage[data-stage="6"][data-cleared="false"]
-  :is(.review-alert, .missing-refund) {
-  display: inline;
-}
-.stage[data-stage="6"][data-cleared="false"] .scene-team .smile {
-  display: none;
-}
-.stage[data-stage="6"][data-cleared="false"] .scene-team .oldmood {
-  display: inline;
-}
 .stage[data-stage="0"] .intro > div,
 .stage.frozen
   :is(.chat, .hook, .intro > div, .device, .visitor, .walk-in, .pile),
@@ -325,15 +302,10 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .stage[data-stage="2"] .call .face,
-  .stage[data-stage="2"] .call .look {
+  .stage[data-stage="3"] .call .look {
     animation-duration: 2.14s;
   }
-  .stage:not(.frozen) .call,
-  .stage:not(.frozen) .proposal,
-  .stage:not(.frozen) .building,
-  .stage:not(.frozen) .deploy,
-  .stage:not(.frozen) .walkthrough {
+  .stage:not(.frozen, .fast, .off) :is(.report, .inbox) {
     animation: linein 0.25s var(--out);
   }
 }
@@ -388,18 +360,7 @@
   }
 }
 
-.stage.fast
-  :is(
-    .call,
-    .proposal,
-    .building,
-    .deploy,
-    .walkthrough,
-    .walk-in,
-    .chat,
-    .device,
-    .pile
-  ) {
+.stage.fast :is(.walk-in, .chat, .device, .pile) {
   animation: none;
 }
 @media (max-width: 430px) {

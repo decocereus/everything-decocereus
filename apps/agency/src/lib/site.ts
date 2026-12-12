@@ -19,7 +19,7 @@ export const LINKS = [
 
 export const NAV = [
   { href: "#examples", label: "Who I help" },
-  { href: "#process", label: "How I work" },
   { href: "#about", label: "About me" },
+  { href: "#process", label: "How I work" },
   { href: "#faq", label: "FAQ" },
 ] as const;
