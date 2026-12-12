@@ -4,6 +4,8 @@ export const SITE = {
     "I help businesses cut costs and take on more work with AI, from automating a single workflow to building a custom platform for your whole operation.",
   email: "amartya@decocereus.com",
   name: "decocereus agents",
+  shareDescription:
+    "Tell me which task eats up your week. I’ll show you where AI can help and build a system you own.",
   shareTitle: "I’ll tell you what’s worth automating.",
   title: "AI consulting and custom software",
   url: "https://agents.decocereus.com",
