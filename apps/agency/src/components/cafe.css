@@ -1,0 +1,409 @@
+/* Stage tracks. Each table changes at its own cue. */
+.stage
+:is(
+  .device,
+  .smile,
+  .free,
+  .discuss,
+  .joy,
+  .chatting,
+  .driver,
+  .compact,
+  .begin,
+  .worried,
+  .urgent,
+  .strained,
+  .onsite,
+  .call,
+  .proposal,
+  .building,
+  .deploy,
+  .walkthrough,
+  .introduced,
+  .devhands,
+  .advise,
+  .ask,
+  .done,
+  .team-done,
+  .inbox-stack
+) {
+  display: none;
+}
+.stage[data-stage="0"] .begin,
+.stage[data-stage="1"] .urgent,
+.stage:not([data-stage="0"]):not([data-stage="7"]):not([data-stage="8"])
+  .worried,
+.stage[data-stage="1"] .scene-team .strained,
+.stage:is(
+    [data-stage="1"],
+    [data-stage="2"],
+    [data-stage="3"],
+    [data-stage="4"],
+    [data-stage="5"],
+    [data-stage="6"]
+  )
+  :is(.scene-artist, .scene-maker, .scene-shop)
+  .strained,
+.stage:is(
+    [data-stage="3"],
+    [data-stage="4"],
+    [data-stage="5"],
+    [data-stage="6"]
+  )
+  :is(.onsite, .inbox-stack),
+.stage:is([data-stage="3"], [data-stage="6"]) .advise,
+.stage:is([data-stage="4"], [data-stage="5"]) .devhands,
+.stage[data-stage="2"] .call,
+.stage[data-stage="3"] .proposal,
+.stage[data-stage="4"] .building,
+.stage[data-stage="5"] .deploy,
+.stage[data-stage="6"] .walkthrough,
+.stage[data-stage="7"] .introduced,
+.stage[data-stage="7"] :is(.ask, .discuss),
+.stage[data-stage="8"] :is(.done, .smile, .joy, .device, .free, .compact),
+.stage:is([data-stage="6"], [data-stage="7"], [data-stage="8"])
+  .scene-team
+  .smile,
+.stage:is([data-stage="7"], [data-stage="8"]) .team-done,
+.stage:is(
+    [data-stage="3"],
+    [data-stage="4"],
+    [data-stage="5"],
+    [data-stage="7"],
+    [data-stage="8"]
+  )
+  .chatting,
+.stage:is([data-stage="2"], [data-stage="6"]) .driver,
+.stage:is(
+    [data-stage="2"],
+    [data-stage="3"],
+    [data-stage="4"],
+    [data-stage="5"],
+    [data-stage="6"]
+  )
+  .scene-team
+  .discuss,
+.stage .scene-team .onsite .smile,
+.stage .scene-team .call .smile {
+  display: inline;
+}
+.stage:is([data-stage="7"], [data-stage="8"]) :is(.paperwork, .oldmood),
+.stage:not([data-stage="0"]):not([data-stage="1"]) .scene-team .paperwork,
+.stage:is([data-stage="6"], [data-stage="7"], [data-stage="8"])
+  .scene-team
+  .oldmood,
+.stage:is(
+    [data-stage="1"],
+    [data-stage="2"],
+    [data-stage="3"],
+    [data-stage="4"],
+    [data-stage="5"],
+    [data-stage="6"]
+  )
+  :is(.scene-artist, .scene-maker, .scene-shop)
+  .calm-brows,
+.stage[data-stage="1"] .scene-team .calm-brows,
+.stage .scene-team .onsite .oldmood,
+.stage .scene-team .call .oldmood {
+  display: none;
+}
+.stage .call .look,
+.stage .onsite .look {
+  animation-name: nod;
+}
+:where(.stage .onsite) .head5 {
+  transform: rotate(-7deg);
+}
+.stage[data-stage="7"] :is(.scene-shop, .scene-artist, .scene-maker) .oldmood {
+  display: inline;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .room .sweat {
+    animation: drip 3.3s ease-in-out infinite;
+  }
+  .room .stress {
+    animation: flinch 3.8s ease-in-out infinite;
+  }
+  .room .chart {
+    animation: bars 3.3s var(--out) infinite;
+  }
+  .room .code {
+    animation: code 2s ease-in-out infinite;
+  }
+  .room .packet {
+    animation: packet 1.7s infinite;
+  }
+  .room .walk-in {
+    animation: enter 0.57s var(--out) both;
+  }
+  .room .pile {
+    animation: pile 0.68s var(--out) both;
+  }
+  .room .head5 {
+    animation: nod 2.8s ease-in-out infinite;
+  }
+  .stage:is(
+      [data-stage="2"],
+      [data-stage="3"],
+      [data-stage="4"],
+      [data-stage="5"],
+      [data-stage="6"],
+      [data-stage="7"],
+      [data-stage="8"]
+    )
+    .scene-team
+    .look {
+    animation-name: nod;
+  }
+  .stage[data-stage="8"] .head4 {
+    animation-name: sketch;
+  }
+  .stage[data-stage="8"] .head0 {
+    animation-name: watch;
+  }
+  .stage[data-stage="8"] .head3 {
+    animation-name: groove;
+    animation-duration: 2.6s;
+  }
+  .stage[data-stage="7"] .look {
+    animation-name: nod;
+  }
+  .stage:is([data-stage="4"], [data-stage="5"]) .onsite .look {
+    animation-name: watch;
+  }
+  .stage:is([data-stage="4"], [data-stage="5"], [data-stage="6"]) .head3 {
+    animation-name: slump;
+  }
+  .stage:is([data-stage="4"], [data-stage="5"], [data-stage="6"]) .head4 {
+    animation-name: slump;
+    animation-delay: -2s;
+  }
+  .stage:is([data-stage="4"], [data-stage="5"], [data-stage="6"])
+    .scene-shop
+    .read {
+    animation-duration: 2s;
+  }
+  .stage[data-stage="1"] .type {
+    animation-duration: 0.94s;
+  }
+}
+@keyframes slump {
+  0%,
+  100% {
+    transform: rotate(8deg);
+  }
+  35%,
+  60% {
+    transform: translate(1px, 6px) rotate(14deg);
+  }
+  75% {
+    transform: rotate(-2deg);
+  }
+}
+@keyframes drip {
+  0%,
+  75%,
+  100% {
+    transform: translateY(-2px);
+    opacity: 0;
+  }
+  25%,
+  54% {
+    opacity: 1;
+    transform: translateY(4px);
+  }
+  66% {
+    opacity: 0.5;
+    transform: translateY(11px);
+  }
+}
+@keyframes flinch {
+  0%,
+  25%,
+  100% {
+    opacity: 0;
+  }
+  8%,
+  15% {
+    opacity: 1;
+  }
+}
+@keyframes bars {
+  0%,
+  12% {
+    transform: scaleY(0.15);
+  }
+  34%,
+  100% {
+    transform: scaleY(1);
+  }
+}
+@keyframes code {
+  0%,
+  100% {
+    transform: scaleX(0.32);
+  }
+  40%,
+  85% {
+    transform: scaleX(1);
+  }
+}
+@keyframes packet {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  15%,
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(40px);
+    opacity: 0;
+  }
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translate(32px, 5px);
+  }
+}
+@keyframes pile {
+  from {
+    transform: translateY(-24px);
+    opacity: 0;
+  }
+}
+
+/* States that follow the team from an audit to handover */
+.stage :is(.approval, .test-result, .review-alert, .missing-refund) {
+  display: none;
+}
+.stage[data-stage="4"] .test-result,
+.stage[data-stage="6"][data-cleared="true"] .approval,
+.stage[data-stage="6"][data-cleared="false"]
+  :is(.review-alert, .missing-refund) {
+  display: inline;
+}
+.stage[data-stage="6"][data-cleared="false"] .scene-team .smile {
+  display: none;
+}
+.stage[data-stage="6"][data-cleared="false"] .scene-team .oldmood {
+  display: inline;
+}
+.stage[data-stage="0"] .intro > div,
+.stage.frozen
+  :is(.chat, .hook, .intro > div, .device, .visitor, .walk-in, .pile),
+.stage.off :is(.chat, .visitor, .hook, .intro > div, .device, .walk-in, .pile) {
+  animation: none;
+}
+.stage .begin .chat {
+  animation: none;
+}
+.scene-shop,
+.scene-team,
+.scene-maker,
+.scene-artist {
+  cursor: pointer;
+}
+
+.stage[data-stage="7"] .head1 {
+  animation-name: turn;
+}
+@keyframes turn {
+  0%,
+  22% {
+    transform: rotate(4deg);
+  }
+  38%,
+  65% {
+    transform: translateX(-6px) rotate(-8deg);
+  }
+  82%,
+  100% {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stage[data-stage="2"] .call .face,
+  .stage[data-stage="2"] .call .look {
+    animation-duration: 2.14s;
+  }
+  .stage:not(.frozen) .call,
+  .stage:not(.frozen) .proposal,
+  .stage:not(.frozen) .building,
+  .stage:not(.frozen) .deploy,
+  .stage:not(.frozen) .walkthrough {
+    animation: linein 0.25s var(--out);
+  }
+}
+/* Use the spare width on short landscape screens. */
+@media (min-width: 555px) and (max-height: 650px) and (min-aspect-ratio: 3 / 2) {
+  :root {
+    --header: 56px;
+  }
+  .mast .book {
+    height: 39px;
+    font-size: 14px;
+  }
+  .stage {
+    display: grid;
+    grid-template-rows: var(--short-row);
+    grid-template-columns: 40% 60%;
+  }
+  .stage .intro {
+    display: grid;
+    align-items: center;
+    justify-items: start;
+    height: auto;
+    padding: 0 1.5vw 0 3.4vw;
+    text-align: left;
+  }
+  .stage .intro h1,
+  .stage .intro h2 {
+    font-size: clamp(21px, 3.21vw, 46px);
+    text-wrap: balance;
+  }
+  .stage .intro p {
+    margin: 12px 0 0;
+    font-size: clamp(12px, 1.65vw, 17px);
+    line-height: 1.36;
+    text-wrap: pretty;
+  }
+  .stage .pan {
+    display: flex;
+    align-items: end;
+    overflow: clip;
+  }
+  .stage .room {
+    flex: none;
+    width: var(--sceneW);
+    margin: 0 auto;
+    overflow: visible;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage .room {
+    transition: none !important;
+  }
+}
+
+.stage.fast
+  :is(
+    .call,
+    .proposal,
+    .building,
+    .deploy,
+    .walkthrough,
+    .walk-in,
+    .chat,
+    .device,
+    .pile
+  ) {
+  animation: none;
+}
+@media (max-width: 430px) {
+  .closing :where(h2) {
+    font-size: clamp(29px, 8.5vw, 36px);
+  }
+}
