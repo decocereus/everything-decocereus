@@ -1,0 +1,30 @@
+[
+  {
+    "id": "rushline",
+    "name": "Rushline",
+    "repo": "~/Documents/projects/roadrash-reboot",
+    "href": "https://rushline.amartya-faceless.workers.dev",
+    "imageDirs": ["docs/art"]
+  },
+  {
+    "id": "character-studio",
+    "name": "Character Studio",
+    "repo": "~/Documents/projects/character-studio",
+    "href": null,
+    "imageDirs": ["out"]
+  },
+  {
+    "id": "engram",
+    "name": "Engram",
+    "repo": "~/Documents/projects/engram",
+    "href": null,
+    "imageDirs": []
+  },
+  {
+    "id": "encore",
+    "name": "Encore",
+    "repo": "~/Documents/projects/encore",
+    "href": "https://github.com/decocereus/encore",
+    "imageDirs": ["docs"]
+  }
+]

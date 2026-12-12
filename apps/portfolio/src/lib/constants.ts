@@ -193,7 +193,7 @@ export const PORTFOLIO_LINK_PREVIEWS = {
     accent: "oklch(0.67 0.22 255)",
     domain: "widgets.availproject.org",
     imageAlt: "Nexus by Avail website preview.",
-    imageSrc: "https://widgets.availproject.org/1200x630.png",
+    imageSrc: "/images/work/nexus.jpg",
     title: "Nexus",
   },
   "real-madrid": {
@@ -208,7 +208,7 @@ export const PORTFOLIO_LINK_PREVIEWS = {
     accent: "oklch(0.8 0.16 205)",
     domain: "shieldtx.xyz",
     imageAlt: "ShieldTX website preview.",
-    imageSrc: "https://www.shieldtx.xyz/assets/og-image.jpg",
+    imageSrc: "/images/work/shieldtx.jpg",
     title: "ShieldTX",
   },
 } as const;
@@ -233,6 +233,10 @@ export const PORTFOLIO_GITHUB = {
 export const PORTFOLIO_WORK = [
   {
     href: "https://usevolt.app",
+    image: {
+      alt: "Volt profile analysis in the browser extension.",
+      src: "/images/work/volt.jpg",
+    },
     name: "Volt",
     scope: "Product, design, engineering · Archived",
     storeHref:
@@ -262,6 +266,10 @@ export const PORTFOLIO_WORK = [
       ],
     },
     href: "https://www.shieldtx.xyz/",
+    image: {
+      alt: "ShieldTX website preview.",
+      src: "/images/work/shieldtx.jpg",
+    },
     name: "ShieldTX",
     scope: "Backend systems",
     summary:
@@ -288,6 +296,10 @@ export const PORTFOLIO_WORK = [
       ],
     },
     href: "https://widgets.availproject.org/",
+    image: {
+      alt: "Nexus website preview.",
+      src: "/images/work/nexus.jpg",
+    },
     name: "Nexus",
     scope: "SDK and UI",
     summary:
@@ -295,6 +307,10 @@ export const PORTFOLIO_WORK = [
   },
   {
     href: "https://xtract.decocereus.com/",
+    image: {
+      alt: "xtract turning an X link into Markdown.",
+      src: "/images/work/xtract.jpg",
+    },
     name: "xtract",
     scope: "Open source",
     sourceHref: "https://github.com/decocereus/xtract",
@@ -310,12 +326,6 @@ export const PORTFOLIO_WORK = [
       "A native macOS companion for T3 Code that shows agent activity and context usage around the notch. Still in active development.",
   },
 ] as const;
-
-export const PORTFOLIO_CODEX = {
-  description:
-    "AI is part of how I build. I use agents to explore ideas, write code, and review changes so I can get from idea to working software fast.",
-  title: "Working with agents",
-} as const;
 
 export const PORTFOLIO_CONTACT = {
   cta: {

@@ -1,0 +1,70 @@
+{
+  "projects": [
+    {
+      "href": "https://rushline.amartya-faceless.workers.dev",
+      "id": "rushline",
+      "image": {
+        "fit": "cover",
+        "src": "https://siluodok1dgxw4vk.public.blob.vercel-storage.com/portfolio-desk/rushline-93a736f127f5.webp"
+      },
+      "name": "Rushline",
+      "note": "I'm sharpening the bikes and bringing the riders closer in the chase view."
+    },
+    {
+      "href": null,
+      "id": "character-studio",
+      "image": {
+        "fit": "cover",
+        "src": "https://siluodok1dgxw4vk.public.blob.vercel-storage.com/portfolio-desk/character-studio-c3c9b2342013.png"
+      },
+      "name": "Character Studio",
+      "note": "I can now direct characters through narrated episodes and export the video."
+    },
+    {
+      "href": null,
+      "id": "engram",
+      "image": null,
+      "name": "Engram",
+      "note": "I fixed Quick Capture and made sync more reliable on my Mac."
+    },
+    {
+      "href": "https://github.com/decocereus/encore",
+      "id": "encore",
+      "image": {
+        "fit": "contain",
+        "src": "https://siluodok1dgxw4vk.public.blob.vercel-storage.com/portfolio-desk/encore-4f11bca868c0.png"
+      },
+      "name": "Encore",
+      "note": "I can now like songs and manage playlists from the menu bar pill."
+    }
+  ],
+  "updatedAt": "2026-12-12T14:42:33.103Z",
+  "usage": {
+    "activeDays": 82,
+    "providers": [
+      {
+        "firstDay": "2026-09-23",
+        "name": "Claude",
+        "tokens": 43076842383
+      },
+      {
+        "firstDay": "2026-09-14",
+        "name": "Codex",
+        "tokens": 17473549355
+      },
+      {
+        "firstDay": "2026-11-19",
+        "name": "Antigravity",
+        "tokens": 2052052224
+      },
+      {
+        "firstDay": "2026-10-23",
+        "name": "OpenCode",
+        "tokens": 132723163
+      }
+    ],
+    "since": "2026-09-14",
+    "until": "2026-12-12"
+  },
+  "version": 1
+}
