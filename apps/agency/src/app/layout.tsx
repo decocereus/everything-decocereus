@@ -1,16 +1,14 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { GeistMono } from "geist/font/mono";
+import { GeistSans } from "geist/font/sans";
+import type { Metadata, Viewport } from "next";
 import type React from "react";
 import { SITE } from "@/lib/site.ts";
 import "./globals.css";
+import "@/components/gestures.css";
+import "@/components/cafe.css";
+import "@/components/sections.css";
 
-const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-geist-mono",
-});
-
-const TITLE = `${SITE.title} | ${SITE.name}`;
+export const viewport: Viewport = { themeColor: "#2344d5" };
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -23,7 +21,7 @@ export const metadata: Metadata = {
     type: "website",
     url: SITE.url,
   },
-  title: TITLE,
+  title: `${SITE.title} | ${SITE.name}`,
   twitter: {
     card: "summary_large_image",
     creator: SITE.x.handle,
@@ -31,7 +29,6 @@ export const metadata: Metadata = {
     site: SITE.x.handle,
     title: SITE.shareTitle,
   },
-  // Set in Vercel once Search Console gives you the tag. Bing imports the site from Search Console.
   verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
 };
 
@@ -39,10 +36,8 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html className={`${geist.variable} ${geistMono.variable}`} lang="en">
-      <body className="min-h-screen bg-paper font-sans text-ink">
-        {children}
-      </body>
+    <html className={`${GeistSans.variable} ${GeistMono.variable}`} lang="en">
+      <body>{children}</body>
     </html>
   );
 }

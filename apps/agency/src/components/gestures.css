@@ -1,0 +1,487 @@
+@media (prefers-reduced-motion: no-preference) {
+  .look {
+    animation: look 6.8s ease-in-out infinite;
+  }
+  .head1 {
+    animation-duration: 5.5s;
+    animation-delay: -2.5s;
+  }
+  .head2 {
+    animation-duration: 7.1s;
+    animation-delay: -4.3s;
+  }
+  .head3 {
+    animation-duration: 6.2s;
+    animation-delay: -0.83s;
+  }
+  .head4 {
+    animation-duration: 8s;
+    animation-delay: -2.16s;
+  }
+  .head5 {
+    animation: nod 3.75s ease-in-out infinite;
+  }
+  .gaze {
+    animation: glance 5.6s infinite;
+  }
+  .head1 .gaze,
+  .head3 .gaze {
+    animation-delay: -2s;
+  }
+  .head2 .gaze {
+    animation-delay: -4s;
+  }
+  .blink {
+    animation: blink 4.9s ease-in-out infinite;
+  }
+  .type {
+    animation: type 1.62s ease-in-out infinite;
+  }
+  .phone {
+    animation: phone 4.9s ease-in-out infinite;
+  }
+  .read {
+    animation: none;
+  }
+  .room .read {
+    animation: read 4.3s ease-in-out infinite;
+  }
+  .wait {
+    animation: wait 7.1s ease-in-out -4.3s infinite;
+  }
+  .pour {
+    animation: pour 4s ease-in-out infinite;
+  }
+  .flow {
+    animation: flow 4s ease-in-out infinite;
+  }
+  .talk {
+    animation: talk 2.85s ease-in-out infinite;
+  }
+  .write {
+    animation: write 1.85s ease-in-out infinite;
+  }
+  .steam {
+    animation: steam 3.4s ease-in-out infinite;
+  }
+  .cat {
+    animation: breathe 4.2s ease-in-out infinite;
+  }
+  .flick {
+    animation: flick 4.2s ease-in-out infinite;
+  }
+  .ticks {
+    animation: spin 60s steps(60) infinite;
+  }
+  .spin {
+    animation: spin 4.8s linear infinite;
+  }
+  .wave {
+    animation: volume 0.66s ease-in-out alternate infinite;
+  }
+  .record {
+    animation: glow 1.7s ease-in-out infinite;
+  }
+  .receipt {
+    animation: print 4s var(--out) infinite;
+  }
+  .scene-team .receipt {
+    animation-delay: -2s;
+  }
+  .scene-maker .receipt {
+    animation-delay: -1.3s;
+  }
+  .scene-artist .receipt {
+    animation-delay: -0.7s;
+  }
+  .twinkle {
+    animation: stars 4.1s ease-in-out infinite;
+  }
+  .chat,
+  .visitor,
+  .hook,
+  .device {
+    animation: arrive 0.52s var(--out) backwards;
+  }
+  .hook {
+    animation: machine 0.62s var(--out) backwards;
+  }
+  .pulse {
+    animation: pulse 1.8s linear infinite;
+  }
+  .machine .envelope,
+  .machine .parcel,
+  .machine .sheet {
+    animation: feed 2.7s ease-in-out infinite;
+  }
+  .machine .sheet {
+    animation-delay: 0.52s;
+  }
+  .machine .parcel {
+    animation-delay: 1.07s;
+  }
+
+  :where(.stage.frozen, .stage.off) * {
+    animation-play-state: paused !important;
+  }
+}
+.stage {
+  --out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+@keyframes look {
+  0%,
+  19%,
+  48%,
+  67%,
+  100% {
+    transform: rotate(8deg);
+  }
+  24%,
+  40% {
+    transform: rotate(3deg);
+  }
+  72%,
+  82% {
+    transform: rotate(-9deg);
+  }
+  91% {
+    transform: rotate(-4deg);
+  }
+}
+@keyframes glance {
+  0%,
+  47%,
+  96%,
+  100% {
+    transform: translate(0, 1px);
+  }
+  50%,
+  74% {
+    transform: translate(-4px, -2px);
+  }
+  78%,
+  92% {
+    transform: translate(2px, -1px);
+  }
+}
+@keyframes nod {
+  0%,
+  24%,
+  55%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  16%,
+  50%,
+  80% {
+    transform: rotate(3deg);
+  }
+}
+@keyframes watch {
+  0%,
+  100% {
+    transform: rotate(11deg);
+  }
+  40%,
+  65% {
+    transform: rotate(5deg);
+  }
+}
+@keyframes groove {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  22%,
+  73% {
+    transform: rotate(6deg) translate(4px, 1px);
+  }
+  50% {
+    transform: rotate(1deg);
+  }
+}
+@keyframes sketch {
+  0%,
+  40%,
+  72%,
+  100% {
+    transform: rotate(13deg);
+  }
+  51%,
+  64% {
+    transform: rotate(-6deg);
+  }
+}
+@keyframes blink {
+  0%,
+  43%,
+  46%,
+  89%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  44.5%,
+  90.5% {
+    transform: scaleY(0.055);
+  }
+}
+@keyframes type {
+  0%,
+  26%,
+  50%,
+  75%,
+  100% {
+    transform: none;
+  }
+  13%,
+  37%,
+  62% {
+    transform: rotate(-3.3deg);
+  }
+}
+@keyframes phone {
+  0%,
+  10%,
+  100% {
+    transform: none;
+  }
+  32%,
+  66% {
+    transform: rotate(-10deg);
+  }
+  72% {
+    transform: rotate(-6deg);
+  }
+}
+@keyframes read {
+  0%,
+  100% {
+    transform: rotate(3deg);
+  }
+  30%,
+  60% {
+    transform: rotate(-6deg);
+  }
+}
+@keyframes wait {
+  0%,
+  47%,
+  100% {
+    transform: rotate(0);
+  }
+  72%,
+  82% {
+    transform: rotate(-7deg) translate(0, -3px);
+  }
+}
+@keyframes pour {
+  0%,
+  20%,
+  100% {
+    transform: rotate(10deg);
+  }
+  35%,
+  81% {
+    transform: rotate(-6deg);
+  }
+}
+@keyframes flow {
+  0%,
+  23%,
+  90%,
+  100% {
+    transform: scaleY(0.01);
+    opacity: 0;
+  }
+  35%,
+  76% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+@keyframes talk {
+  0%,
+  100% {
+    transform: none;
+  }
+  23%,
+  44% {
+    transform: rotate(-11deg);
+  }
+  64% {
+    transform: rotate(4deg);
+  }
+}
+@keyframes write {
+  0%,
+  45%,
+  90%,
+  100% {
+    transform: translate(0, 0);
+  }
+  15%,
+  65% {
+    transform: translate(-9px, -3px) rotate(2deg);
+  }
+  30%,
+  79% {
+    transform: translate(-4px, 3px);
+  }
+}
+@keyframes steam {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  43% {
+    opacity: 0.94;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(6px, -24px);
+  }
+}
+@keyframes breathe {
+  0%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: scaleY(1.06);
+  }
+}
+@keyframes flick {
+  0%,
+  63%,
+  100% {
+    transform: rotate(2deg);
+  }
+  73% {
+    transform: rotate(-16deg);
+  }
+  85% {
+    transform: rotate(6deg);
+  }
+}
+@keyframes volume {
+  0%,
+  100% {
+    transform: scaleY(0.12);
+  }
+  30% {
+    transform: scaleY(0.86);
+  }
+  55% {
+    transform: scaleY(0.25);
+  }
+  70% {
+    transform: scaleY(1);
+  }
+}
+@keyframes glow {
+  50% {
+    opacity: 0.38;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes print {
+  0% {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+  12% {
+    opacity: 1;
+    transform: translateY(23px);
+  }
+  27% {
+    transform: translateY(9px);
+  }
+  42%,
+  83% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-12px);
+    opacity: 0;
+  }
+}
+@keyframes stars {
+  0%,
+  30%,
+  60%,
+  100% {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  44% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+@keyframes pulse {
+  to {
+    stroke-dashoffset: -198;
+  }
+}
+@keyframes feed {
+  0%,
+  27%,
+  100% {
+    transform: none;
+  }
+  15% {
+    transform: translateY(-13px);
+  }
+}
+@keyframes switch-on {
+  from {
+    transform: translateX(-187px);
+  }
+}
+@keyframes machine {
+  from {
+    transform: translateY(68px);
+    opacity: 0.1;
+  }
+}
+@keyframes arrive {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+}
+@keyframes linein {
+  from {
+    transform: translateY(5px);
+    opacity: 0.18;
+  }
+}
+.portrait .oldmood,
+.portrait .strained,
+.face .oldmood,
+.face .strained {
+  display: none;
+}
+.portrait .smile,
+.face .smile {
+  display: inline;
+}
+.portrait .look,
+.portrait .type,
+.portrait .gaze,
+.face * {
+  animation: none;
+}
+body.paused * {
+  transition: none !important;
+  animation: none !important;
+}
+.machine-panel.idle * {
+  animation-play-state: paused !important;
+}
