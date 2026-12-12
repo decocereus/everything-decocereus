@@ -51,7 +51,6 @@ export function attachCafe(
   const sun = required<SVGElement>(room, ".daylight");
   const sky = required<SVGElement>(room, ".sunset");
   const header = required<HTMLElement>(document, "header");
-  const pause = required<HTMLButtonElement>(document, "#motion");
   const lines = Array.from(
     stage.querySelectorAll<HTMLElement>("[data-weight]")
   );
@@ -73,14 +72,13 @@ export function attachCafe(
     measuredHeight = 0,
     home = 0,
     maxPan = 0;
-  let paused = false,
-    active = true,
+  let active = true,
     disposed = false;
 
   function paint(now: number, immediate = false) {
     const y = window.scrollY;
     const { scrollLeft } = pan;
-    const still = reduced.matches || paused;
+    const still = reduced.matches;
     const pose = timeline((y - startY) / run, still);
     const speed = Math.abs(y - previousY) / Math.max(10, now - previousTime);
     previousTime = now;
@@ -164,18 +162,13 @@ export function attachCafe(
   }
 
   function motion() {
-    const still = paused || reduced.matches;
-    stage.classList.toggle("frozen", still);
+    stage.classList.toggle("frozen", reduced.matches);
     stage.classList.toggle("off", !active || document.hidden);
-    document.body.classList.toggle("paused", still || document.hidden);
-    pause.hidden = reduced.matches;
-    pause.setAttribute("aria-pressed", String(paused));
-    pause.textContent = paused ? "Resume motion" : "Reduce motion";
+    document.body.classList.toggle(
+      "paused",
+      reduced.matches || document.hidden
+    );
     paint(performance.now(), true);
-  }
-  function toggle() {
-    paused = !paused;
-    motion();
   }
   function pick(event: MouseEvent) {
     const node = event.target;
@@ -200,7 +193,6 @@ export function attachCafe(
   document.addEventListener("scroll", onScroll, { passive: true });
   pan.addEventListener("scroll", onScroll, { passive: true });
   pan.addEventListener("click", pick);
-  pause.addEventListener("click", toggle);
   window.addEventListener("resize", resize);
   window.addEventListener("pageshow", restore);
   document.addEventListener("visibilitychange", motion);
@@ -215,7 +207,6 @@ export function attachCafe(
     document.removeEventListener("scroll", onScroll);
     pan.removeEventListener("scroll", onScroll);
     pan.removeEventListener("click", pick);
-    pause.removeEventListener("click", toggle);
     window.removeEventListener("resize", resize);
     window.removeEventListener("pageshow", restore);
     document.removeEventListener("visibilitychange", motion);

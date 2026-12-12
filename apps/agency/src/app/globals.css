@@ -197,13 +197,6 @@ footer a,
   visibility: hidden;
   pointer-events: none;
 }
-#motion {
-  min-height: 44px;
-}
-#motion:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
-}
 .intro h1,
 .intro h2 {
   font-size: clamp(38px, 4.65vw, 80px);

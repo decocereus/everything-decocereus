@@ -253,9 +253,6 @@ export default function Home() {
       <footer>
         <div className="wrap">
           <Brand />
-          <button aria-pressed="false" id="motion" type="button">
-            Reduce motion
-          </button>
           <a href={SITE.x.url} rel="noopener" target="_blank">
             {SITE.x.handle} ↗
           </a>

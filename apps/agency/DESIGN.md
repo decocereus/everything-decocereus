@@ -40,7 +40,7 @@ Version A uses nine weighted chapters. Native page scroll advances the story ove
 
 The café fills the width on desktop. On phones, the camera follows the story and visitors can swipe across the room. Short landscape screens put the copy beside the scene. Check the shop, team, creator and freelancer at both ends of a swipe.
 
-Honor reduced motion and the footer motion control. Keep captions and changes in the work visible when camera movement and gestures stop. Pause loops outside the viewport.
+Honor the visitor’s system preference for reduced motion. Keep captions and changes in the work visible when camera movement and gestures stop. Pause loops outside the viewport.
 
 ## Editing
 

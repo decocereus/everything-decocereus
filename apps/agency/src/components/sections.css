@@ -556,9 +556,6 @@ footer .brand {
     gap: 8px 24px;
     padding: 22px 0;
   }
-  footer .brand {
-    width: 100%;
-  }
   .portrait {
     max-width: 232px;
     margin: auto;
