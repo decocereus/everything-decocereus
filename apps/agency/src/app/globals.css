@@ -10,7 +10,7 @@
   --rule: #13235530;
   --muted: #48506c;
   --out: cubic-bezier(0.23, 1, 0.32, 1);
-  --header: clamp(68px, 5.3vw, 88px);
+  --header: 54px;
   --gut: clamp(24px, 5vw, 94px);
   --measure: 1210px;
   --sceneW: 100%;
@@ -101,7 +101,6 @@ header {
   color: var(--paper);
   background: var(--blue);
 }
-.mast,
 nav,
 .brand,
 .book,
@@ -119,27 +118,36 @@ nav,
   margin: auto;
 }
 .mast {
-  justify-content: space-between;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
   height: var(--header);
 }
+.mast :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+  border-radius: 6px;
+}
 .brand {
-  gap: 0.58rem;
-  font-size: clamp(19px, 1.65vw, 26px);
-  font-weight: 650;
+  gap: 7px;
+  justify-self: start;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 18px;
+  font-weight: 620;
   line-height: 1;
   letter-spacing: -0.059em;
   white-space: nowrap;
 }
 .brand svg {
-  width: 1.36em;
-  height: 1.36em;
+  width: 24px;
+  height: 24px;
 }
 nav {
-  gap: clamp(24px, 2.65vw, 44px);
-  margin-right: 3.2vw;
-  margin-left: auto;
-  font-size: clamp(14px, 1.13vw, 17px);
-  font-weight: 460;
+  gap: clamp(22px, 2vw, 34px);
+  font-size: 14px;
+  font-weight: 480;
   letter-spacing: -0.012em;
 }
 nav a,
@@ -155,14 +163,31 @@ nav a,
   padding: 0 18px;
   font-size: 15px;
   font-weight: 560;
-  color: var(--ink);
   white-space: nowrap;
-  background: var(--paper);
   border-radius: 8px;
 }
 .book svg {
   width: 1.17em;
   height: 1.17em;
+}
+.mast .book {
+  position: relative;
+  gap: 7px;
+  justify-self: end;
+  padding: 0;
+  font-size: 14px;
+}
+.mast .book svg {
+  width: 15px;
+  height: 15px;
+}
+.mast .book:after {
+  position: absolute;
+  inset: auto 0 8px;
+  height: 2px;
+  content: "";
+  background: var(--accent);
+  border-radius: 100% 20%;
 }
 .menu {
   display: none;
@@ -275,57 +300,74 @@ em:after {
 }
 @media (hover: hover) {
   nav a:hover,
-  .links a:not(.book):hover {
+  .closing .links a:not(.book):hover {
     text-decoration: underline;
     text-underline-offset: 5px;
   }
-  .book:hover {
-    background: #fff;
+  .mast .book:hover:after {
+    height: 3px;
   }
 }
 @media (max-width: 820px) {
   :root {
-    --header: 64px;
+    --header: 48px;
     --gut: 5.4vw;
   }
   .mast {
-    gap: 12px;
+    display: flex;
+    justify-content: space-between;
   }
   .brand {
-    gap: 6px;
-    font-size: clamp(16px, 4.3vw, 21px);
+    gap: 5px;
+    font-size: 16px;
+  }
+  .brand svg {
+    width: 21px;
+    height: 21px;
   }
   .menu {
     display: flex;
-    min-width: 38px;
+    margin: 0 -9px 0 9px;
   }
   .menu svg {
-    width: 24px;
+    width: 22px;
+    height: 22px;
+    fill: none;
   }
   .mast .book {
-    gap: 7px;
-    padding: 0 12px;
-    margin-left: auto;
-    font-size: 14px;
+    font-size: 13px;
   }
   nav {
     display: none;
   }
   nav.open {
     position: absolute;
-    top: 100%;
-    left: 0;
+    inset: calc(100% + 5px) 0 auto auto;
     display: grid;
     gap: 0;
-    width: 100%;
-    padding: 10px var(--gut) 18px;
-    background: var(--blue);
-    box-shadow: 0 12px 26px #1418362e;
+    width: min(230px, 90vw);
+    max-height: calc(100dvh - var(--header) - 22px);
+    padding: 6px;
+    overflow: auto;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1.5px solid var(--ink);
+    border-radius: 13px;
+    box-shadow: 0 3px var(--ink);
   }
   nav a {
-    padding: 12px 0;
-    font-size: 17px;
-    border-top: 1px solid #fff4;
+    padding: 0 14px;
+    font-size: 15px;
+    border-radius: 7px;
+  }
+  nav.open a:focus-visible {
+    outline-color: var(--blue);
+  }
+  @media (hover: hover) {
+    nav a:hover {
+      text-decoration: none;
+      background: var(--rule);
+    }
   }
   .intro {
     padding-inline: 4vw;
@@ -358,26 +400,10 @@ em:after {
     isolation: isolate;
   }
 }
-@media (max-width: 390px) {
-  .mast {
-    gap: 5px;
-  }
-  .mast .book {
-    min-width: 88px;
-    padding: 0 10px;
-    font-size: 13px;
-  }
-
+@media (max-width: 360px) {
   .brand {
-    font-size: 4.18vw;
-  }
-}
-@media (max-width: 349px) {
-  .mast .book svg {
-    display: none;
-  }
-  .mast .book {
-    min-width: 72px;
+    gap: 0;
+    font-size: 0;
   }
 }
 

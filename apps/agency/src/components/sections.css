@@ -287,6 +287,27 @@
   margin-top: 22px;
   font-size: 16px;
 }
+.bio .links {
+  flex-wrap: nowrap;
+  gap: clamp(16px, 2vw, 32px);
+  margin-top: 24px;
+}
+.bio .links a {
+  gap: 8px;
+  justify-content: center;
+  font-weight: 500;
+  line-height: 1.25;
+  border-radius: 8px;
+}
+.bio .links svg {
+  flex: none;
+  width: 48px;
+  height: 48px;
+}
+.bio .links a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
 .stats-title {
   padding-top: 2rem;
   margin: 54px 0 22px;
@@ -394,6 +415,30 @@
     color: var(--blue);
   }
 }
+@media (hover: hover) and (pointer: fine) {
+  .bio .links a:hover {
+    text-decoration: underline var(--accent);
+    text-underline-offset: 4px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .bio .links svg {
+      transition: transform 145ms var(--out);
+    }
+    .bio .links a:hover svg {
+      transform: translateY(-3px) rotate(-4deg);
+    }
+  }
+}
+@media (max-width: 1080px) {
+  .bio .links {
+    gap: 0;
+    justify-content: space-between;
+  }
+  .bio .links a {
+    flex-direction: column;
+    gap: 6px;
+  }
+}
 @media (max-width: 900px) {
   .split-head,
   .work-grid,
@@ -491,6 +536,11 @@
   }
   .links {
     gap: 8px 18px;
+  }
+  .bio .links {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    font-size: 14px;
   }
   .portrait {
     max-width: 232px;

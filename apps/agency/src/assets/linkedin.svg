@@ -1,0 +1,65 @@
+<svg
+  aria-hidden="true"
+  fill="none"
+  stroke="var(--ink)"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  stroke-width="3"
+  viewBox="0 0 96 96"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <defs>
+    <pattern
+      height="5"
+      id="linkedin-dots"
+      patternUnits="userSpaceOnUse"
+      width="5"
+    >
+      <path d="M1 1h.05M3.5 3.5h.05" stroke="var(--ink)" stroke-width="1.52" />
+    </pattern>
+    <path
+      d="M23 12H73Q82 12 82 21V71Q82 80 73 80H23Q14 80 14 71V21Q14 12 23 12Z"
+      id="linkedin-cut"
+    />
+  </defs>
+  <g transform="rotate(-6 48 48)">
+    <g transform="translate(1.8 4)">
+      <use fill="var(--ink)" href="#linkedin-cut" stroke-width="11" />
+    </g>
+    <use
+      fill="var(--paper)"
+      href="#linkedin-cut"
+      stroke="var(--paper)"
+      stroke-width="10"
+    />
+    <use fill="var(--blue)" href="#linkedin-cut" stroke-width="3.5" />
+    <path
+      d="M17 67L79 51V72Q79 77 73 77H23Q17 77 17 71Z"
+      fill="url(#linkedin-dots)"
+      stroke-width="0"
+    />
+    <g fill-rule="evenodd" transform="translate(24 22) scale(1.175)">
+      <ellipse
+        cx="5.6"
+        cy="5.5"
+        fill="var(--paper)"
+        rx="4.5"
+        ry="4.5"
+        stroke-width="0"
+      />
+      <path
+        d="M1.6 13H10V39H1.6ZM15 13H23V16.5Q25.7 12 31 12Q39 12 39 22V39H30.6V24Q30.6 19.4 27 19.4Q23.3 19.4 23.3 25V39H15Z"
+        fill="var(--paper)"
+        stroke-width="0"
+      />
+    </g>
+    <ellipse
+      cx="30.5"
+      cy="28.5"
+      fill="var(--accent)"
+      rx="5.5"
+      ry="5.5"
+      stroke-width="0"
+    />
+  </g>
+</svg>

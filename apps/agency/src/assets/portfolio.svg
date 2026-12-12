@@ -1,0 +1,50 @@
+<svg
+  aria-hidden="true"
+  fill="none"
+  stroke="var(--ink)"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  stroke-width="3"
+  viewBox="0 0 96 96"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <defs>
+    <pattern
+      height="5"
+      id="portfolio-dots"
+      patternUnits="userSpaceOnUse"
+      width="5"
+    >
+      <path d="M1 1h.05M3.5 3.5h.05" stroke="var(--ink)" stroke-width="1.52" />
+    </pattern>
+    <path
+      d="M12 70V25Q12 20 18 20H37L45 29H76Q81 29 81 35V70Q81 75 75 75H18Q12 75 12 70Z"
+      id="portfolio-cut"
+    />
+  </defs>
+  <g transform="rotate(-7 48 48)">
+    <g transform="translate(1.8 4)">
+      <use fill="var(--ink)" href="#portfolio-cut" stroke-width="11" />
+    </g>
+    <use
+      fill="var(--paper)"
+      href="#portfolio-cut"
+      stroke="var(--paper)"
+      stroke-width="10"
+    />
+    <use fill="var(--accent)" href="#portfolio-cut" stroke-width="3.6" />
+    <path d="M21 40V29H41L49 35H74V51Z" fill="var(--paper)" />
+    <path
+      d="M12 70L9 43Q9 38 14 38H78Q85 38 84 44L81 70Q81 75 75 75H18Q13 75 12 70Z"
+      fill="var(--accent)"
+      stroke-width="3.6"
+    />
+    <path
+      d="M15 66H80L79 73H16Z"
+      fill="url(#portfolio-dots)"
+      stroke-width="0"
+    />
+    <path d="M17 45H39" fill="none" stroke="var(--paper)" stroke-width="3" />
+    <path d="M55 56L64 47M56 47H64V55" fill="none" stroke-width="4" />
+  </g>
+</svg>

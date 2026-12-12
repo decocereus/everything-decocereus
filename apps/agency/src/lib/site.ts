@@ -12,10 +12,14 @@ export const SITE = {
   x: { handle: "@decocereus", url: "https://x.com/decocereus" },
 } as const;
 export const LINKS = [
-  { href: "https://www.decocereus.com", label: "Portfolio" },
-  { href: "https://github.com/decocereus", label: "GitHub" },
-  { href: "https://www.linkedin.com/in/amartyasingh07/", label: "LinkedIn" },
-  { href: SITE.x.url, label: "Twitter" },
+  { href: "https://www.decocereus.com", icon: "portfolio", label: "Portfolio" },
+  { href: "https://github.com/decocereus", icon: "github", label: "GitHub" },
+  {
+    href: "https://www.linkedin.com/in/amartyasingh07/",
+    icon: "linkedin",
+    label: "LinkedIn",
+  },
+  { href: SITE.x.url, icon: "x", label: "Twitter" },
 ] as const;
 
 export const NAV = [
