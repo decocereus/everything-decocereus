@@ -263,8 +263,7 @@
   font-size: clamp(16px, 1.26vw, 19px);
   color: var(--muted);
 }
-.about,
-footer {
+.about {
   color: var(--paper);
   background: var(--blue);
 }
@@ -381,15 +380,6 @@ footer {
   font-size: 17px;
   letter-spacing: -0.025em;
 }
-footer :where(.wrap) {
-  gap: 24px;
-  justify-content: space-between;
-  padding: 27px 0;
-  font-size: 15px;
-}
-footer .brand {
-  margin-right: auto;
-}
 @media (prefers-reduced-motion: no-preference) {
   .condition i:before {
     transition: transform 0.225s var(--out);
@@ -501,11 +491,6 @@ footer .brand {
   }
   .links {
     gap: 8px 18px;
-  }
-  footer :where(.wrap) {
-    flex-wrap: wrap;
-    gap: 8px 24px;
-    padding: 22px 0;
   }
   .portrait {
     max-width: 232px;
