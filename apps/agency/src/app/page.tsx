@@ -13,7 +13,7 @@ const jsonLd = {
     {
       "@id": SITE.url,
       "@type": "ProfessionalService",
-      areaServed: ["US", "GB"],
+      areaServed: "Worldwide",
       description: SITE.description,
       email: SITE.email,
       founder: {

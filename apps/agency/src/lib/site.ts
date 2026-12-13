@@ -1,13 +1,13 @@
 export const SITE = {
   bookingUrl: "https://cal.com/decocereus/intro",
   description:
-    "I help businesses cut costs and take on more work with AI, from automating a single workflow to building a custom platform for your whole operation.",
+    "Tell me where your business loses time or money. I’ll figure out what’s worth automating and build it for you.",
   email: "amartya@decocereus.com",
-  name: "decocereus agents",
+  name: "decocereus",
   shareDescription:
     "Tell me which task eats up your week. I’ll show you where AI can help and build a system you own.",
   shareTitle: "I’ll tell you what’s worth automating.",
-  title: "AI consulting and custom software",
+  title: "AI Consulting & Automation",
   url: "https://agents.decocereus.com",
   x: { handle: "@decocereus", url: "https://x.com/decocereus" },
 } as const;

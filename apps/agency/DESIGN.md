@@ -1,5 +1,5 @@
 ---
-name: decocereus agents
+name: decocereus
 description: Daybreak Café, an illustrated story about the work behind a small business.
 colors:
   blue: "#2344d5"

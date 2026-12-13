@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     type: "website",
     url: SITE.url,
   },
-  title: `${SITE.title} | ${SITE.name}`,
+  title: SITE.title,
   twitter: {
     card: "summary_large_image",
     creator: SITE.x.handle,

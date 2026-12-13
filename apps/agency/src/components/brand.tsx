@@ -2,7 +2,7 @@ import { SITE } from "@/lib/site.ts";
 
 export function Brand() {
   return (
-    <a aria-label="Decocereus agents home" className="brand" href="#start">
+    <a aria-label={`${SITE.name} home`} className="brand" href="#start">
       <svg aria-hidden="true" fill="none" viewBox="0 0 40 40">
         <path
           d="M32 1v21a13 13 0 1 1-13-13h6"
