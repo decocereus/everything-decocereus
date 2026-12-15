@@ -21,10 +21,15 @@ export function Brand() {
   );
 }
 
-export function BookLink() {
+export function BookLink({ dispatch = false }: { dispatch?: boolean }) {
   return (
-    <a className="book" href={SITE.bookingUrl} rel="noopener" target="_blank">
-      Book a call
+    <a
+      className="book"
+      href={dispatch ? SITE.dispatchBookingUrl : SITE.bookingUrl}
+      rel="noopener"
+      target="_blank"
+    >
+      {dispatch ? "Book a 15-minute call" : "Book a call"}
       <svg
         aria-hidden="true"
         fill="none"
