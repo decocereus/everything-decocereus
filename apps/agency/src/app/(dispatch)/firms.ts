@@ -1,149 +1,74 @@
 import type { Metadata } from "next";
-
-interface Call {
-  caller: string;
-  city: string;
-  quote: string;
-  reason: string;
-  service: string;
-  skill: string;
-  techs: [string, string];
-}
+import { ac, type Call, drain, heat, jordanAc, sink, water } from "./calls.ts";
 
 export interface Firm {
   automatic: string;
   calls: [Call, Call];
-  exception: [string, string, string];
+  earlier: [string, string];
+  exception: [string, string];
   headline: [string, string];
   id: "diablo" | "princeton" | "jordan";
   logo: string;
   manual: string;
   name: string;
   problem: string;
-  scheduled: [string, string, string];
 }
 
 export const diablo: Firm = {
   automatic:
-    "The assistant books an open repair window and texts each household before tomorrow’s route. Your team gets the list of customers who still need a call.",
-  calls: [
-    {
-      caller: "Maya Torres",
-      city: "Pleasanton",
-      quote:
-        "My sink’s dripping into a bucket. Can you come tomorrow and let me know when you’re on the way?",
-      reason: "The drip is contained. Maya asked for tomorrow.",
-      service: "Sink leak",
-      skill: "Leak repair",
-      techs: ["Luis R.", "Ben W."],
-    },
-    {
-      caller: "James Reed",
-      city: "Livermore",
-      quote:
-        "Our guest shower drains really slowly. The other one works fine. Do you have time tomorrow?",
-      reason: "James has a working shower and can wait until tomorrow.",
-      service: "Shower drain",
-      skill: "Drain cleaning",
-      techs: ["Chris T.", "Ava K."],
-    },
-  ],
+    "The assistant books the repair, checks for a reply and sends arrival updates. Your dispatcher follows up on doors the plumber might find locked.",
+  calls: [sink, drain],
+  earlier: ["Water heater", "Dublin"],
   exception: [
-    "Pipe repair",
-    "San Ramon",
-    "The tenant hasn’t confirmed access to the locked utility room. Call the property manager before sending a plumber.",
+    "Access unconfirmed · San Ramon",
+    "Call the property manager before dispatch. The tenant hasn’t confirmed access to the utility room.",
   ],
-  headline: ["Tomorrow’s jobs,", "confirmed."],
+  headline: ["After hours,", "who books the job?"],
   id: "diablo",
   logo: "/dispatch/diablo.webp",
   manual:
     "Your dispatcher picks up messages from the 24-hour answering service, enters repairs in ServiceTitan and calls to confirm tomorrow’s visits.",
   name: "Diablo Plumbing",
   problem:
-    "Book after-hours calls in ServiceTitan and text customers when their plumber leaves.",
-  scheduled: ["Water heater", "Dublin", "Rosa P."],
+    "Watch an AI assistant turn an evening call into a confirmed ServiceTitan visit and keep the customer updated the next day.",
 };
 
 export const princeton: Firm = {
   automatic:
-    "The assistant checks trade and availability together. It books a qualified tech, sends arrival updates and leaves unusual equipment for your team to review.",
-  calls: [
-    {
-      caller: "Nina Patel",
-      city: "West Windsor",
-      quote:
-        "Our heat pump’s blowing cold. Backup heat works, but I can’t wait all day. What time can you come?",
-      reason: "Backup heat is working. Both techs below service heat pumps.",
-      service: "Heat pump",
-      skill: "Heat pump repair",
-      techs: ["Alex M.", "Kim L."],
-    },
-    {
-      caller: "Owen Clark",
-      city: "Plainsboro",
-      quote:
-        "Our upstairs AC is running but it won’t cool. Downstairs is fine. Is there an opening today?",
-      reason: "One zone is still cooling. Both techs below handle zoned AC.",
-      service: "AC repair",
-      skill: "AC diagnostics",
-      techs: ["Sam B.", "Dana K."],
-    },
-  ],
+    "The assistant checks skills and availability during the call. It texts a specific window and flags the jobs that need a specialist.",
+  calls: [heat, ac],
+  earlier: ["Boiler service", "Princeton"],
   exception: [
-    "Geothermal",
-    "Hopewell",
-    "No geothermal specialist is free today. Check the on-call roster and call back with options by 10 AM.",
+    "Specialist needed · Hopewell",
+    "Call back within 15 minutes. No geothermal specialist is free today. Check the on-call roster before offering a time.",
   ],
-  headline: ["The right tech", "for each call."],
+  headline: ["A two-hour window", "on the first call."],
   id: "princeton",
   logo: "/dispatch/princeton.png",
   manual:
-    "Your dispatcher checks who can handle the equipment, finds a gap between stops and keeps the board in sync with the customer.",
+    "Your dispatcher checks who can service the equipment, finds an opening and calls back with a time. Until then, the customer keeps the day open.",
   name: "Princeton Air Conditioning",
   problem:
-    "Give callers a two-hour window in ServiceTitan so they don’t wait all day for a callback.",
-  scheduled: ["Boiler service", "Princeton", "Joe D."],
+    "Watch an AI assistant match a caller to a qualified tech in ServiceTitan and follow up before the customer has to call again.",
 };
 
 export const jordan: Firm = {
   automatic:
-    "The assistant checks your dispatch system and texts a revised estimate when a stop runs over. If it won’t work, the promised callback stays on the board until someone makes it.",
-  calls: [
-    {
-      caller: "Grace Allen",
-      city: "Athens",
-      quote:
-        "The upstairs AC is blowing warm air. Can you come today and text me when you’re close?",
-      reason: "Grace needs an AC visit today and a text before arrival.",
-      service: "AC repair",
-      skill: "Cooling repair",
-      techs: ["Will J.", "Ty S."],
-    },
-    {
-      caller: "Eli Hayes",
-      city: "Watkinsville",
-      quote:
-        "We’ve got no hot water. Nothing’s leaking. Can you fit us in today and text me when you’re close?",
-      reason: "No active leak. Eli wants a same-day visit and a heads-up.",
-      service: "Water heater",
-      skill: "Plumbing repair",
-      techs: ["Dan T.", "Mae H."],
-    },
-  ],
+    "The assistant sends the revised estimate. When it won’t work, your team gets the customer’s details and a deadline for the callback.",
+  calls: [jordanAc, water],
+  earlier: ["Duct sealing", "Crawford"],
   exception: [
-    "Drain clearing",
-    "Winterville",
-    "The customer can’t stay past 2 PM and declined the new arrival time. The customer is waiting for a promised callback. Call to arrange another window.",
+    "Call back by 4:20 PM · Winterville",
+    "A customer can’t wait past 5 PM for a drain visit. Call to arrange a different time before dispatch.",
   ],
-  headline: ["Running late?", "They’ll know."],
+  headline: ["A late truck.", "An early heads-up."],
   id: "jordan",
   logo: "/dispatch/jordan.png",
   manual:
     "Your dispatcher checks availability, estimates arrival times and calls waiting customers when a job runs long.",
   name: "Jordan Air + Heat + Plumbing",
   problem:
-    "Text a new arrival time when a stop runs long and track every promised callback.",
-  scheduled: ["Duct sealing", "Crawford", "Amy R."],
+    "Watch an AI assistant check your dispatch system, text a revised arrival time and put a promised callback on the board.",
 };
 
 export function dispatchMetadata(firm: Firm, slug: string): Metadata {

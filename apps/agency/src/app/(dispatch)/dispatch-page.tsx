@@ -31,24 +31,21 @@ export function DispatchPage({ firm }: { firm: Firm }) {
       </header>
       <main className="wrap">
         <div className="dispatch-hero">
-          <div>
-            <p className="byline">
-              Built for <strong>{firm.name}</strong> by Amartya, Decocereus
-            </p>
-            <h1>
-              {firm.headline[0]}
-              <br />
-              <em>{firm.headline[1]}</em>
-            </h1>
-            <p className="problem">{firm.problem}</p>
-          </div>
-          <ServiceVan firm={firm} />
+          <p className="byline">
+            Built for <strong>{firm.name}</strong> by Amartya, Decocereus
+          </p>
+          <h1>
+            {firm.headline[0]} <em>{firm.headline[1]}</em>
+          </h1>
+          <p className="problem">{firm.problem}</p>
         </div>
-        <Demo firm={firm} />
-        <section className="dispatch-close split-head">
+        <Demo firm={firm}>
+          <ServiceVan firm={firm} />
+        </Demo>
+        <section className="dispatch-close" id="your-team">
           <div>
             <h2>
-              How would this work <em>on your board?</em>
+              What changes for <em>your team?</em>
             </h2>
             <BookLink dispatch />
           </div>

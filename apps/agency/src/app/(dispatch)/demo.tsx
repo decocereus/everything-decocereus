@@ -1,453 +1,471 @@
 "use client";
 
-import { type MouseEvent, useCallback, useRef, useState } from "react";
+import {
+  type ChangeEvent,
+  type MouseEvent,
+  type ReactNode,
+  type RefObject,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+import { BookLink } from "@/components/brand.tsx";
+import type { Call } from "./calls.ts";
 import type { Firm } from "./firms.ts";
+import { captions, chapters, clock, sceneAt, speaker } from "./playback.ts";
 
 const icons = {
-  alert: "M12 3 22 21H2ZM12 10V14M12 17V17.2",
-  arrow: "M4 12H20M14 6L20 12L14 18",
   board: "M3 5H21V20H3ZM7 3V7M17 3V7M3 10H21M8 14H10M14 14H16M8 17H10",
   done: "M4 12L10 18L20 6",
+  message: "M21 12A9 9 0 0 1 8 20L3 21L4 16A9 9 0 1 1 21 12ZM8 10H16M8 14H13",
+  mute: "M3 9h4l5-5v16l-5-5H3zM16 9l6 6m-6 0 6-6",
+  pause: "M6 4h3v16H6zm9 0h3v16h-3z",
+  person: "M4 21a8 8 0 0 1 16 0M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z",
   phone: "M7 3H4Q2 3 3 8Q6 19 17 21Q21 22 21 19V16L16 14L13 16Q9 14 8 11L10 8Z",
-  retry: "M3 4V10H9M3 10A9 9 0 1 1 5 18",
+  play: "M6 4v16l14-8Z",
+  reset: "M3 4V10H9M3 10A9 9 0 1 1 5 18",
+  sound: "M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q7 7 0 14",
   swap: "M3 8H20L16 4M21 16H4L8 20",
-  text: "M21 12A9 9 0 0 1 8 20L3 21L4 16A9 9 0 1 1 21 12ZM8 10H16M8 14H13",
 };
-
 function Icon({ name }: { name: keyof typeof icons }) {
   return (
     <svg
       aria-hidden="true"
-      fill="none"
-      height="19"
+      fill={name === "play" || name === "pause" ? "currentColor" : "none"}
+      height="20"
       stroke="currentColor"
       strokeLinecap="round"
       strokeLinejoin="round"
-      strokeWidth="1.9"
+      strokeWidth="1.8"
       viewBox="0 0 24 24"
-      width="19"
+      width="20"
     >
       <path d={icons[name]} />
     </svg>
   );
 }
 
-const slots = [
-  {
-    arrival: "12:20 PM",
-    delay: "11:35 AM",
-    departed: "12:05 PM",
-    time: "10 AM – noon",
-  },
-  {
-    arrival: "4:20 PM",
-    delay: "3:35 PM",
-    departed: "4:05 PM",
-    time: "2 – 4 PM",
-  },
-];
-const steps = ["Incoming call", "Find a time", "Confirmation", "Arrival texts"];
-
-interface Visit {
-  call: Firm["calls"][number];
+type Scene = ReturnType<typeof sceneAt>;
+interface FrameProps {
+  call: Call;
   firm: Firm;
-  reply: "waiting" | "accepted" | "callback";
-  slot: number;
-  step: number;
+  scene: Scene;
 }
 
-function Exception({ task }: { task: Firm["exception"] }) {
-  const [status, setStatus] = useState<"open" | "taken" | "done">("open");
-  const done = status === "done";
-  const owner = status === "taken";
-  const updateCallback = useCallback(() => {
-    setStatus(owner ? "done" : "taken");
-  }, [owner]);
-  const [service, city, note] = task;
-  const message = done
-    ? "Callback completed. The dispatcher will arrange the next visit."
-    : note;
+function Board({ firm, call, scene }: FrameProps) {
+  const { cue, day, delayed, slot, status, exception, handoff, held, eta } =
+    scene;
+  const [earlier, city] = firm.earlier;
+  let match = `${call.tech} · ${call.skill}`;
+  if (delayed) {
+    match = `New arrival · ${eta}`;
+  }
+  if (held) {
+    match = "Visit paused · Callback promised";
+  }
+  const title = firm.id === "jordan" ? "Dispatch board" : "ServiceTitan board";
   return (
-    <details className="exception" data-done={done}>
-      <summary className="flag">
-        <Icon name={done ? "done" : "alert"} />
-        <strong>
-          {
-            { done: "Called", open: "Needs a call", taken: "Your callback" }[
-              status
-            ]
-          }
-        </strong>
-        <span>
-          {service} · {city}
-        </span>
-      </summary>
-      <div className="review">
-        <p>{message}</p>
-        {status !== "done" && (
-          <button onClick={updateCallback} type="button">
-            {owner ? "Mark callback complete" : "Take this callback"}{" "}
-            <Icon name="arrow" />
-          </button>
-        )}
-      </div>
-    </details>
-  );
-}
-
-function Board({ firm, call, step, slot, reply }: Visit) {
-  const tomorrow = firm.id === "diablo";
-  const [service, city, tech] = firm.scheduled;
-  const showEta = step === 3 && reply !== "callback";
-  return (
-    <div className="board" id="board">
-      <div className="board-heading">
+    <div className="run-board" data-booked={scene.booked}>
+      <div className="run-heading">
         <Icon name="board" />
-        <h2>Dispatch board</h2>
-        <span>{tomorrow && step < 3 ? "Tomorrow" : "Today"}</span>
+        {title}
+        <small>{day}</small>
       </div>
-      <div className="job-labels job">
-        <span>Window</span>
-        <span>Job</span>
-        <span>Tech</span>
-        <span>Status</span>
-      </div>
-      <div className="job">
-        <span>8 – 10 AM</span>
-        <span>
-          {service}
-          <small>{city}</small>
-        </span>
-        <span>{tech}</span>
-        <span className="state">
-          {tomorrow && step < 2 ? "Booked" : "Confirmed"}
-        </span>
-      </div>
-      {slots.map(({ time, arrival }, i) => {
-        const match = slot === i && step > 0;
-        const booked = match && step >= 2;
-        let status = match ? "Matched" : "Open";
-        if (booked) {
-          status =
-            step === 3
-              ? {
-                  accepted: "En route",
-                  callback: "On hold",
-                  waiting: "Delayed",
-                }[reply]
-              : "Confirmed";
-        }
-        return (
-          <div className={`job ${match ? "matched" : ""}`} key={time}>
-            <span>{time}</span>
-            <span>
-              {booked ? call.service : "Available"}
-              <small>
-                {booked === true && (showEta ? `ETA ${arrival}` : call.city)}
-              </small>
-            </span>
-            <span>{call.techs[i]}</span>
-            <span
-              className={`state ${booked ? "" : "vacant"}`}
-              data-hold={booked && step === 3 && reply !== "accepted"}
-            >
-              {status}
-            </span>
-          </div>
-        );
-      })}
-      {reply === "callback" && (
-        <Exception
-          task={[
-            call.service,
-            call.city,
-            `${call.caller} can’t make the new arrival time. You promised a callback within 15 minutes. Call to arrange another window before sending ${call.techs[slot]}.`,
-          ]}
-        />
+      {!handoff && (
+        <div className="stop prior">
+          <span>8 – 10 AM</span>
+          <span>
+            {earlier}
+            <small>{city}</small>
+          </span>
+          <span>Booked</span>
+        </div>
       )}
-      <Exception task={firm.exception} />
+      <div className="stop featured" key={status}>
+        <span>
+          {slot}
+          <small>{call.tech}</small>
+        </span>
+        <span>
+          {cue >= 4 ? call.job : call.skill}
+          <small>{cue >= 4 ? call.city : "Available"}</small>
+        </span>
+        <span data-hold={held || status === "Delayed"}>{status}</span>
+      </div>
+      {handoff ? (
+        <div className="handoff">
+          <strong>
+            <Icon name="person" />
+            For your dispatcher
+          </strong>
+          <b>{exception[0]}</b>
+          <p>{exception[1]}</p>
+        </div>
+      ) : (
+        <div className="ticket">
+          <strong>{cue < 3 ? "Incoming call" : call.customer}</strong>
+          <span>{cue < 3 ? call.city : `${call.address}, ${call.city}`}</span>
+          {cue > 0 && (
+            <p key={cue}>
+              {cue < (call.id === "jordan-ac" ? 5 : 3) ? call.job : call.note}
+            </p>
+          )}
+          {cue >= 4 && (
+            <p className="checked" key={status}>
+              <Icon name="done" />
+              {match}
+            </p>
+          )}
+        </div>
+      )}
     </div>
   );
 }
 
-function Messages({ firm, call, step, slot, reply }: Visit) {
-  const { time, arrival, delay, departed } = slots[slot];
-  const [name] = call.techs[slot].split(" ");
-  const tomorrow = firm.id === "diablo";
+function Conversation({ call, scene }: Pick<FrameProps, "call" | "scene">) {
+  const { cue, texts, held, customer } = scene;
+  const { label, text, reply } = texts[cue - 6];
+  return (
+    <div className="run-messages" key={cue}>
+      <div className="run-heading">
+        <Icon name="message" />
+        Texts with {customer}
+        <small>{label}</small>
+      </div>
+      {held === true && <p className="answer">{reply}</p>}
+      <p>{text}</p>
+      {!held && reply && <p className="answer">{reply}</p>}
+      <small>Automatic update · {call.city}</small>
+    </div>
+  );
+}
+
+function Playback({ firm, call, scene }: FrameProps) {
+  const { cue, booked, handoff } = scene;
+  const outcome = scene.held
+    ? `${scene.customer}’s visit is on hold`
+    : `${scene.customer} has an arrival time`;
   return (
     <>
-      <h2>
-        <Icon name="text" />
-        Texts to {call.caller.split(" ")[0]}
-      </h2>
-      <div className="messages">
-        <p>
-          <small>{tomorrow ? "7:16 PM" : "9:16 AM"} · Booking</small>
-          {name} will be at your home in {call.city}{" "}
-          {tomorrow ? "tomorrow" : "today"}, {time}. We’ll text when {name} is
-          on the way.{tomorrow && " Reply YES to confirm."}
-        </p>
-        {tomorrow && step === 2 && (
-          <p className="reply">YES, see you tomorrow!</p>
-        )}
-        {step === 3 && (
+      <div className="story-copy" key={cue}>
+        {booked && !handoff ? (
+          <Conversation call={call} scene={scene} />
+        ) : (
           <>
-            <p>
-              <small>
-                {tomorrow && "Next day · "}
-                {delay} · Delay
-              </small>
-              {name}’s last job is running over. Sorry for the wait. We now
-              expect to arrive at {arrival}. Reply CALL if that won’t work.
+            <div className="speaking">
+              <Icon name={handoff ? "done" : "phone"} />
+              {handoff ? outcome : speaker(call, cue)}
+              {!handoff && (
+                <span aria-hidden="true" className="levels">
+                  <i />
+                  <i />
+                  <i />
+                  <i />
+                  <i />
+                </span>
+              )}
+            </div>
+            <p className={handoff ? "spoken recap" : "spoken"}>
+              {handoff ? call.cues[cue][1] : `“${call.cues[cue][1]}”`}
             </p>
-            {reply === "callback" && (
-              <>
-                <p className="reply">CALL</p>
-                <p>
-                  We’ll hold the visit and call you within 15 minutes to find a
-                  better time.
-                </p>
-              </>
-            )}
-            {reply === "accepted" && (
-              <p>
-                <small>{departed} · On the way</small>
-                {name} is on the way and should be there at {arrival}.
-              </p>
-            )}
+            {handoff === true && <BookLink dispatch />}
           </>
         )}
+        {booked && !handoff && (
+          <p className="voice-caption">{call.cues[cue][1]}</p>
+        )}
       </div>
+      <Board call={call} firm={firm} scene={scene} />
     </>
   );
 }
 
-function Guide({
-  visit,
-  selectSlot,
-  changeCall,
-}: {
-  visit: Visit;
-  selectSlot: (slot: number) => void;
-  changeCall: () => void;
-}) {
-  const { firm, call, step, slot } = visit;
-  const chooseTime = useCallback(
-    (event: MouseEvent<HTMLButtonElement>) => {
-      selectSlot(Number(event.currentTarget.value));
+interface PlayerProps {
+  call: Call;
+  children: ReactNode;
+  firm: Firm;
+  muted: boolean;
+  other: Call;
+  sound: () => void;
+  switchCall: () => void;
+}
+
+function Player({
+  children,
+  firm,
+  call,
+  other,
+  switchCall,
+  muted,
+  sound,
+}: PlayerProps) {
+  const audio: RefObject<HTMLAudioElement | null> = useRef(null);
+  const stage: RefObject<HTMLElement | null> = useRef(null);
+  const [elapsed, setElapsed] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const [silent, setSilent] = useState(false);
+  const scene = sceneAt(firm, call, elapsed);
+  const { duration } = call;
+  const ended = elapsed >= duration;
+  const started = playing || elapsed > 0;
+
+  const focusStage = useCallback(() => {
+    requestAnimationFrame(() => {
+      const node = stage.current;
+      if (
+        node &&
+        (node.getBoundingClientRect().top < 64 ||
+          window.innerWidth <= 740 ||
+          node.getBoundingClientRect().bottom > window.innerHeight - 50)
+      ) {
+        node.scrollIntoView({ block: "start" });
+      }
+    });
+  }, []);
+  const seek = useCallback(
+    (time: number) => {
+      const media = audio.current;
+      if (media && !silent) {
+        media.currentTime = time;
+      }
+      setElapsed(time);
+      if (time >= duration) {
+        media?.pause();
+        setPlaying(false);
+      }
     },
-    [selectSlot]
+    [duration, silent]
   );
-  if (step === 0) {
-    return (
-      <>
-        <div className="call-line">
-          <span className="dispatch-phone">
-            <Icon name="phone" />
-          </span>
-          <div>
-            <h2>{call.caller}</h2>
-            <span>
-              {call.city} · {firm.id === "diablo" ? "7:15 PM" : "9:15 AM"}
-            </span>
-          </div>
-          <svg
-            aria-hidden="true"
-            className="dispatch-wave"
-            fill="none"
-            stroke="currentColor"
-            strokeLinecap="round"
-            strokeWidth="3"
-            viewBox="0 0 85 36"
-          >
-            <path d="M2 16v4m5-9v14m5-17v20m5-14v8m5-17v26m5-29v32m5-23v14m5-10v6m5-9v12m5-16v20m5-23v26m5-19v12m5-9v6m5-12v18m5-15v12m5-11v10m5-7v4" />
-          </svg>
-        </div>
-        <blockquote>“{call.quote}”</blockquote>
-        <button className="change-call" onClick={changeCall} type="button">
-          <Icon name="swap" />
-          Try a different call
-        </button>
-      </>
+  const toggle = useCallback(() => {
+    const media = audio.current;
+    if (!media) {
+      return;
+    }
+    if (playing && !ended) {
+      media.pause();
+      setPlaying(false);
+      return;
+    }
+    focusStage();
+    if (ended) {
+      seek(0);
+    }
+    setPlaying(true);
+    if (!silent) {
+      media.play().catch((error: Error) => {
+        if (error.name !== "AbortError") {
+          setSilent(true);
+        }
+      });
+    }
+  }, [ended, focusStage, playing, seek, silent]);
+  const sync = useCallback(() => {
+    if (audio.current && !silent) {
+      setElapsed(Math.min(duration, audio.current.currentTime));
+    }
+  }, [duration, silent]);
+  const finish = useCallback(() => {
+    setPlaying(false);
+    setElapsed(duration);
+  }, [duration]);
+  const pause = useCallback(() => setPlaying(false), []);
+  const scrub = useCallback(
+    (event: ChangeEvent<HTMLInputElement>) =>
+      seek(event.currentTarget.valueAsNumber),
+    [seek]
+  );
+  const jump = useCallback(
+    (event: MouseEvent<HTMLButtonElement>) => {
+      seek(Number(event.currentTarget.value));
+      if (started) {
+        focusStage();
+      } else {
+        toggle();
+      }
+    },
+    [focusStage, seek, started, toggle]
+  );
+  const rewind = useCallback(() => {
+    seek(0);
+    focusStage();
+  }, [seek, focusStage]);
+
+  const unavailable = useCallback(() => setSilent(true), []);
+
+  // If the recording can't load, the same captions and board still play.
+  useEffect(() => {
+    if (!(silent && playing) || ended) {
+      return;
+    }
+    const timer = window.setInterval(
+      () => setElapsed((time) => Math.min(duration, time + 0.25)),
+      250
     );
+    return () => window.clearInterval(timer);
+  }, [duration, ended, playing, silent]);
+
+  let label = started ? "Resume" : "Play demo";
+  if (playing) {
+    label = "Pause";
   }
-  if (step === 1) {
-    return (
-      <>
-        <h2>
-          <Icon name="board" />
-          {call.skill}
-        </h2>
-        <p>
-          {call.reason}{" "}
-          {firm.id === "diablo"
-            ? "The 24-hour answering service passed the request to the assistant."
-            : ""}
-        </p>
-        <p>
-          Choose a window for {firm.id === "diablo" ? "tomorrow" : "today"}.
-        </p>
-        <div className="times">
-          {slots.map(({ time }, i) => (
+  if (ended) {
+    label = "Replay";
+  }
+  return (
+    <>
+      <section
+        aria-label="Dispatch simulation"
+        className="player"
+        data-playing={playing && !ended}
+        id="demo"
+        ref={stage}
+      >
+        <audio
+          muted={muted}
+          onEnded={finish}
+          onError={unavailable}
+          onPause={pause}
+          onTimeUpdate={sync}
+          preload="metadata"
+          ref={audio}
+          src={`/dispatch/${call.id}.mp3`}
+        >
+          <track
+            default
+            kind="captions"
+            label="English"
+            src={captions(call)}
+            srcLang="en"
+          />
+        </audio>
+        <div className="stage-ribbon">
+          <span>
+            <i />
+            {started ? chapters[scene.chapter].label : "Sample call"} ·{" "}
+            {call.city}
+          </span>
+          <span>{scene.time}</span>
+        </div>
+        <div className={`showcase ${started ? "live" : "poster"}`}>
+          {started ? (
+            <Playback call={call} firm={firm} scene={scene} />
+          ) : (
+            <>
+              <div className="story-copy">
+                <div className="speaking">
+                  <Icon name="phone" />
+                  {call.customer} is calling
+                </div>
+                <p className="spoken">“{call.cues[1][1]}”</p>
+              </div>
+              {children}
+            </>
+          )}
+        </div>
+        <div className="controls">
+          <button className="play" onClick={toggle} type="button">
+            <Icon name={playing && !ended ? "pause" : "play"} />
+            {label}
+          </button>
+          <input
+            aria-label="Seek through demo"
+            aria-valuetext={`${clock(elapsed)} of ${clock(duration)}`}
+            max={duration}
+            min="0"
+            onChange={scrub}
+            step="0.01"
+            style={{
+              backgroundImage: `linear-gradient(to right, var(--paint) ${(elapsed / duration) * 100}%, var(--rule) 0)`,
+            }}
+            type="range"
+            value={elapsed}
+          />
+          <span className="counter">
+            {clock(elapsed)} / {clock(duration)}
+          </span>
+          <button
+            aria-label="Restart from beginning"
+            className="control"
+            onClick={rewind}
+            type="button"
+          >
+            <Icon name="reset" />
+          </button>
+          <button
+            aria-label={muted ? "Unmute demo" : "Mute demo"}
+            className="control"
+            disabled={silent}
+            onClick={sound}
+            type="button"
+          >
+            <Icon name={muted || silent ? "mute" : "sound"} />
+          </button>
+        </div>
+        <div className="chapters">
+          {chapters.map(({ label: title, cue }, i) => (
             <button
-              aria-pressed={slot === i}
-              key={time}
-              onClick={chooseTime}
+              aria-current={started && scene.chapter === i ? "step" : undefined}
+              key={title}
+              onClick={jump}
               type="button"
-              value={i}
+              value={call.cues[cue][0]}
             >
-              {time}
-              <small>
-                {call.techs[i]} {slot === i && <Icon name="done" />}
-              </small>
+              <small>{clock(call.cues[cue][0])}</small>
+              {title}
             </button>
           ))}
         </div>
-      </>
-    );
-  }
-  return <Messages {...visit} />;
-}
-
-export function Demo({ firm }: { firm: Firm }) {
-  const [run, setRun] = useState(0);
-  const restart = useCallback(() => setRun((previous) => previous + 1), []);
-  return <Walkthrough firm={firm} key={run} restart={restart} />;
-}
-
-function Walkthrough({ firm, restart }: { firm: Firm; restart: () => void }) {
-  const [step, setStep] = useState(0);
-  const [slot, setSlot] = useState(0);
-  const [caller, setCaller] = useState(0);
-  const demo = useRef<HTMLElement>(null);
-  const [reply, setReply] = useState<Visit["reply"]>("waiting");
-  const showStep = useCallback(() => {
-    demo.current?.focus({ preventScroll: true });
-    demo.current?.scrollIntoView({ block: "start" });
-  }, []);
-  const reset = useCallback(() => {
-    restart();
-    requestAnimationFrame(() => document.getElementById("demo")?.focus());
-  }, [restart]);
-  const changeCall = useCallback(
-    () => setCaller((previous) => 1 - previous),
-    []
-  );
-  const advance = useCallback(() => {
-    setStep((previous) => previous + 1);
-    showStep();
-  }, [showStep]);
-  const accept = useCallback(() => {
-    setReply("accepted");
-    showStep();
-  }, [showStep]);
-  const requestCall = useCallback(() => {
-    setReply("callback");
-    showStep();
-  }, [showStep]);
-  const reviewCallback = useCallback(() => {
-    const callback = demo.current?.querySelector("details");
-    if (callback) {
-      callback.open = true;
-      callback.querySelector("summary")?.focus({ preventScroll: true });
-      callback.scrollIntoView({ block: "center" });
-    }
-  }, []);
-  const visit = { call: firm.calls[caller], firm, reply, slot, step };
-  const actions = [
-    "Find an open time",
-    firm.id === "diablo"
-      ? "Book and confirm tomorrow"
-      : "Book and text the customer",
-    "Simulate a delay",
-  ];
-  return (
-    <>
-      <div className="demo-label">
-        <strong>AI dispatch demo</strong>
-        <span>Sample calls · No texts sent</span>
-      </div>
-      <section
-        aria-label="Interactive dispatch demo"
-        className="demo"
-        id="demo"
-        ref={demo}
-        tabIndex={-1}
-      >
-        <div className="demo-top">
-          <ol aria-label="Demo progress" data-step={step + 1}>
-            {steps.map((label, i) => (
-              <li
-                aria-current={i === step ? "step" : undefined}
-                className={i <= step ? "reached" : ""}
-                key={label}
-              >
-                <span>{i < step ? <Icon name="done" /> : i + 1}</span>
-                {label}
-              </li>
-            ))}
-          </ol>
-          <button
-            aria-label="Restart demo"
-            className="restart"
-            onClick={reset}
-            type="button"
-          >
-            <Icon name="retry" /> <span>Restart</span>
-          </button>
-        </div>
-        <div className="demo-body">
-          <div className="guide">
-            <div aria-live="polite">
-              <div className="frame" key={`${step}-${caller}`}>
-                <Guide
-                  changeCall={changeCall}
-                  selectSlot={setSlot}
-                  visit={visit}
-                />
-              </div>
-            </div>
-            {step < 3 ? (
-              <button className="advance" onClick={advance} type="button">
-                {actions[step]}
-                <Icon name="arrow" />
-              </button>
-            ) : null}
-            {step === 3 && reply === "waiting" && (
-              <div>
-                <button className="advance" onClick={accept} type="button">
-                  Show the arrival text <Icon name="arrow" />
-                </button>
-                <button
-                  className="request-call"
-                  onClick={requestCall}
-                  type="button"
-                >
-                  Reply CALL to reschedule
-                </button>
-              </div>
-            )}
-            {step === 3 && reply !== "waiting" && (
-              <button
-                className="advance"
-                onClick={reviewCallback}
-                type="button"
-              >
-                {reply === "callback"
-                  ? "Review the callback"
-                  : "See who needs a call"}{" "}
-                <Icon name="arrow" />
-              </button>
-            )}
-            {step < 3 && (
-              <a className="jump" href="#board">
-                View dispatch board ↓
-              </a>
-            )}
-          </div>
-          <Board {...visit} />
-        </div>
       </section>
+      <div className="extras">
+        <p>
+          {silent
+            ? "Audio unavailable. Follow the captions."
+            : "Simulated call with AI voices. No messages sent."}
+        </p>
+        <button onClick={switchCall} type="button">
+          <Icon name="swap" />
+          Try another call · {other.job}
+        </button>
+      </div>
+      <details className="transcript">
+        <summary>Read the transcript</summary>
+        {call.cues.map(([start, line], i) => (
+          <p key={start}>
+            <b>{speaker(call, i)}</b>
+            {line}
+          </p>
+        ))}
+      </details>
     </>
+  );
+}
+
+export function Demo({
+  firm,
+  children,
+}: Pick<PlayerProps, "firm" | "children">) {
+  const [muted, setMuted] = useState(false);
+  const sound = useCallback(() => setMuted((value) => !value), []);
+  const [alternate, setAlternate] = useState(false);
+  const switchCall = useCallback(() => {
+    setAlternate((value) => !value);
+    requestAnimationFrame(() =>
+      document.getElementById("demo")?.scrollIntoView({ block: "start" })
+    );
+  }, []);
+  const call = firm.calls[alternate ? 1 : 0];
+  return (
+    <Player
+      call={call}
+      firm={firm}
+      key={call.id}
+      muted={muted}
+      other={firm.calls[alternate ? 0 : 1]}
+      sound={sound}
+      switchCall={switchCall}
+    >
+      {children}
+    </Player>
   );
 }
