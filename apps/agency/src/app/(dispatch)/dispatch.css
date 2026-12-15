@@ -702,7 +702,7 @@
     height: 36px;
   }
   .jordan .partner-logo {
-    height: 21px;
+    height: min(21px, 6vw);
   }
   .dispatch-header {
     gap: 7px;
