@@ -2,6 +2,7 @@ export const SITE = {
   bookingUrl: "https://cal.com/decocereus/intro",
   description:
     "Tell me where your business loses time or money. I’ll figure out what’s worth automating and build it for you.",
+  dispatchBookingUrl: "https://cal.com/decocereus",
   email: "amartya@decocereus.com",
   name: "decocereus",
   shareDescription:
