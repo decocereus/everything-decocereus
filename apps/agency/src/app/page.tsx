@@ -130,15 +130,22 @@ function About() {
               I’m <em>Amartya Singh.</em>
             </h2>
             <p>
-              I’ll sit down with you, get to know your business and find where
-              you’re losing time or money. Within two days, I’ll come back with
-              options and tell you which one I’d choose and why.
+              I’m an engineer with a habit of building software to get out of
+              doing the same thing twice.
             </p>
             <p>
-              I’ve built booking and payment systems for startups. On a gaming
-              platform, I automated a setup step that kept players waiting. I’ll
-              work with your team to find delays like that, build the fix and
-              test it with the people doing the work.
+              I’ve spent the last four years working on software that people
+              rely on to book rooms, take payments and move money.
+            </p>
+            <p>
+              Now I want to use what I’ve learned to help businesses put AI to
+              work.
+            </p>
+            <p>
+              I help teams figure out where they’re losing time or money and
+              what we can do about it. Sometimes that means building something
+              from scratch around the way their business works. Other times,
+              it’s as simple as setting up the right tools.
             </p>
             <div className="links">
               {LINKS.map((link) => (
@@ -155,20 +162,6 @@ function About() {
               ))}
             </div>
           </div>
-        </div>
-        <h3 className="stats-title">My engineering work</h3>
-        <div className="stats">
-          <p>
-            <strong>60s to 15s</strong>approximate wallet setup time after I
-            automated it
-          </p>
-          <p>
-            <strong>19% to 3%</strong>failure rate for opening trades, July to
-            September 2026
-          </p>
-          <p>
-            <strong>60,000+</strong>downloads of developer tools I helped build
-          </p>
         </div>
       </div>
     </section>

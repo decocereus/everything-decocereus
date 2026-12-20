@@ -12,7 +12,7 @@ A client may need an existing tool configured correctly, a connection between sy
 
 Established businesses with steady demand and startups with real operational bottlenecks. Look for repeated work that costs money, slows delivery or stops the team taking on more customers. The buyer might be an owner, a founder or an operations lead. The buyer may know exactly what is going wrong without knowing what to automate. Many visitors arrive from a direct message. Show them what changes in their work and who will build it.
 
-The hero explains the value to the buyer. Amartya’s background and track record belong in About. The “How I work” section covers both recommending and setting up existing tools and building new software from scratch.
+The hero explains the value to the buyer. About introduces the engineer the buyer will work with. Connect his habit of automating repeated work to what he offers businesses. Leave the delivery timeline to the process section and career details to the linked portfolio. The “How I work” section covers both recommending and setting up existing tools and building new software from scratch.
 
 Daybreak Café and its customers are fictional. Leo and Sarah run an online store. Leo calls Amartya about copying orders by hand every Monday. Once his report arrives in Slack, Sarah calls about her backlog of delivery questions. Her system sends tracking details and asks her to step in when a parcel goes missing. The examples also cover a shop reorder when a delivery is late, a service team’s double booking and a startup’s disputed invoice. Use these examples to explain decisions and safeguards. They are not client results.
 
@@ -37,7 +37,7 @@ These are the operating details for the practice. The public page starts with th
 
 ## Evidence and voice
 
-The founder is Amartya Singh. Lead with a problem he solved and how the work changed. Choose relevant evidence across his career instead of anchoring credibility to one employer. Do not suggest a current employer. The founder facts in `docs/about-amartya.md` at the repo root are engineering experience, separate from consultancy outcomes.
+The founder is Amartya Singh. His introduction covers four years working on bookings, payments and money movement. Explain when he builds custom software and when he sets up existing tools. Keep the founder introduction personal. Do not turn it into a list of employers or a row of engineering metrics. Do not suggest a current employer. The founder facts in `docs/about-amartya.md` at the repo root are engineering experience, separate from consultancy outcomes.
 
 - Automated wallet setup at a gaming startup, cutting the wait from about 60 seconds to 15. Worked on hotel bookings, payment integrations and airport operations software.
 - The failure rate for opening trades on a system he worked on fell from roughly 19% in July 2026 to 3% in September 2026. Keep the period explicit.

@@ -308,33 +308,6 @@
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
-.stats-title {
-  padding-top: 2rem;
-  margin: 54px 0 22px;
-  font-size: 16px;
-  font-weight: 515;
-  letter-spacing: -0.01em;
-  border-top: 1px solid #ffffff47;
-}
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 40px;
-}
-.stats p {
-  max-width: 31ch;
-  font-size: 16px;
-  color: #eaefff;
-}
-.stats strong {
-  display: block;
-  margin-bottom: 9px;
-  font-size: clamp(32px, 3.17vw, 50px);
-  font-weight: 515;
-  line-height: 1.17;
-  color: #fffdf1;
-  letter-spacing: -0.065em;
-}
 .qgrid {
   grid-template-columns: 42% 50%;
   align-items: start;
@@ -476,9 +449,6 @@
   .answers {
     padding-top: 4px;
   }
-  .stats {
-    gap: 18px;
-  }
   .closing .wrap {
     grid-template-columns: 1fr 28%;
     gap: 2%;
@@ -509,23 +479,6 @@
   .output dl > div,
   .decision {
     font-size: 15px;
-  }
-  .stats {
-    grid-template-columns: 1fr;
-    gap: 17px;
-  }
-  .stats p {
-    display: grid;
-    grid-template-columns: 40% 60%;
-    align-items: center;
-    max-width: none;
-    font-size: 15px;
-  }
-  .stats strong {
-    font-size: 6.6vw;
-  }
-  .stats-title {
-    margin: 32px 0 22px;
   }
   .closing .wrap {
     grid-template-columns: 100%;
