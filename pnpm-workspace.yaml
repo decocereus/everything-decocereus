@@ -3,6 +3,8 @@ packages:
 
 allowBuilds:
   core-js: false
+  # Convex bundles with esbuild; its platform binary arrives as an optional dependency.
+  esbuild: false
 
 minimumReleaseAge: 10080
 minimumReleaseAgeExclude:

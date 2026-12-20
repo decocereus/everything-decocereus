@@ -10,10 +10,11 @@ import {
   useRef,
   useState,
 } from "react";
-import { BookLink } from "@/components/brand.tsx";
 import type { Call } from "./calls.ts";
+import { DispatchBookLink } from "./dispatch-book-link.tsx";
 import type { Firm } from "./firms.ts";
 import { captions, chapters, clock, sceneAt, speaker } from "./playback.ts";
+import { trackEngaged } from "./tracking.ts";
 
 const icons = {
   board: "M3 5H21V20H3ZM7 3V7M17 3V7M3 10H21M8 14H10M14 14H16M8 17H10",
@@ -169,7 +170,9 @@ function Playback({ firm, call, scene }: FrameProps) {
             <p className={handoff ? "spoken recap" : "spoken"}>
               {handoff ? call.cues[cue][1] : `“${call.cues[cue][1]}”`}
             </p>
-            {handoff === true && <BookLink dispatch />}
+            {handoff === true && (
+              <DispatchBookLink firmSlug={firm.slug} placement="demo" />
+            )}
           </>
         )}
         {booked && !handoff && (
@@ -247,6 +250,7 @@ function Player({
       setPlaying(false);
       return;
     }
+    trackEngaged(firm.slug, "demo_play");
     focusStage();
     if (ended) {
       seek(0);
@@ -259,7 +263,7 @@ function Player({
         }
       });
     }
-  }, [ended, focusStage, playing, seek, silent]);
+  }, [ended, firm.slug, focusStage, playing, seek, silent]);
   const sync = useCallback(() => {
     if (audio.current && !silent) {
       setElapsed(Math.min(duration, audio.current.currentTime));

@@ -1,6 +1,8 @@
 import Image from "next/image";
-import { BookLink, Brand } from "@/components/brand.tsx";
+import { Brand } from "@/components/brand.tsx";
 import { Demo } from "./demo.tsx";
+import { DispatchBookLink } from "./dispatch-book-link.tsx";
+import { DispatchTracker } from "./dispatch-tracker.tsx";
 import type { Firm } from "./firms.ts";
 import { ServiceVan } from "./service-van.tsx";
 import "./dispatch.css";
@@ -8,6 +10,7 @@ import "./dispatch.css";
 export function DispatchPage({ firm }: { firm: Firm }) {
   return (
     <div className={`dispatch ${firm.id}`} id="start">
+      <DispatchTracker firmSlug={firm.slug} />
       <a className="skip" href="#demo">
         Skip to demo
       </a>
@@ -26,7 +29,7 @@ export function DispatchPage({ firm }: { firm: Firm }) {
             unoptimized
             width={165}
           />
-          <BookLink dispatch />
+          <DispatchBookLink firmSlug={firm.slug} placement="header" />
         </div>
       </header>
       <main className="wrap">
@@ -47,7 +50,7 @@ export function DispatchPage({ firm }: { firm: Firm }) {
             <h2>
               What changes for <em>your team?</em>
             </h2>
-            <BookLink dispatch />
+            <DispatchBookLink firmSlug={firm.slug} placement="footer" />
           </div>
           <div>
             <h3>Today</h3>

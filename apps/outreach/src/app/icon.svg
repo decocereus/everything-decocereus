@@ -1,0 +1,14 @@
+<svg
+  height="64"
+  viewBox="0 0 64 64"
+  width="64"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <title>decocereus</title>
+  <rect fill="#2344d5" height="64" rx="14" width="64" />
+  <g fill="none" stroke="#fff9e9" transform="translate(7 10) scale(1.25)">
+    <path d="M32 1v21a13 13 0 1 1-13-13h6" stroke-width="5.7" />
+    <path d="M25 15v7a6 6 0 1 1-6-6h1" stroke-width="4.2" />
+    <circle cx="24.5" cy="4" fill="#ff8a48" r="3" stroke="none" />
+  </g>
+</svg>

@@ -12,6 +12,7 @@ export interface Firm {
   manual: string;
   name: string;
   problem: string;
+  slug: string;
 }
 
 export const diablo: Firm = {
@@ -31,6 +32,7 @@ export const diablo: Firm = {
   name: "Diablo Plumbing",
   problem:
     "Watch an AI assistant turn an evening call into a confirmed ServiceTitan visit and keep the customer updated the next day.",
+  slug: "diablo-plumbing",
 };
 
 export const princeton: Firm = {
@@ -50,6 +52,7 @@ export const princeton: Firm = {
   name: "Princeton Air Conditioning",
   problem:
     "Watch an AI assistant match a caller to a qualified tech in ServiceTitan and follow up before the customer has to call again.",
+  slug: "princeton-air-conditioning",
 };
 
 export const jordan: Firm = {
@@ -69,9 +72,15 @@ export const jordan: Firm = {
   name: "Jordan Air + Heat + Plumbing",
   problem:
     "Watch an AI assistant check your dispatch system, text a revised arrival time and put a promised callback on the board.",
+  slug: "jordan-air-heat-plumbing",
 };
 
-export function dispatchMetadata(firm: Firm, slug: string): Metadata {
+export const FIRM_SLUGS: ReadonlySet<string> = new Set(
+  [diablo, princeton, jordan].map((firm) => firm.slug)
+);
+
+export function dispatchMetadata(firm: Firm): Metadata {
+  const { slug } = firm;
   const title = `Dispatch demo for ${firm.name} | Decocereus`;
   return {
     alternates: { canonical: `/${slug}` },

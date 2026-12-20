@@ -1,0 +1,37 @@
+{
+  "name": "outreach",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Private outreach monitor",
+  "author": "decocereus",
+  "type": "module",
+  "scripts": {
+    "build": "next build",
+    "check": "ultracite check",
+    "convex:dev": "convex dev",
+    "dev": "next dev --port 3003",
+    "fix": "ultracite fix",
+    "react:doctor": "react-doctor . --no-telemetry --no-supply-chain",
+    "start": "next start --port 3003",
+    "test": "node --test tests/*.test.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@base-ui/react": "1.7.0",
+    "convex": "1.51.2",
+    "next": "16.3.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.3",
+    "@types/node": "^26.2.0",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.4",
+    "baseline-browser-mapping": "2.11.13",
+    "geist": "1.5.1",
+    "react-doctor": "0.9.11",
+    "tailwindcss": "^4.3.3",
+    "typescript": "7.0.2"
+  }
+}
