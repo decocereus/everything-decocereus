@@ -24,7 +24,7 @@ typography:
 
 # Daybreak Café
 
-The hero opens on a shop owner, two teammates, a creator and a freelancer. Each has a job that keeps interrupting their day. Follow Leo and Sarah at the team table. Leo calls first. Show him enjoying his coffee while Sarah still has emails to answer. After her call, turn Amartya toward her and show the tracking replies on her laptop. Both teammates smile as the focus returns to the rest of the room. The rest of the café stays active.
+The hero opens on a shop owner, two teammates, a dispatcher and a startup founder. Each has a job that keeps interrupting their day. Follow Leo and Sarah at the team table. Leo calls first. Show him enjoying his coffee while Sarah still has emails to answer. After her call, turn Amartya toward her and show the tracking replies on her laptop. Both teammates smile as the focus returns to the rest of the room. The rest of the café stays active.
 
 ## Layout and illustration
 
@@ -38,7 +38,7 @@ The hero opens on a shop owner, two teammates, a creator and a freelancer. Each 
 
 Seven captions span nine weighted visual beats. Keep Sarah’s caption in place from her call through the tracking replies. Keep the final question in place as the neighbours ask for help and the café settles down. Native page scroll advances the story over 2.55 times the viewport height, using a reference height between 520 and 1150 pixels. The stage then scrolls away. Keep scroll reversible and let a fast pass jump directly to the current beat.
 
-The café fills the width on desktop. On phones, the camera follows the story and visitors can swipe across the room. Short landscape screens put the copy beside the scene. Check the shop, team, creator and freelancer at both ends of a swipe.
+The café fills the width on desktop. On phones, the camera follows the story and visitors can swipe across the room. Short landscape screens put the copy beside the scene. Check the shop, team, dispatcher and founder at both ends of a swipe.
 
 Honor the visitor’s system preference for reduced motion. Keep captions and changes in the work visible when camera movement and gestures stop. Pause loops outside the viewport.
 

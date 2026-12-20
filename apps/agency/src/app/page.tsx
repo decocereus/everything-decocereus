@@ -135,9 +135,10 @@ function About() {
               options and tell you which one I’d choose and why.
             </p>
             <p>
-              I started as an engineer at Amadeus in London, building software
-              for airport operations. I’m the one who’ll build your system, test
-              it and help you settle in once it’s running.
+              I’ve built booking and payment systems for startups. On a gaming
+              platform, I automated a setup step that kept players waiting. I’ll
+              work with your team to find delays like that, build the fix and
+              test it with the people doing the work.
             </p>
             <div className="links">
               {LINKS.map((link) => (
@@ -158,13 +159,15 @@ function About() {
         <h3 className="stats-title">My engineering work</h3>
         <div className="stats">
           <p>
-            <strong>20+</strong>airlines used the app I worked on at Amadeus
+            <strong>60s to 15s</strong>approximate wallet setup time after I
+            automated it
           </p>
           <p>
-            <strong>19% to 3%</strong>failure rate on systems I built
+            <strong>19% to 3%</strong>failure rate for opening trades, July to
+            September 2026
           </p>
           <p>
-            <strong>60,000+</strong>downloads of developer tools I built
+            <strong>60,000+</strong>downloads of developer tools I helped build
           </p>
         </div>
       </div>
