@@ -9,7 +9,7 @@ import { bookingHref, trackDispatchEvent } from "./tracking.ts";
 const labels: Record<Placement, string> = {
   demo: "Book 15 min",
   footer: "Book 15 min with Amartya",
-  header: "Book 15 min",
+  header: "Book a call",
 };
 
 // Tags the Cal.com booking with the firm, touch and session, so the webhook can close the funnel.
