@@ -66,6 +66,8 @@ export const prospectFields = {
   channel,
   companyWebsite: v.optional(v.string()),
   createdAt: v.number(),
+  // Amartya wants a prototype built for this firm. Cleared once prototypeLive is set.
+  demoRequested: v.optional(v.boolean()),
   email: v.string(),
   emailBody: v.optional(v.string()),
   emailConfidence: v.optional(emailConfidence),

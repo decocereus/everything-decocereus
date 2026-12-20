@@ -37,6 +37,7 @@ import { shortDate } from "@/lib/time.ts";
 import { api } from "../../../convex/_generated/api.js";
 import { CallDetails, LinkToFirm } from "./call-details.tsx";
 import { CopyButton } from "./copy.tsx";
+import { DemoRequest } from "./demo-request.tsx";
 import { DiscardGuard, useUnloadGuard } from "./discard.tsx";
 import { Engagement } from "./engagement.tsx";
 import type { Model } from "./model.ts";
@@ -372,9 +373,12 @@ function FirmContent({
               <span className="sr-only"> (untracked, opens in a new tab)</span>
             </a>
           ) : (
-            <span className="proto-pending">
-              agents.decocereus.com/{firmSlug} · Not published yet
-            </span>
+            <>
+              <span className="proto-pending">
+                agents.decocereus.com/{firmSlug} · Not published yet
+              </span>
+              <DemoRequest prospect={prospect} token={token} />
+            </>
           )}
         </div>
       </SheetHead>

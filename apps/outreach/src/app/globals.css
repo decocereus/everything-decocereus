@@ -1726,6 +1726,61 @@
     text-decoration: none;
   }
 
+  /* Outline until requested; the hit area grows past the pill without moving it. */
+  .demo-request {
+    color: var(--color-secondary);
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--color-line);
+  }
+
+  .demo-request::after {
+    position: absolute;
+    inset: -8px -2px;
+    content: "";
+  }
+
+  .demo-request[aria-pressed="true"] {
+    color: var(--color-viewed);
+    background: var(--color-viewed-bg);
+    box-shadow: none;
+  }
+
+  .demo-request[data-tone] {
+    color: var(--tone);
+    background: var(--wash);
+    box-shadow: none;
+  }
+
+  .demo-dot {
+    width: 6px;
+    height: 6px;
+    background: currentcolor;
+    border-radius: 99px;
+  }
+
+  /* Demo vs no demo: one calm line under the funnel. */
+  .demo-split {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    align-items: center;
+    margin-top: 12px;
+    font-size: var(--text-meta);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-muted);
+  }
+
+  .demo-split dt {
+    display: inline;
+    margin-right: 6px;
+    font-weight: 550;
+    color: var(--color-secondary);
+  }
+
+  .demo-split dd {
+    display: inline;
+  }
+
   /* A bottom-center toast, so a skip never moves the list under the reader. */
   .notice {
     position: fixed;
@@ -2321,6 +2376,7 @@
 
   .btn-quiet:hover,
   .btn-icon:hover,
+  .demo-request:not([aria-pressed="true"], [data-tone]):hover,
   .split-main:hover,
   .split-touch:hover,
   .more:hover,
@@ -2914,6 +2970,10 @@
   .day-events .event,
   .day-events .more {
     min-height: 36px;
+  }
+
+  .demo-request::after {
+    inset: -12px -4px;
   }
 }
 

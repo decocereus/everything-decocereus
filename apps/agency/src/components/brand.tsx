@@ -24,10 +24,12 @@ export function Brand() {
 export function BookLink({
   dispatch = false,
   href,
+  label,
   onClick,
 }: {
   dispatch?: boolean;
   href?: string;
+  label?: string;
   onClick?: () => void;
 }) {
   return (
@@ -38,7 +40,7 @@ export function BookLink({
       rel="noopener"
       target="_blank"
     >
-      {dispatch ? "Book a 15-minute call" : "Book a call"}
+      {label ?? (dispatch ? "Book a 15-minute call" : "Book a call")}
       <svg
         aria-hidden="true"
         fill="none"

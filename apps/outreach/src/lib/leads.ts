@@ -95,6 +95,42 @@ export function isActiveOutreach(
   );
 }
 
+export interface DemoCohort {
+  booked: number;
+  engaged: number;
+  sent: number;
+}
+
+// Sent firms split by whether their prototype was live, to see whether building demos pays.
+// A booking or CTA click counts as engaged too, so each count is "got at least this far".
+export function demoSplit(
+  prospects: readonly Pick<
+    Prospect,
+    "firmSlug" | "outreachStatus" | "prototypeLive"
+  >[],
+  progress: Map<string, Progress>
+): { withDemo: DemoCohort; withoutDemo: DemoCohort } {
+  const withDemo = { booked: 0, engaged: 0, sent: 0 };
+  const withoutDemo = { booked: 0, engaged: 0, sent: 0 };
+  const seen = new Set<string>();
+  for (const prospect of prospects) {
+    if (prospect.outreachStatus !== "sent" || seen.has(prospect.firmSlug)) {
+      continue;
+    }
+    seen.add(prospect.firmSlug);
+    const cohort = prospect.prototypeLive ? withDemo : withoutDemo;
+    const firm = progress.get(prospect.firmSlug);
+    cohort.sent += 1;
+    if (firm?.engaged || firm?.clicked || firm?.booked) {
+      cohort.engaged += 1;
+    }
+    if (firm?.booked) {
+      cohort.booked += 1;
+    }
+  }
+  return { withDemo, withoutDemo };
+}
+
 export const CONFIDENCE_LABELS: Record<EmailConfidence, string> = {
   "pattern-guess": "Pattern",
   unverified: "Unverified",

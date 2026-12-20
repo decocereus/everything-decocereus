@@ -6,6 +6,12 @@ import type { Placement } from "@/lib/outreach.ts";
 import { SITE } from "@/lib/site.ts";
 import { bookingHref, trackDispatchEvent } from "./tracking.ts";
 
+const labels: Record<Placement, string> = {
+  demo: "Book 15 min",
+  footer: "Book 15 min with Amartya",
+  header: "Book 15 min",
+};
+
 // Tags the Cal.com booking with the firm, touch and session, so the webhook can close the funnel.
 export function DispatchBookLink({
   firmSlug,
@@ -25,5 +31,7 @@ export function DispatchBookLink({
       }),
     [firmSlug, placement]
   );
-  return <BookLink dispatch href={href} onClick={click} />;
+  return (
+    <BookLink dispatch href={href} label={labels[placement]} onClick={click} />
+  );
 }

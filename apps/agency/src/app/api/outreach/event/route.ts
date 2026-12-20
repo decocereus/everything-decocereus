@@ -4,6 +4,7 @@ import {
   isTouch,
   oneOf,
   PLACEMENTS,
+  TRACKED_SLUGS,
   TRIGGERS,
 } from "@/lib/outreach.ts";
 import {
@@ -22,7 +23,8 @@ export async function POST(request: Request) {
       body &&
       eventType &&
       typeof body.firmSlug === "string" &&
-      FIRM_SLUGS.has(body.firmSlug) &&
+      // A prototype page reports its own firm. The root page may report any firm we wrote to.
+      (body.path === "/" ? TRACKED_SLUGS : FIRM_SLUGS).has(body.firmSlug) &&
       isTouch(body.touch)
     )
   ) {

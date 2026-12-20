@@ -14,6 +14,7 @@ import {
   stageOf,
   type Touch,
 } from "@/lib/funnel.ts";
+import { type DemoCohort, demoSplit } from "@/lib/leads.ts";
 import {
   fullDateTime,
   relativeDay,
@@ -110,6 +111,39 @@ function FunnelCard({
   return cell ? <Hint label={explanation}>{button}</Hint> : button;
 }
 
+function cohortLine({ booked, engaged, sent }: DemoCohort) {
+  return `${sent} sent · ${engaged} engaged · ${booked} booked`;
+}
+
+// Is building a demo worth it? Shown once something has been sent.
+function DemoSplit({
+  progress,
+  prospects,
+}: {
+  progress: Map<string, Progress> | undefined;
+  prospects: ProspectDoc[] | undefined;
+}) {
+  if (!(prospects && progress)) {
+    return null;
+  }
+  const { withDemo, withoutDemo } = demoSplit(prospects, progress);
+  if (withDemo.sent + withoutDemo.sent === 0) {
+    return null;
+  }
+  return (
+    <dl aria-label="Demo versus no demo" className="demo-split">
+      <div>
+        <dt>With demo</dt>
+        <dd>{cohortLine(withDemo)}</dd>
+      </div>
+      <div>
+        <dt>Without demo</dt>
+        <dd>{cohortLine(withoutDemo)}</dd>
+      </div>
+    </dl>
+  );
+}
+
 export interface PipelineProps {
   error: Error | undefined;
   filter: FunnelStage | null;
@@ -148,6 +182,7 @@ export function Pipeline(props: PipelineProps) {
   return (
     <>
       <FunnelCards cells={funnel} filter={filter} onFilter={props.onFilter} />
+      <DemoSplit progress={props.progress} prospects={prospects} />
       <section aria-labelledby="pipeline-title" className="section-gap">
         <div className="bar">
           <div className="bar-title">

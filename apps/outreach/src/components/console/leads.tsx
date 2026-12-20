@@ -20,6 +20,7 @@ import {
   restoredStatus,
 } from "@/lib/leads.ts";
 import { api } from "../../../convex/_generated/api.js";
+import { DemoRequest } from "./demo-request.tsx";
 import { matchesSearch } from "./model.ts";
 import { ConfidencePill, FirmMark } from "./stage.tsx";
 import type { OpenSheet, ProspectDoc } from "./types.ts";
@@ -268,6 +269,7 @@ function LeadList({
   prospects,
   query,
   shown,
+  token,
 }: LeadsProps & {
   busy: string | null;
   onRestore: (prospect: ProspectDoc) => void;
@@ -322,6 +324,7 @@ function LeadList({
               onRestore={onRestore}
               onSkip={onSkip}
               prospect={prospect}
+              token={token}
             />
           ))}
         </ul>
@@ -378,12 +381,14 @@ function LeadRow({
   onRestore,
   onSkip,
   prospect,
+  token,
 }: {
   busy: boolean;
   onOpen: OpenSheet;
   onRestore: (prospect: ProspectDoc) => void;
   onSkip: (prospect: ProspectDoc) => void;
   prospect: ProspectDoc;
+  token: string;
 }) {
   const { firmName, firmSlug } = prospect;
   const skipped = prospect.outreachStatus === "skipped";
@@ -463,9 +468,11 @@ function LeadRow({
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
           ) : (
-            <span className="badge badge-sm" data-tone="past">
-              No demo yet
-            </span>
+            <DemoRequest
+              describedBy={nameId}
+              prospect={prospect}
+              token={token}
+            />
           )}
         </span>
       </div>

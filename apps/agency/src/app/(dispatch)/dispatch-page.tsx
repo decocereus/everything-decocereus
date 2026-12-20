@@ -4,10 +4,10 @@ import { Demo } from "./demo.tsx";
 import { DispatchBookLink } from "./dispatch-book-link.tsx";
 import { DispatchTracker } from "./dispatch-tracker.tsx";
 import type { Firm } from "./firms.ts";
-import { ServiceVan } from "./service-van.tsx";
 import "./dispatch.css";
 
 export function DispatchPage({ firm }: { firm: Firm }) {
+  const [width, height] = firm.logoSize;
   return (
     <div className={`dispatch ${firm.id}`} id="start">
       <DispatchTracker firmSlug={firm.slug} />
@@ -23,11 +23,11 @@ export function DispatchPage({ firm }: { firm: Firm }) {
           <Image
             alt={firm.name}
             className="partner-logo"
-            height={54}
+            height={height}
             loading="eager"
             src={firm.logo}
             unoptimized
-            width={165}
+            width={width}
           />
           <DispatchBookLink firmSlug={firm.slug} placement="header" />
         </div>
@@ -35,28 +35,30 @@ export function DispatchPage({ firm }: { firm: Firm }) {
       <main className="wrap">
         <div className="dispatch-hero">
           <p className="byline">
-            Built for <strong>{firm.name}</strong> by Amartya, Decocereus
+            Built for <strong>{firm.name}</strong>
           </p>
           <h1>
             {firm.headline[0]} <em>{firm.headline[1]}</em>
           </h1>
-          <p className="problem">{firm.problem}</p>
         </div>
-        <Demo firm={firm}>
-          <ServiceVan firm={firm} />
-        </Demo>
+        <Demo firm={firm} />
         <section className="dispatch-close" id="your-team">
-          <div>
-            <h2>
-              What changes for <em>your team?</em>
-            </h2>
+          <dl>
+            <div>
+              <dt>Today</dt>
+              <dd>
+                Your dispatcher takes the call, books the visit and texts the
+                customer.
+              </dd>
+            </div>
+            <div>
+              <dt>Automated</dt>
+              <dd>Your dispatcher only gets the jobs that need a decision.</dd>
+            </div>
+          </dl>
+          <div className="invite">
+            <p>Want to try this on your own board?</p>
             <DispatchBookLink firmSlug={firm.slug} placement="footer" />
-          </div>
-          <div>
-            <h3>Today</h3>
-            <p>{firm.manual}</p>
-            <h3>With the assistant</h3>
-            <p>{firm.automatic}</p>
           </div>
         </section>
       </main>

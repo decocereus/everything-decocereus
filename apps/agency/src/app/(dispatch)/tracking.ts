@@ -65,9 +65,12 @@ function sessionId() {
   return tabId;
 }
 
-export function bookingHref(firmSlug: string) {
+export function bookingHref(
+  firmSlug: string,
+  baseUrl: string = SITE.dispatchBookingUrl
+) {
   const { isTest, touch } = visitFor(firmSlug);
-  return buildBookingUrl(SITE.dispatchBookingUrl, {
+  return buildBookingUrl(baseUrl, {
     firmSlug,
     isTest,
     sessionId: sessionId(),

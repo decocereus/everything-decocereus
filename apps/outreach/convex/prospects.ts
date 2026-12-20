@@ -58,6 +58,7 @@ export const MAX_UPSERT = 100;
 export interface ProspectInput {
   channel?: "email" | "linkedin";
   companyWebsite?: string;
+  demoRequested?: boolean;
   email?: string;
   emailBody?: string;
   emailConfidence?: EmailConfidence;
@@ -141,7 +142,7 @@ function parseField(key: string, raw: unknown): Parsed<unknown> {
       ? { ok: true, value }
       : { error: `${key}: one of ${values.join(", ")}`, ok: false };
   }
-  if (key === "prototypeLive") {
+  if (key === "demoRequested" || key === "prototypeLive") {
     return typeof raw === "boolean"
       ? { ok: true, value: raw }
       : { error: `${key}: must be a boolean`, ok: false };
@@ -160,6 +161,7 @@ const KNOWN = new Set<string>([
   ...Object.keys(TEXT_LIMITS),
   ...TIME_KEYS,
   "channel",
+  "demoRequested",
   "emailConfidence",
   "outreachStatus",
   "prototypeLive",
@@ -257,6 +259,17 @@ function isEmpty(value: unknown) {
   return value === undefined || (typeof value === "string" && !value.trim());
 }
 
+// A live demo answers the request for one.
+export function settleDemoRequest<T extends Partial<ProspectRow>>(
+  row: Partial<ProspectRow>,
+  patch: T
+): T {
+  const merged = { ...row, ...patch };
+  return merged.prototypeLive && merged.demoRequested
+    ? { ...patch, demoRequested: false }
+    : patch;
+}
+
 // A status only moves forward unless overwrite says otherwise: lead → draft → sent → skipped.
 const STATUS_RANK: Record<OutreachStatus, number> = {
   draft: 1,
@@ -269,20 +282,23 @@ export function newProspect(input: ProspectInput, now: number): ProspectRow {
   const { firmName, firmSlug, ...fields } = input;
   const outreachStatus =
     input.outreachStatus ?? (hasEmailDraft(input) ? "draft" : "lead");
-  return {
-    ...fields,
-    channel: input.channel ?? "email",
-    createdAt: now,
-    email: input.email ?? "",
-    firmName: firmName ?? "",
-    firmSlug,
-    notes: input.notes ?? "",
-    outreachStatus,
-    owner: input.owner ?? "",
-    sentAt: outreachStatus === "sent" ? (input.sentAt ?? now) : input.sentAt,
-    source: input.source ?? "treg",
-    updatedAt: now,
-  };
+  return settleDemoRequest(
+    {},
+    {
+      ...fields,
+      channel: input.channel ?? "email",
+      createdAt: now,
+      email: input.email ?? "",
+      firmName: firmName ?? "",
+      firmSlug,
+      notes: input.notes ?? "",
+      outreachStatus,
+      owner: input.owner ?? "",
+      sentAt: outreachStatus === "sent" ? (input.sentAt ?? now) : input.sentAt,
+      source: input.source ?? "treg",
+      updatedAt: now,
+    }
+  );
 }
 
 // What an upsert changes on an existing row; empty when nothing would.
@@ -326,7 +342,7 @@ export function mergeProspect(
   if (patch.outreachStatus === "sent" && merged.sentAt === undefined) {
     patch.sentAt = now;
   }
-  return patch as ProspectPatch;
+  return settleDemoRequest(existing, patch as ProspectPatch);
 }
 
 // PATCH writes what it is given and clears what it is told to.
@@ -346,5 +362,5 @@ export function patchProspect(
   if (status === "sent" && existing.sentAt === undefined && !touchesSentAt) {
     patch.sentAt = now;
   }
-  return patch as ProspectPatch;
+  return settleDemoRequest(existing, patch as ProspectPatch);
 }

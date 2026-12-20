@@ -680,3 +680,64 @@ test("PATCH writes what it is given and clears what it is told to", () => {
     { outreachStatus: "sent", sentAt: 2e12 }
   );
 });
+
+test("agents can flag a demo request, and a live demo clears it", () => {
+  assert.equal(
+    parseProspect({ demoRequested: "yes", firmSlug: "a" }).error,
+    "demoRequested: must be a boolean"
+  );
+  assert.deepEqual(
+    parseProspect({ demoRequested: null, firmSlug: "a" }, { clearable: true })
+      .value.clear,
+    ["demoRequested"]
+  );
+  assert.equal(
+    newProspect({ demoRequested: true, firmName: "A", firmSlug: "a" }, NOW)
+      .demoRequested,
+    true
+  );
+  assert.equal(
+    newProspect(
+      {
+        demoRequested: true,
+        firmName: "A",
+        firmSlug: "a",
+        prototypeLive: true,
+      },
+      NOW
+    ).demoRequested,
+    false
+  );
+
+  const flagged = row({ demoRequested: true });
+  assert.deepEqual(
+    mergeProspect(
+      flagged,
+      { firmSlug: "acme", prototypeLive: true },
+      false,
+      NOW
+    ),
+    { demoRequested: false, prototypeLive: true }
+  );
+  assert.deepEqual(
+    mergeProspect(row(), { demoRequested: true, firmSlug: "acme" }, false, NOW),
+    { demoRequested: true }
+  );
+  assert.deepEqual(
+    mergeProspect(
+      row({ prototypeLive: true }),
+      { demoRequested: true, firmSlug: "acme" },
+      false,
+      NOW
+    ),
+    { demoRequested: false }
+  );
+  assert.deepEqual(
+    patchProspect(flagged, { firmSlug: "acme", prototypeLive: true }, [], NOW),
+    { demoRequested: false, prototypeLive: true }
+  );
+  assert.deepEqual(
+    patchProspect(flagged, { firmSlug: "acme", prototypeLive: false }, [], NOW),
+    { prototypeLive: false }
+  );
+});

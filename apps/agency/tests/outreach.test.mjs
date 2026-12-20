@@ -1,16 +1,21 @@
 import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
+import { statSync } from "node:fs";
 import test from "node:test";
 import {
   diablo,
   FIRM_SLUGS,
+  guimarin,
   jordan,
   princeton,
+  rock,
+  rocket,
 } from "../src/app/(dispatch)/firms.ts";
 import {
   buildBookingUrl,
   isFirmSlug,
   sanitizeTouch,
+  TRACKED_SLUGS,
 } from "../src/lib/outreach.ts";
 import {
   detectLikelyBot,
@@ -20,24 +25,53 @@ import {
 import { SITE } from "../src/lib/site.ts";
 
 test("firm slugs match their routes and pass validation", () => {
+  const firms = [diablo, princeton, jordan, guimarin, rock, rocket];
   assert.deepEqual(
-    [diablo, princeton, jordan].map((firm) => firm.slug),
+    firms.map((firm) => firm.slug),
     [
       "diablo-plumbing",
       "princeton-air-conditioning",
       "jordan-air-heat-plumbing",
+      "w-b-guimarin-and-co",
+      "rock-plumbing-heating-and-air",
+      "rocket-cooling",
     ]
   );
-  for (const firm of [diablo, princeton, jordan]) {
+  for (const firm of firms) {
     assert.ok(isFirmSlug(firm.slug));
+    const page = new URL(
+      `../src/app/(dispatch)/${firm.slug}/page.tsx`,
+      import.meta.url
+    );
+    assert.ok(statSync(page).size > 0);
   }
   assert.deepEqual(
     [...FIRM_SLUGS],
-    [diablo, princeton, jordan].map((firm) => firm.slug)
+    firms.map((firm) => firm.slug)
   );
   assert.equal(FIRM_SLUGS.has("not-a-real-firm"), false);
   assert.equal(isFirmSlug("Diablo"), false);
   assert.equal(isFirmSlug("a".repeat(81)), false);
+});
+
+test("root-page tracking accepts prototype and no-demo firms only", () => {
+  for (const slug of FIRM_SLUGS) {
+    assert.ok(TRACKED_SLUGS.has(slug), slug);
+  }
+  const noDemo = [...TRACKED_SLUGS].filter((slug) => !FIRM_SLUGS.has(slug));
+  assert.deepEqual(noDemo, [
+    "ward-plumbing-heating-and-air",
+    "sierra-pacific-home-and-comfort",
+    "affordable-heating-and-air",
+    "bakersfield-plumbing-company",
+    "hander-plumbing-and-heating",
+    "dan-wood-company",
+    "willis-mechanical",
+  ]);
+  for (const slug of TRACKED_SLUGS) {
+    assert.ok(isFirmSlug(slug), slug);
+  }
+  assert.equal(TRACKED_SLUGS.has("random-plumber"), false);
 });
 
 test("touch keeps safe ids and falls back to direct", () => {

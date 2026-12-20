@@ -180,6 +180,10 @@ export const summary = internalQuery({
       ])
     );
     const names = new Map(prospects.map((p) => [p.firmSlug, p.firmName]));
+    // Firms Amartya flagged for a prototype, waiting on an agent to build it.
+    const demoRequested = prospects
+      .filter((prospect) => prospect.demoRequested && !prospect.prototypeLive)
+      .map(({ firmName, firmSlug }) => ({ firmName, firmSlug }));
     const recent =
       since === undefined
         ? human.slice(-RECENT_EVENTS)
@@ -188,6 +192,8 @@ export const summary = internalQuery({
             .slice(-MAX_SINCE_EVENTS);
     return {
       counts: { ...counts, total: prospects.length },
+      demoRequested,
+      demoRequestedCount: demoRequested.length,
       funnel: computeFunnel(prospects, progress).map(
         ({ count, rate, stage }) => ({ count, rate, stage })
       ),

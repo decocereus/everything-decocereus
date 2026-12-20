@@ -13,6 +13,24 @@ export type Placement = (typeof PLACEMENTS)[number];
 export const TRIGGERS = ["demo_play", "dwell"] as const;
 export type Trigger = (typeof TRIGGERS)[number];
 
+// Firms an outreach link may name. Prototype pages use their own slug. The root page reads ?f=<slug>
+// for firms we wrote to without a demo. Anything else is ignored, so a stranger can't invent a prospect.
+export const TRACKED_SLUGS: ReadonlySet<string> = new Set([
+  "diablo-plumbing",
+  "princeton-air-conditioning",
+  "jordan-air-heat-plumbing",
+  "w-b-guimarin-and-co",
+  "rock-plumbing-heating-and-air",
+  "rocket-cooling",
+  "ward-plumbing-heating-and-air",
+  "sierra-pacific-home-and-comfort",
+  "affordable-heating-and-air",
+  "bakersfield-plumbing-company",
+  "hander-plumbing-and-heating",
+  "dan-wood-company",
+  "willis-mechanical",
+]);
+
 const TOUCH = /^[a-zA-Z0-9_-]{1,32}$/;
 const FIRM_SLUG = /^[a-z0-9-]{1,80}$/;
 

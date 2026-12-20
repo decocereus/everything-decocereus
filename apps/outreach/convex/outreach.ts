@@ -76,6 +76,8 @@ function link(key: "jobPostUrl" | "linkedinUrl", value: string | undefined) {
 
 function intelFields(input: Intel) {
   return definedOnly({
+    // A live demo answers the request for one.
+    demoRequested: input.prototypeLive ? false : undefined,
     emailBody: fit("emailBody", input.emailBody),
     emailConfidence: input.emailConfidence,
     emailSubject: fit("emailSubject", input.emailSubject),
@@ -455,6 +457,30 @@ export const updateProspectDraft = mutation({
     }
     await ctx.db.patch(prospectId, {
       ...intelFields(draft),
+      updatedAt: Date.now(),
+    });
+  },
+});
+
+// Flags a firm for an agent to build its prototype. A firm whose demo is live needs none.
+export const setDemoRequested = mutation({
+  args: {
+    authToken: v.string(),
+    demoRequested: v.boolean(),
+    prospectId: v.id("prospects"),
+  },
+  handler: async (ctx, { authToken, demoRequested, prospectId }) => {
+    await assertAuthToken(authToken);
+    const prospect = await ctx.db.get(prospectId);
+    if (!prospect) {
+      throw new ConvexError("NOT_FOUND");
+    }
+    const next = demoRequested && !prospect.prototypeLive;
+    if (Boolean(prospect.demoRequested) === next) {
+      return;
+    }
+    await ctx.db.patch(prospectId, {
+      demoRequested: next,
       updatedAt: Date.now(),
     });
   },

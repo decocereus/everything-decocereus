@@ -2,6 +2,7 @@ import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
 import type { Metadata, Viewport } from "next";
 import type React from "react";
+import { RootOutreachTracker } from "@/components/root-outreach-tracker.tsx";
 import { SITE } from "@/lib/site.ts";
 import "./globals.css";
 import "@/components/gestures.css";
@@ -37,7 +38,10 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html className={`${GeistSans.variable} ${GeistMono.variable}`} lang="en">
-      <body>{children}</body>
+      <body>
+        {children}
+        <RootOutreachTracker />
+      </body>
     </html>
   );
 }

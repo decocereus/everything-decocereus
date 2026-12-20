@@ -38,6 +38,7 @@ export interface Prospect {
   _id: string;
   channel: Channel;
   companyWebsite?: string;
+  demoRequested?: boolean;
   email: string;
   emailBody?: string;
   emailConfidence?: EmailConfidence;

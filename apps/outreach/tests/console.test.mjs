@@ -11,6 +11,7 @@ import { progressByFirm } from "../src/lib/funnel.ts";
 import {
   agentApiBase,
   agentInstructions,
+  demoSplit,
   isActiveOutreach,
   linkSegments,
   mailtoUrl,
@@ -247,4 +248,35 @@ test("agent instructions point at the site origin and carry no secrets", () => {
   assert.ok(text.includes("`~/.config/decocereus-outreach/config.json`"));
   assert.ok(text.includes("`https://utmost-wolf-519.convex.site/api`"));
   assert.doesNotMatch(text, SECRET_WORDS);
+});
+
+test("sent firms split by demo, counting how far each got", () => {
+  const progress = progressByFirm([
+    event("prototype_engaged", { firmSlug: "demo-engaged" }),
+    event("booking_completed", { bookingUid: "b1", firmSlug: "demo-booked" }),
+    event("prototype_viewed", { firmSlug: "plain-viewed" }),
+    event("booking_cta_clicked", { firmSlug: "plain-clicked" }),
+    event("prototype_engaged", { firmSlug: "waiting" }),
+  ]);
+  const sent = (firmSlug, prototypeLive) =>
+    prospect({ firmSlug, outreachStatus: "sent", prototypeLive });
+  const split = demoSplit(
+    [
+      sent("demo-engaged", true),
+      sent("demo-booked", true),
+      sent("demo-quiet", true),
+      sent("plain-viewed", false),
+      sent("plain-clicked", undefined),
+      prospect({ demoRequested: true, firmSlug: "waiting" }),
+    ],
+    progress
+  );
+  assert.deepEqual(split, {
+    withDemo: { booked: 1, engaged: 2, sent: 3 },
+    withoutDemo: { booked: 0, engaged: 1, sent: 2 },
+  });
+  assert.deepEqual(demoSplit([], progress), {
+    withDemo: { booked: 0, engaged: 0, sent: 0 },
+    withoutDemo: { booked: 0, engaged: 0, sent: 0 },
+  });
 });
