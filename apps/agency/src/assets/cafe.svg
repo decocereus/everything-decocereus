@@ -11,8 +11,8 @@
   xmlns="http://www.w3.org/2000/svg"
 >
   <title id="storyalt">
-    A coffee shop with an owner, two coworkers, a creator and a freelance
-    artist.
+    A coffee shop with an owner, two coworkers, a dispatcher and a startup
+    founder.
   </title>
   <defs>
     <pattern height="5" id="shade" patternUnits="userSpaceOnUse" width="5">
@@ -15417,7 +15417,7 @@
         x="14"
         y="6"
       >
-        Sponsor deadlines
+        Crew schedules
       </text>
     </g>
   </g>
@@ -15468,7 +15468,7 @@
         x="14"
         y="6"
       >
-        Two brands, one date
+        Two jobs, one crew
       </text>
     </g>
   </g>

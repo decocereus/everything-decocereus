@@ -1,6 +1,6 @@
 # Outreach
 
-The private control plane for Decocereus outreach. Agents use Treg to find US owner-led firms that match Amartya's brief, research the owners and prepare outreach through the Agent API. Amartya reviews each lead, edits the draft if needed and sends it or skips the firm. He can then track engagement, read booking responses and join calls. All four views open the same firm dossier. Closing it restores the originating row, event or date.
+The private control plane for Decocereus outreach. Agents use Treg to find established businesses and startups with recurring operational work, research the decision-makers and prepare outreach through the Agent API. Amartya reviews each lead, edits the draft if needed and sends it or skips the firm. He can then track engagement, read booking responses and join calls. All four views open the same firm dossier. Closing it restores the originating row, event or date.
 
 ## Visual system
 
@@ -234,7 +234,7 @@ Show the Convex base URL `https://utmost-wolf-519.convex.site/api` and these pat
 
 The **Copy agent instructions** button puts this prompt on the clipboard. Only the agent reads the local config. Keep credentials out of the browser and clipboard.
 
-> Read credentials locally from `~/.config/decocereus-outreach/config.json`. Use the API at `https://utmost-wolf-519.convex.site/api`. Never print credentials. Check `GET /prospects` first. Use Treg to find US owner-led firms matching my brief. Preserve skipped firms, sent records and manual edits. Use `POST /prospects/upsert` for leads and `PATCH /prospects` for corrections. Include source, owner, email confidence, job post, staff size, pain quote, savings estimate, email draft and LinkedIn note when available. Leave drafts for my review.
+> Read credentials locally from `~/.config/decocereus-outreach/config.json`. Use the API at `https://utmost-wolf-519.convex.site/api`. Never print credentials. Check `GET /prospects` first. Use Treg to find established businesses and startups with steady demand and costly manual work. Prioritize US service operators and startups with field or back-office operations. Find the person who owns the workflow. Preserve skipped firms, sent records and manual edits. Use `POST /prospects/upsert` for leads and `PATCH /prospects` for corrections. Include source, owner, email confidence, job post, staff size, pain quote, savings estimate, email draft and LinkedIn note when available. Leave drafts for my review.
 
 ### Add prospect
 
