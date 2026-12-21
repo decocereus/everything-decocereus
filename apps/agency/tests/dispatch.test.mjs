@@ -2,12 +2,15 @@ import assert from "node:assert/strict";
 import { readFileSync, statSync } from "node:fs";
 import test from "node:test";
 import {
+  clarion,
   diablo,
   guimarin,
   jordan,
   princeton,
   rock,
   rocket,
+  silverstate,
+  stewart,
 } from "../src/app/(dispatch)/firms.ts";
 import {
   beats,
@@ -21,8 +24,18 @@ import {
 } from "../src/app/(dispatch)/playback.ts";
 
 const MP3 = /\/dispatch\/\$\{call\.id\}\.mp3\?v=2/;
-const firms = [diablo, princeton, jordan, guimarin, rock, rocket];
-const AI_MENTION = /\bAI\b|assistant/i;
+const firms = [
+  diablo,
+  princeton,
+  jordan,
+  guimarin,
+  rock,
+  rocket,
+  stewart,
+  silverstate,
+  clarion,
+];
+const AI_MENTION = /\bAI\b|assistant|automated|\bbot\b/i;
 const GREETING = /this is|speaking/;
 const SECTIONS = /<!--(?:backdrop|exterior|callers)-->/;
 const source = (path) =>
@@ -113,11 +126,13 @@ for (const firm of firms) {
         at(6).sms.detail.includes(firm.afterHours ? "tomorrow" : "today")
       );
       assert.equal(at(6).decision, false);
-      // Beat 3: the tech runs late, the customer hears first, the note lands.
+      // Beat 3: the tech runs late and the customer hears first.
       assert.equal(at(7).status, "Delayed");
       assert.ok(at(7).sms.detail.includes(at(7).eta));
-      assert.equal(at(7).decision, true);
-      // Beat 4: one decision for the dispatcher.
+      assert.equal(at(7).decision, false);
+      assert.equal(at(8).decision, false);
+      // Beat 4: the note lands with one decision for the dispatcher.
+      assert.equal(at(9).decision, true);
       const end = sceneAt(firm, call, call.duration);
       assert.equal(end.beat, 3);
       assert.equal(end.decision, true);
@@ -160,7 +175,7 @@ test("after-hours firms open at night and wake up to the next morning", () => {
   const afterHours = firms.filter((firm) => firm.afterHours);
   assert.deepEqual(
     afterHours.map((firm) => firm.id),
-    ["diablo", "guimarin"]
+    ["diablo", "guimarin", "silverstate"]
   );
   for (const firm of firms) {
     for (const call of firm.calls) {
@@ -182,12 +197,15 @@ test("Jordan holds the AC visit and hands the callback to a person", () => {
 test("each stage color keeps cream type at 7:1 or better", () => {
   const stages = Object.fromEntries(firms.map((firm) => [firm.id, firm.stage]));
   assert.deepEqual(stages, {
+    clarion: "#0d4670",
     diablo: "#8e1917",
     guimarin: "#963509",
     jordan: "#064d2d",
     princeton: "#850b2c",
     rock: "#8f2519",
     rocket: "#233884",
+    silverstate: "#0a5677",
+    stewart: "#2b4596",
   });
   for (const firm of firms) {
     assert.ok(contrast(firm.stage, "#fff9e9") >= 7, firm.id);
@@ -217,6 +235,8 @@ test("each firm has its own street, building and two callers", () => {
   }
   assert.ok(source("scene/guimarin.svg").includes('class="flash"'));
   assert.ok(source("scene/rocket.svg").includes('class="steam"'));
+  assert.ok(source("scene/silverstate.svg").includes('class="flash"'));
+  assert.ok(source("scene/clarion.svg").includes('class="steam"'));
 });
 
 test("each firm names its own dispatch system and logo", () => {
@@ -229,8 +249,13 @@ test("each firm names its own dispatch system and logo", () => {
       "Jonas Software board",
       "Dispatch board",
       "ServiceTitan board",
+      "ServiceTitan board",
+      "Dispatch board",
+      "Dispatch board",
     ]
   );
+  // Each shop has its own front desk voice.
+  assert.equal(new Set(firms.map((firm) => firm.desk)).size, firms.length);
   assert.equal(guimarin.exception.action, "Approve the chiller quote");
   assert.equal(guimarin.exception.city, "Columbia");
   for (const firm of firms) {

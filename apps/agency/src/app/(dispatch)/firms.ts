@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import {
   ac,
   type Call,
+  clarionFurnace,
+  clarionSump,
   drain,
   guimarinRooftop,
   guimarinWater,
@@ -11,7 +13,11 @@ import {
   rocketAc,
   rocketDrain,
   rockSewer,
+  silverstateCooler,
+  silverstateOffice,
   sink,
+  stewartAc,
+  stewartWater,
   water,
 } from "./calls.ts";
 
@@ -32,7 +38,16 @@ export interface Firm {
   desk: string;
   earlier: [string, string];
   exception: Exception;
-  id: "diablo" | "princeton" | "jordan" | "guimarin" | "rock" | "rocket";
+  id:
+    | "diablo"
+    | "princeton"
+    | "jordan"
+    | "guimarin"
+    | "rock"
+    | "rocket"
+    | "stewart"
+    | "silverstate"
+    | "clarion";
   logo: string;
   // Intrinsic pixel size, so the header reserves the logo's box before it loads.
   logoSize: [number, number];
@@ -220,8 +235,105 @@ export const rocket: Firm = {
   wall: "#3754b5",
 };
 
+export const stewart: Firm = {
+  afterHours: false,
+  boardTitle: "ServiceTitan board",
+  calls: [stewartWater, stewartAc],
+  desk: "Megan",
+  earlier: ["Drain cleaning", "Horn Lake"],
+  exception: {
+    action: "Book the HOA utility locate",
+    city: "Olive Branch",
+    reason:
+      "The sewer camera found the break. The HOA needs utilities marked before anyone digs.",
+  },
+  id: "stewart",
+  logo: "/dispatch/stewart.webp",
+  logoSize: [438, 168],
+  mark: "pill",
+  name: "Stewart Plumbing, Heating, Cooling & Drains",
+  problem:
+    "Hear a call to Stewart Plumbing matched to the right tech in ServiceTitan, with every arrival update texted to the customer.",
+  running:
+    "The right tech is booked and every new arrival time goes out by text. Your dispatcher books the HOA utility locate.",
+  slug: "stewart-plumbing",
+  stage: "#2b4596",
+  state: "MS",
+  today:
+    "Matching each call to the right tech, then calling customers with new times, keeps the office on the phone all day.",
+  wall: "#4a66bd",
+};
+
+export const silverstate: Firm = {
+  afterHours: true,
+  boardTitle: "Dispatch board",
+  calls: [silverstateCooler, silverstateOffice],
+  desk: "Tessa",
+  earlier: ["RTU maintenance", "Summerlin"],
+  exception: {
+    action: "Get roof access approved",
+    city: "Las Vegas",
+    reason:
+      "The Charleston Boulevard plaza needs security to approve the tech’s roof access.",
+  },
+  id: "silverstate",
+  logo: "/dispatch/silverstate.webp",
+  logoSize: [477, 168],
+  mark: "pill",
+  name: "Silver State HVAC, Refrigeration, and Plumbing",
+  problem:
+    "Hear an evening call to Silver State become a work order with the equipment record attached, confirmed by text and updated the next day.",
+  running:
+    "The work order is on tomorrow’s board with the unit’s record attached. Your dispatcher clears roof access with plaza security.",
+  slug: "silver-state-hvac",
+  stage: "#0a5677",
+  state: "NV",
+  today:
+    "Evening calls wait for the morning, when someone looks up the equipment and writes the work order.",
+  wall: "#1f7699",
+};
+
+export const clarion: Firm = {
+  afterHours: false,
+  boardTitle: "Dispatch board",
+  calls: [clarionFurnace, clarionSump],
+  desk: "Nora",
+  earlier: ["Panel upgrade", "Hartford"],
+  exception: {
+    action: "Get the permit signed off",
+    city: "Wauwatosa",
+    reason:
+      "The city needs the mechanical permit closed before final inspection.",
+  },
+  id: "clarion",
+  logo: "/dispatch/clarion.webp",
+  logoSize: [301, 168],
+  mark: "pill",
+  name: "Mr. Holland’s Home Services",
+  problem:
+    "Hear a call to Mr. Holland’s booked as a return visit with the part already set aside, and every arrival change texted.",
+  running:
+    "Parts holds and return visits are booked while the customer is on the phone. Your dispatcher gets the Wauwatosa permit signed off.",
+  slug: "clarion-home-services",
+  stage: "#0d4670",
+  state: "WI",
+  today:
+    "Techs call the office about parts, and someone tracks holds, callbacks and permits by hand.",
+  wall: "#2a6492",
+};
+
 export const FIRM_SLUGS: ReadonlySet<string> = new Set(
-  [diablo, princeton, jordan, guimarin, rock, rocket].map((firm) => firm.slug)
+  [
+    diablo,
+    princeton,
+    jordan,
+    guimarin,
+    rock,
+    rocket,
+    stewart,
+    silverstate,
+    clarion,
+  ].map((firm) => firm.slug)
 );
 
 export function dispatchMetadata(firm: Firm): Metadata {

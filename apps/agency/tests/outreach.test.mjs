@@ -3,6 +3,7 @@ import { createHmac } from "node:crypto";
 import { statSync } from "node:fs";
 import test from "node:test";
 import {
+  clarion,
   diablo,
   FIRM_SLUGS,
   guimarin,
@@ -10,6 +11,8 @@ import {
   princeton,
   rock,
   rocket,
+  silverstate,
+  stewart,
 } from "../src/app/(dispatch)/firms.ts";
 import {
   buildBookingUrl,
@@ -25,7 +28,17 @@ import {
 import { SITE } from "../src/lib/site.ts";
 
 test("firm slugs match their routes and pass validation", () => {
-  const firms = [diablo, princeton, jordan, guimarin, rock, rocket];
+  const firms = [
+    diablo,
+    princeton,
+    jordan,
+    guimarin,
+    rock,
+    rocket,
+    stewart,
+    silverstate,
+    clarion,
+  ];
   assert.deepEqual(
     firms.map((firm) => firm.slug),
     [
@@ -35,6 +48,9 @@ test("firm slugs match their routes and pass validation", () => {
       "w-b-guimarin-and-co",
       "rock-plumbing-heating-and-air",
       "rocket-cooling",
+      "stewart-plumbing",
+      "silver-state-hvac",
+      "clarion-home-services",
     ]
   );
   for (const firm of firms) {
@@ -67,6 +83,13 @@ test("root-page tracking accepts prototype and no-demo firms only", () => {
     "hander-plumbing-and-heating",
     "dan-wood-company",
     "willis-mechanical",
+    "force-hvac-r",
+    "maxair-mechanical",
+    "benedict-sales-and-service",
+    "kodiak-roofing",
+    "brady-services",
+    "divcon-controls",
+    "gem-plumbing-and-heating",
   ]);
   for (const slug of TRACKED_SLUGS) {
     assert.ok(isFirmSlug(slug), slug);

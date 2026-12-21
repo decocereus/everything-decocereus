@@ -896,13 +896,15 @@
     />
   </g>
 </g>
-<g class="steam" transform="translate(278 364)">
-  <path
-    d="M0 0c-12 -14 13 -17 0 -32m18 32c-12 -14 13 -17 0 -32m18 32c-12 -14 13 -17 0 -32"
-    fill="none"
-    stroke="#ff7738"
-    stroke-width="4"
-  />
+<g transform="translate(278 364)">
+  <g class="steam">
+    <path
+      d="M0 0c-12 -14 13 -17 0 -32m18 32c-12 -14 13 -17 0 -32m18 32c-12 -14 13 -17 0 -32"
+      fill="none"
+      stroke="#ff7738"
+      stroke-width="4"
+    />
+  </g>
 </g>
 <!--callers-->
 <g class="caller" data-call="0" transform="translate(156 214) scale(1.02)">

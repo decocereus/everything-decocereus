@@ -22,6 +22,9 @@ export const TRACKED_SLUGS: ReadonlySet<string> = new Set([
   "w-b-guimarin-and-co",
   "rock-plumbing-heating-and-air",
   "rocket-cooling",
+  "stewart-plumbing",
+  "silver-state-hvac",
+  "clarion-home-services",
   "ward-plumbing-heating-and-air",
   "sierra-pacific-home-and-comfort",
   "affordable-heating-and-air",
@@ -29,6 +32,13 @@ export const TRACKED_SLUGS: ReadonlySet<string> = new Set([
   "hander-plumbing-and-heating",
   "dan-wood-company",
   "willis-mechanical",
+  "force-hvac-r",
+  "maxair-mechanical",
+  "benedict-sales-and-service",
+  "kodiak-roofing",
+  "brady-services",
+  "divcon-controls",
+  "gem-plumbing-and-heating",
 ]);
 
 const TOUCH = /^[a-zA-Z0-9_-]{1,32}$/;

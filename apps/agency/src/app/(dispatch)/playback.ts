@@ -34,6 +34,7 @@ function first(name: string) {
 }
 
 const SUFFIX: Record<string, string> = {
+  Avenue: "Ave",
   Court: "Ct",
   Lane: "Ln",
   Road: "Rd",
@@ -41,7 +42,7 @@ const SUFFIX: Record<string, string> = {
 };
 
 const NUMBER = /^\d+\s+/;
-const KIND = /\b(Court|Lane|Road|Street)$/;
+const KIND = /\b(Avenue|Court|Lane|Road|Street)$/;
 
 // "1612 Main Street" → "Main St", short enough for a monitor row.
 export function street(address: string) {
@@ -142,7 +143,7 @@ export function sceneAt(firm: Firm, call: Call, seconds: number) {
     booked: cue >= 6,
     cue,
     day: tomorrow ? "Tomorrow" : "Today",
-    decision: cue >= 7,
+    decision: cue >= 9,
     eta: times[call.period].eta,
     exception,
     held,
