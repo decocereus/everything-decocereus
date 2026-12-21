@@ -404,27 +404,29 @@ function FirmContent({
           prospect={prospect}
           token={token}
         />
-        <section aria-labelledby="tracked-title" className="sheet-section">
-          <div className="section-head">
-            <h3 className="section-title" id="tracked-title">
-              Tracked link
-            </h3>
-            <Segmented
-              label={`Touch for ${firmName}`}
-              onValueChange={handleTouch}
-              options={TOUCH_OPTIONS}
-              value={touch}
-            />
-          </div>
-          <p className="url">{url}</p>
-          <div className="flex flex-wrap items-center gap-3">
-            <CopyButton
-              accessibleName={`Copy tracked link for ${firmName}, ${touch}`}
-              text={url}
-            />
-            <span className="meta text-muted">{touchLabel(touch)}</span>
-          </div>
-        </section>
+        {prospect.prototypeLive ? (
+          <section aria-labelledby="tracked-title" className="sheet-section">
+            <div className="section-head">
+              <h3 className="section-title" id="tracked-title">
+                Tracked link
+              </h3>
+              <Segmented
+                label={`Touch for ${firmName}`}
+                onValueChange={handleTouch}
+                options={TOUCH_OPTIONS}
+                value={touch}
+              />
+            </div>
+            <p className="url">{url}</p>
+            <div className="flex flex-wrap items-center gap-3">
+              <CopyButton
+                accessibleName={`Copy tracked link for ${firmName}, ${touch}`}
+                text={url}
+              />
+              <span className="meta text-muted">{touchLabel(touch)}</span>
+            </div>
+          </section>
+        ) : null}
         <Engagement hideBots={hideBots} prospect={prospect} token={token} />
       </div>
     </>

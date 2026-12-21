@@ -18,6 +18,7 @@ import {
 import { TOUCHES, type Touch, trackedUrl } from "@/lib/funnel.ts";
 import { api } from "../../../convex/_generated/api.js";
 import { CopyFace, CopyStatus, ManualCopy, useCopy } from "./copy.tsx";
+import { DemoRequest } from "./demo-request.tsx";
 import type { ProspectDoc } from "./types.ts";
 
 type Mark = "idle" | "pending" | "failed" | "done";
@@ -75,6 +76,14 @@ export function OutreachSplit({
     const timer = window.setTimeout(() => setMark("idle"), 2500);
     return () => window.clearTimeout(timer);
   }, [mark]);
+
+  if (!prospect.prototypeLive) {
+    return (
+      <div className="split-cell">
+        <DemoRequest prospect={prospect} token={token} />
+      </div>
+    );
+  }
 
   return (
     <div className="split-cell">
