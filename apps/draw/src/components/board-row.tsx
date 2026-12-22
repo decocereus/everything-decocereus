@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { type KeyboardEvent, useCallback, useState } from "react";
 import { useFormStatus } from "react-dom";
+import { preloadEditor } from "./editor-loader.tsx";
 import { LocalTime } from "./local-time.tsx";
 
 interface Props {
@@ -83,7 +84,11 @@ export function BoardRow({ board, remove, rename }: Props) {
 
   return (
     <li className="board-row">
-      <Link className="name" href={`/b/${board.id}`}>
+      <Link
+        className="name"
+        href={`/b/${board.id}`}
+        onPointerEnter={preloadEditor}
+      >
         {board.name}
       </Link>
       <span className="meta">

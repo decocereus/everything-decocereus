@@ -1,7 +1,8 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { SESSION_COOKIE, verifySession } from "@/lib/auth.ts";
 
-// Pages need a session; API routes check auth themselves (they also accept the agent token).
+// The connect page renders the agent token, so it needs a session. The other
+// pages hold no data and stay static; their API calls check the session.
 export async function proxy(req: NextRequest) {
   if (await verifySession(req.cookies.get(SESSION_COOKIE)?.value)) {
     return NextResponse.next();
@@ -12,4 +13,4 @@ export async function proxy(req: NextRequest) {
   return NextResponse.redirect(url);
 }
 
-export const config = { matcher: ["/", "/b/:path*", "/connect"] };
+export const config = { matcher: ["/connect"] };

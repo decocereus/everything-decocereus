@@ -7,12 +7,12 @@ import {
   reconcileElements,
 } from "@excalidraw/excalidraw";
 import type { RemoteExcalidrawElement } from "@excalidraw/excalidraw/data/reconcile";
-import type { ExcalidrawElement } from "@excalidraw/excalidraw/element/types";
 import type {
   AppState,
   ExcalidrawImperativeAPI,
   ExcalidrawInitialDataState,
 } from "@excalidraw/excalidraw/types";
+import Script from "next/script";
 import {
   type ChangeEvent,
   type KeyboardEvent,
@@ -23,11 +23,18 @@ import {
 } from "react";
 import type { OpenedBoard } from "@/lib/boards.ts";
 import { currentTheme, saveTheme, type Theme } from "@/lib/theme.ts";
+import {
+  fetchBoard,
+  type RemoteDoc,
+  rememberBoard,
+  renameBoard,
+  savedBoard,
+} from "./board-store.ts";
 import { loadMissingFiles, uploadNewFiles } from "./files.ts";
 import { OpeningBoard } from "./opening-board.tsx";
 import { loadDrawingPrefs, loadView, savePrefs } from "./prefs.ts";
 import { restoreMeasured } from "./restore.ts";
-import { registerPageTools } from "./webmcp.ts";
+import { hasModelContext, registerPageTools } from "./webmcp.ts";
 
 type SyncState = "saved" | "saving" | "offline";
 
@@ -36,13 +43,6 @@ const SYNC_LABEL: Record<SyncState, string> = {
   saved: "Saved",
   saving: "Saving",
 };
-
-/** The board document as the server stores and sends it. */
-interface RemoteDoc {
-  appState?: { viewBackgroundColor?: string };
-  elements: ExcalidrawElement[];
-  name: string;
-}
 
 /** Mutable sync bookkeeping that must not trigger re-renders. */
 interface SyncBook {
@@ -53,6 +53,8 @@ interface SyncBook {
   flushTimer: ReturnType<typeof setTimeout>;
   getUrl: string;
   headUrl: string;
+  /** The first read, started before the editor loaded. Used once. */
+  opening: Promise<OpenedBoard | null> | null;
   pollExpiresAt: number;
   /** App state whose preferences haven't been written yet. */
   prefsPending: AppState | null;
@@ -174,12 +176,11 @@ function BoardName({
 }
 
 export default function Editor({
-  board,
   boardId,
+  opening,
 }: {
-  /** The board the page already read; null if it doesn't exist. */
-  board: Promise<OpenedBoard | null>;
   boardId: string;
+  opening: Promise<OpenedBoard | null> | null;
 }) {
   const [api, setApi] = useState<ExcalidrawImperativeAPI | null>(null);
   const [initial, setInitial] = useState<ExcalidrawInitialDataState | null>(
@@ -198,6 +199,7 @@ export default function Editor({
     flushTimer: 0 as unknown as SyncBook["flushTimer"],
     getUrl: "",
     headUrl: "",
+    opening,
     pollExpiresAt: 0,
     prefsPending: null,
     prefsTimer: 0 as unknown as SyncBook["prefsTimer"],
@@ -205,40 +207,33 @@ export default function Editor({
     uploaded: new Set<string>(),
   });
 
-  /** Note the ETag and poll URLs, and hand back the document. */
-  const takeBoard = useCallback((opened: OpenedBoard) => {
+  /** Read the board from the server, with fresh poll URLs. */
+  const load = useCallback(async () => {
+    const first = s.current.opening;
+    s.current.opening = null;
+    const opened = await (first ?? fetchBoard(boardId));
+    if (!opened) {
+      setError("This board doesn't exist.");
+      return null;
+    }
     s.current.etag = opened.etag;
     s.current.headUrl = opened.headUrl;
     s.current.getUrl = opened.getUrl;
     s.current.pollExpiresAt = opened.pollExpiresAt;
-    return opened.doc as unknown as RemoteDoc;
-  }, []);
+    const doc = opened.doc as unknown as RemoteDoc;
+    rememberBoard(boardId, doc);
+    return doc;
+  }, [boardId]);
 
-  const fetchBoard = useCallback(async () => {
-    const res = await fetch(`/api/boards/${boardId}`, { cache: "no-store" });
-    if (res.status === 401) {
-      window.location.href = `/login?next=/b/${boardId}`;
-      throw new Error("signed out");
-    }
-    if (!res.ok) {
-      throw new Error(`load failed: ${res.status}`);
-    }
-    return takeBoard(await res.json());
-  }, [boardId, takeBoard]);
-
-  // Initial load.
+  // Open the copy this browser saved, if any; the first poll then merges in the
+  // server's. Without a copy, wait for the server.
   useEffect(() => {
     let stale = false;
     const open = async () => {
-      const opened = await board;
-      if (stale) {
+      const doc = (await savedBoard(boardId)) ?? (await load());
+      if (stale || !doc) {
         return;
       }
-      if (!opened) {
-        setError("This board doesn't exist.");
-        return;
-      }
-      const doc = takeBoard(opened);
       s.current.background = doc.appState?.viewBackgroundColor ?? "#ffffff";
       markSynced(s.current.synced, doc.elements);
       // Files on the server were uploaded already.
@@ -271,7 +266,7 @@ export default function Editor({
     return () => {
       stale = true;
     };
-  }, [board, boardId, takeBoard]);
+  }, [boardId, load]);
 
   useEffect(() => {
     if (name) {
@@ -356,9 +351,9 @@ export default function Editor({
         }
         markSynced(s.current.synced, changed);
         s.current.background = bg;
+        setStatus("saved");
         // biome-ignore lint/suspicious/noUnnecessaryConditions: a flush() call during the awaits above sets dirty
       } while (s.current.dirty);
-      setStatus("saved");
     } catch {
       setStatus("offline");
       clearTimeout(s.current.flushTimer);
@@ -396,7 +391,12 @@ export default function Editor({
     let timer: ReturnType<typeof setTimeout>;
     // Refetch through the API, which also hands out fresh presigned URLs.
     const refetch = async () => {
-      await applyRemote(await fetchBoard());
+      const doc = await load();
+      if (doc) {
+        await applyRemote(doc);
+      } else {
+        stopped = true;
+      }
     };
     // Cheap check: HEAD the board and GET it only if the ETag moved.
     const checkHead = async () => {
@@ -424,7 +424,9 @@ export default function Editor({
       });
       if (res.ok) {
         s.current.etag = res.headers.get("etag") ?? "";
-        await applyRemote(await res.json());
+        const doc = await res.json();
+        rememberBoard(boardId, doc);
+        await applyRemote(doc);
       }
     };
     const tick = async () => {
@@ -436,7 +438,11 @@ export default function Editor({
         }
         setStatus((prev) => (prev === "offline" ? "saved" : prev));
       } catch {
-        // Network blip; try again next tick.
+        // Network blip; try again next tick. If the server has never answered,
+        // the saved copy may be out of date, so say so.
+        if (!s.current.pollExpiresAt) {
+          setStatus("offline");
+        }
       }
       if (!stopped) {
         timer = setTimeout(
@@ -445,7 +451,9 @@ export default function Editor({
         );
       }
     };
-    timer = setTimeout(tick, POLL_MS);
+    // Until the server has answered, what's showing is the saved copy.
+    // biome-ignore lint/suspicious/noUnnecessaryConditions: load() sets pollExpiresAt
+    timer = setTimeout(tick, s.current.pollExpiresAt ? POLL_MS : 0);
     const onVisible = () => {
       if (document.visibilityState === "visible") {
         clearTimeout(timer);
@@ -458,7 +466,7 @@ export default function Editor({
       clearTimeout(timer);
       document.removeEventListener("visibilitychange", onVisible);
     };
-  }, [api, applyRemote, fetchBoard]);
+  }, [api, applyRemote, boardId, load]);
 
   // Load images once the editor exists.
   useEffect(() => {
@@ -515,14 +523,7 @@ export default function Editor({
     async (next: string) => {
       const prev = name;
       setName(next);
-      const res = await fetch(`/api/boards/${boardId}`, {
-        body: JSON.stringify({ name: next }),
-        headers: { "content-type": "application/json" },
-        method: "PATCH",
-      }).catch(() => null);
-      if (!res?.ok) {
-        setName(prev);
-      }
+      await renameBoard(boardId, next).catch(() => setName(prev));
     },
     [boardId, name]
   );
@@ -557,6 +558,8 @@ export default function Editor({
 
   return (
     <div className="editor">
+      {/* Publishes the board tools to in-browser agents through WebMCP. */}
+      {hasModelContext() ? <Script src="/api/mcp?webmcp-script" /> : null}
       <Excalidraw
         excalidrawAPI={setApi}
         initialData={initial}

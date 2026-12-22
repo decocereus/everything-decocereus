@@ -1,6 +1,6 @@
 export type Theme = "light" | "dark";
 
-/** Readable by the server so pages render in the chosen theme without a flash. */
+/** The layout reads it before the first paint. */
 export const THEME_COOKIE = "draw-theme";
 
 export const parseTheme = (value: string | undefined): Theme | undefined =>

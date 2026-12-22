@@ -8,6 +8,7 @@ A private Excalidraw whiteboard at draw.decocereus.com that Amartya and his agen
 - The browser and agents write concurrently. Every board write is read-modify-write with `If-Match`, and elements merge by `version`/`versionNonce`. Keep that when touching `src/lib/boards.ts`.
 - R2 quirks the code depends on: read objects with `accept-encoding: identity` (gzip gives weak ETags that `If-Match` rejects), send PUT bodies as bytes (R2 requires `Content-Length`), and poll with HEAD (R2 omits CORS headers on 304s).
 - Text sizes computed on the server are estimates; the browser re-measures them. Pass stored elements through `restoreMeasured` (`src/components/restore.ts`), which loads the fonts first; measuring with a fallback font clips the text.
+- `/` and `/b/[id]` are static so a sleeping function never delays them. Keep cookies, headers and board data out of them; `src/components/board-store.ts` shows the browser's saved copy, then the API's. Every API route must check auth itself, because the proxy only covers `/connect`.
 - Functions run in Mumbai (`bom1`, set in `vercel.json`) because the R2 bucket is in Asia.
 - Env vars: `DRAW_PASSWORD`, `DRAW_SESSION_SECRET`, `DRAW_MCP_TOKEN`, `APP_URL`, `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET`, optional `WEBMCP_ORIGIN_TRIAL_TOKEN` and `CHROMIUM_PACK_URL`. Production values live in the Vercel project `draw`.
 - Run `pnpm --filter draw test` after changing `src/lib`.

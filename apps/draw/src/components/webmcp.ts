@@ -33,6 +33,9 @@ function modelContext(): ModelContext | undefined {
   );
 }
 
+/** Whether this browser offers WebMCP; most don't. */
+export const hasModelContext = () => modelContext() !== undefined;
+
 const textOf = (el: ExcalidrawElement | undefined) =>
   el?.type === "text" ? el.text : undefined;
 
