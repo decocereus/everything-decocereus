@@ -39,6 +39,16 @@ export const TRACKED_SLUGS: ReadonlySet<string> = new Set([
   "brady-services",
   "divcon-controls",
   "gem-plumbing-and-heating",
+  "setpoint-systems",
+  "total-mechanical",
+  "century-mechanical",
+  "sagamore-plumbing",
+  "kc-petroleum",
+  "jf-ahern",
+  "goosetown-communications",
+  "cogent-inc",
+  "all-air-services",
+  "parobek-plumbing",
 ]);
 
 const TOUCH = /^[a-zA-Z0-9_-]{1,32}$/;

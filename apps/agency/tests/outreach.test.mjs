@@ -90,6 +90,16 @@ test("root-page tracking accepts prototype and no-demo firms only", () => {
     "brady-services",
     "divcon-controls",
     "gem-plumbing-and-heating",
+    "setpoint-systems",
+    "total-mechanical",
+    "century-mechanical",
+    "sagamore-plumbing",
+    "kc-petroleum",
+    "jf-ahern",
+    "goosetown-communications",
+    "cogent-inc",
+    "all-air-services",
+    "parobek-plumbing",
   ]);
   for (const slug of TRACKED_SLUGS) {
     assert.ok(isFirmSlug(slug), slug);
