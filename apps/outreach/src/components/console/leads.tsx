@@ -23,7 +23,11 @@ import { api } from "../../../convex/_generated/api.js";
 import { DemoRequest } from "./demo-request.tsx";
 import { matchesSearch } from "./model.ts";
 import { ConfidencePill, FirmMark } from "./stage.tsx";
-import type { OpenSheet, ProspectDoc } from "./types.ts";
+import {
+  extraContactsLabel,
+  type OpenSheet,
+  type ProspectDoc,
+} from "./types.ts";
 
 const NOTICE_MS = 8000;
 const OWNER_LED = /owner|family|founder|independent/i;
@@ -414,6 +418,7 @@ function LeadRow({
   const role = prospect.jobRole?.trim();
   const pain = prospect.painPoint?.trim();
   const savings = prospect.savingsEstimate?.trim();
+  const extra = extraContactsLabel(prospect);
 
   return (
     <li className="lead">
@@ -444,6 +449,7 @@ function LeadRow({
             {email ? (
               <ConfidencePill confidence={prospect.emailConfidence} />
             ) : null}
+            {extra ? <span className="meta text-muted">{extra}</span> : null}
           </span>
         ) : null}
         {role ? <span className="lead-role">Hiring: {role}</span> : null}

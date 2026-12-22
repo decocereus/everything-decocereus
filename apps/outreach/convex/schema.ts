@@ -62,6 +62,17 @@ export const eventFields = {
   userAgent: v.optional(v.string()),
 };
 
+export const secondaryContact = v.object({
+  email: v.string(),
+  // Epoch ms of the Day-3 e2 follow-up to this contact.
+  followUpSentAt: v.optional(v.number()),
+  linkedinUrl: v.optional(v.string()),
+  name: v.string(),
+  repliedAt: v.optional(v.number()),
+  sentAt: v.optional(v.number()),
+  title: v.optional(v.string()),
+});
+
 export const prospectFields = {
   channel,
   companyWebsite: v.optional(v.string()),
@@ -74,6 +85,8 @@ export const prospectFields = {
   emailSubject: v.optional(v.string()),
   firmName: v.string(),
   firmSlug: v.string(),
+  // Epoch ms of the Day-3 e2 follow-up to the primary contact.
+  followUpSentAt: v.optional(v.number()),
   jobPostUrl: v.optional(v.string()),
   jobRole: v.optional(v.string()),
   linkedinNote: v.optional(v.string()),
@@ -88,6 +101,8 @@ export const prospectFields = {
   prototypeLive: v.optional(v.boolean()),
   repliedAt: v.optional(v.number()),
   savingsEstimate: v.optional(v.string()),
+  // Other people at the firm, beyond the owner.
+  secondaryContacts: v.optional(v.array(secondaryContact)),
   sentAt: v.optional(v.number()),
   // Who added the row ("treg", "manual") and which run.
   source: v.optional(v.string()),

@@ -4,6 +4,7 @@ import { verifyAuthToken } from "../convex/auth.ts";
 import { parseIngest, titleFromSlug } from "../convex/ingest.ts";
 import {
   isHttpUrl,
+  mergeContacts,
   mergeProspect,
   newProspect,
   parseProspect,
@@ -739,5 +740,178 @@ test("agents can flag a demo request, and a live demo clears it", () => {
   assert.deepEqual(
     patchProspect(flagged, { firmSlug: "acme", prototypeLive: false }, [], NOW),
     { prototypeLive: false }
+  );
+});
+
+test("secondary contacts are validated, capped and deduplicated", () => {
+  const ok = parseProspect({
+    firmSlug: "a",
+    secondaryContacts: [
+      {
+        email: " jo@acme.com ",
+        linkedinUrl: "https://linkedin.com/in/jo",
+        name: "Jo Lee",
+        sentAt: 2e12,
+        title: "",
+      },
+    ],
+  });
+  assert.deepEqual(ok.value.input.secondaryContacts, [
+    {
+      email: "jo@acme.com",
+      linkedinUrl: "https://linkedin.com/in/jo",
+      name: "Jo Lee",
+      sentAt: 2e12,
+    },
+  ]);
+  const error = (contacts) =>
+    parseProspect({ firmSlug: "a", secondaryContacts: contacts }).error;
+  assert.equal(error({}), "secondaryContacts: must be an array");
+  assert.equal(
+    error([{ email: "x@y.co" }]),
+    "secondaryContacts[0].name: required"
+  );
+  assert.equal(
+    error([{ email: "nope", name: "X" }]),
+    "secondaryContacts[0].email: must be an email address"
+  );
+  assert.equal(
+    error([{ email: "x@y.co", name: "X", sentAt: 1_700_000_000 }]),
+    "secondaryContacts[0].sentAt: must be epoch milliseconds"
+  );
+  assert.equal(
+    error([{ email: "x@y.co", linkedinUrl: "javascript:x", name: "X" }]),
+    "secondaryContacts[0].linkedinUrl: must be an http(s) URL"
+  );
+  assert.equal(
+    error([{ email: "x@y.co", name: "X", phone: "1" }]),
+    "secondaryContacts[0].phone: unknown field"
+  );
+  assert.equal(
+    error([{ email: "x@y.co", name: "N".repeat(201) }]),
+    "secondaryContacts[0].name: at most 200 characters"
+  );
+  assert.equal(
+    error([
+      { email: "x@y.co", name: "X" },
+      { email: "X@Y.co", name: "Y" },
+    ]),
+    "secondaryContacts[1].email: listed twice"
+  );
+  assert.equal(
+    error(
+      Array.from({ length: 11 }, (_, i) => ({ email: `p${i}@y.co`, name: "P" }))
+    ),
+    "secondaryContacts: at most 10"
+  );
+  // Upsert skips an empty list; PATCH clears it, like any other field.
+  assert.deepEqual(
+    parseProspect({ firmSlug: "a", secondaryContacts: [] }).value,
+    { clear: [], input: { firmSlug: "a" } }
+  );
+  assert.deepEqual(
+    parseProspect(
+      { firmSlug: "a", followUpSentAt: null, secondaryContacts: [] },
+      { clearable: true }
+    ).value.clear,
+    ["followUpSentAt", "secondaryContacts"]
+  );
+});
+
+test("upsert merges secondary contacts by email; overwrite and PATCH replace them", () => {
+  const jo = { email: "jo@acme.com", name: "Jo", sentAt: 2e12 };
+  const existing = row({ secondaryContacts: [jo] });
+  assert.deepEqual(
+    mergeContacts(
+      [jo],
+      [
+        { email: "JO@acme.com", name: "Joanne", repliedAt: 3e12, sentAt: 9e12 },
+        { email: "max@acme.com", name: "Max" },
+      ]
+    ),
+    [
+      { email: "jo@acme.com", name: "Jo", repliedAt: 3e12, sentAt: 2e12 },
+      { email: "max@acme.com", name: "Max" },
+    ]
+  );
+  assert.deepEqual(
+    mergeProspect(
+      existing,
+      { firmSlug: "acme", secondaryContacts: [{ ...jo }] },
+      false,
+      NOW
+    ),
+    {}
+  );
+  assert.deepEqual(
+    mergeProspect(
+      row(),
+      { firmSlug: "acme", secondaryContacts: [jo] },
+      false,
+      NOW
+    ),
+    { secondaryContacts: [jo] }
+  );
+  const max = { email: "max@acme.com", name: "Max" };
+  assert.deepEqual(
+    mergeProspect(
+      existing,
+      { firmSlug: "acme", secondaryContacts: [max] },
+      true,
+      NOW
+    ),
+    { secondaryContacts: [max] }
+  );
+  assert.deepEqual(
+    patchProspect(
+      existing,
+      { firmSlug: "acme", secondaryContacts: [max] },
+      [],
+      NOW
+    ),
+    { secondaryContacts: [max] }
+  );
+  assert.deepEqual(
+    patchProspect(existing, { firmSlug: "acme" }, ["secondaryContacts"], NOW),
+    { secondaryContacts: undefined }
+  );
+});
+
+test("followUpSentAt is epoch ms, fills blanks on upsert and is set by PATCH", () => {
+  assert.equal(
+    parseProspect({ firmSlug: "a", followUpSentAt: 1_700_000_000 }).error,
+    "followUpSentAt: must be epoch milliseconds"
+  );
+  assert.equal(
+    parseProspect({ firmSlug: "a", followUpSentAt: 2e12 }).value.input
+      .followUpSentAt,
+    2e12
+  );
+  assert.deepEqual(
+    mergeProspect(
+      row(),
+      { firmSlug: "acme", followUpSentAt: 2e12 },
+      false,
+      NOW
+    ),
+    { followUpSentAt: 2e12 }
+  );
+  assert.deepEqual(
+    mergeProspect(
+      row({ followUpSentAt: 2e12 }),
+      { firmSlug: "acme", followUpSentAt: 3e12 },
+      false,
+      NOW
+    ),
+    {}
+  );
+  assert.deepEqual(
+    patchProspect(
+      row({ followUpSentAt: 2e12 }),
+      { firmSlug: "acme", followUpSentAt: 3e12 },
+      [],
+      NOW
+    ),
+    { followUpSentAt: 3e12 }
   );
 });

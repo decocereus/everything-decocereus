@@ -33,7 +33,7 @@ import {
   trackedUrl,
 } from "@/lib/funnel.ts";
 import { httpHref } from "@/lib/leads.ts";
-import { shortDate } from "@/lib/time.ts";
+import { dateLabel, shortDate, timeLabel } from "@/lib/time.ts";
 import { api } from "../../../convex/_generated/api.js";
 import { CallDetails, LinkToFirm } from "./call-details.tsx";
 import { CopyButton } from "./copy.tsx";
@@ -538,6 +538,12 @@ function FactsList({
         <Fact label={FIELD_LABELS.outreachStatus}>
           {STATUS_LABELS[prospect.outreachStatus]}
         </Fact>
+        {prospect.followUpSentAt ? (
+          <Fact label="Follow-up sent">{stamp(prospect.followUpSentAt)}</Fact>
+        ) : null}
+        {prospect.repliedAt ? (
+          <Fact label="Replied">{stamp(prospect.repliedAt)}</Fact>
+        ) : null}
         {optional("location") ? (
           <Fact label={FIELD_LABELS.location}>{optional("location")}</Fact>
         ) : null}
@@ -585,9 +591,88 @@ function FactsList({
           </Fact>
         ) : null}
       </dl>
+      <AdditionalContacts contacts={prospect.secondaryContacts ?? []} />
       {source ? <p className="meta facts-source text-muted">{source}</p> : null}
     </>
   );
+}
+
+type SecondaryContact = NonNullable<ProspectDoc["secondaryContacts"]>[number];
+
+function stamp(at: number) {
+  return `${dateLabel(at)} · ${timeLabel(at)}`;
+}
+
+// Everyone at the firm beyond the owner, with how far each thread got.
+function AdditionalContacts({
+  contacts,
+}: {
+  contacts: readonly SecondaryContact[];
+}) {
+  if (contacts.length === 0) {
+    return null;
+  }
+  return (
+    <div className="contacts">
+      <h4 className="contacts-title">Additional contacts</h4>
+      <ul className="contact-list">
+        {contacts.map((contact) => {
+          const linkedin = httpHref(contact.linkedinUrl);
+          return (
+            <li className="contact" key={contact.email}>
+              <span className="contact-name">
+                {contact.name}
+                {contact.title ? (
+                  <span className="text-muted"> · {contact.title}</span>
+                ) : null}
+              </span>
+              <span className="fact-inline">
+                <a
+                  className="link break-anywhere"
+                  href={`mailto:${contact.email}`}
+                >
+                  {contact.email}
+                </a>
+                {linkedin ? (
+                  <ExternalLink href={linkedin} label="LinkedIn" />
+                ) : null}
+                <ContactStatus contact={contact} />
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+function ContactStatus({ contact }: { contact: SecondaryContact }) {
+  const tags = [
+    contact.sentAt
+      ? { label: "Sent", tone: "sent", when: contact.sentAt }
+      : null,
+    contact.followUpSentAt
+      ? {
+          label: "Follow-up sent",
+          tone: "viewed",
+          when: contact.followUpSentAt,
+        }
+      : null,
+    contact.repliedAt
+      ? { label: "Replied", tone: "booked", when: contact.repliedAt }
+      : null,
+  ].filter((tag) => tag !== null);
+  return tags.map((tag) => (
+    <span
+      className="badge badge-sm"
+      data-tone={tag.tone}
+      key={tag.label}
+      title={stamp(tag.when)}
+    >
+      {tag.label}
+      <span className="sr-only"> {stamp(tag.when)}</span>
+    </span>
+  ));
 }
 
 // Optional fields go to Convex only when they changed, so an agent's concurrent research stays.

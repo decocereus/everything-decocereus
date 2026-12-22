@@ -2034,6 +2034,39 @@
     margin-top: 16px;
   }
 
+  .contacts {
+    margin-top: 18px;
+  }
+
+  .contacts-title {
+    margin-bottom: 6px;
+    font-size: var(--text-meta);
+    font-weight: 430;
+    color: var(--color-muted);
+  }
+
+  .contact-list {
+    display: grid;
+    gap: 10px;
+  }
+
+  .contact {
+    display: grid;
+    gap: 3px;
+    padding-top: 10px;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .contact:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .contact-name {
+    font-weight: 520;
+    overflow-wrap: anywhere;
+  }
+
   /* Setup: Agent API */
   .endpoints {
     width: 100%;

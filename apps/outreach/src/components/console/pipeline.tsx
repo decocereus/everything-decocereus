@@ -25,7 +25,12 @@ import {
 import { matchesSearch } from "./model.ts";
 import { OutreachSplit } from "./outreach-split.tsx";
 import { FirmMark, StagePill } from "./stage.tsx";
-import type { BookingDoc, OpenSheet, ProspectDoc } from "./types.ts";
+import {
+  type BookingDoc,
+  extraContactsLabel,
+  type OpenSheet,
+  type ProspectDoc,
+} from "./types.ts";
 
 function explain(cell: FunnelCell, index: number) {
   if (index === 0) {
@@ -357,7 +362,10 @@ function ProspectRow({
     [firmSlug, onOpen]
   );
   const story = journey(progress, prospect.outreachStatus);
-  const contact = prospect.owner || prospect.email || "No contact";
+  const extra = extraContactsLabel(prospect);
+  const contact = [prospect.owner || prospect.email || "No contact", extra]
+    .filter(Boolean)
+    .join(" · ");
   const describedBy = `when-${firmSlug}`;
   return (
     <li className="row">

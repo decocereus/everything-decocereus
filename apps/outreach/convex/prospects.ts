@@ -38,7 +38,7 @@ const URL_KEYS = new Set<string>([
 ]);
 // Stored as "" rather than missing, so clearing one writes "".
 const REQUIRED_TEXT = new Set<string>(["email", "notes", "owner"]);
-const TIME_KEYS = ["repliedAt", "sentAt"] as const;
+const TIME_KEYS = ["followUpSentAt", "repliedAt", "sentAt"] as const;
 const CHANNELS = ["email", "linkedin"] as const;
 const CONFIDENCE = ["verified", "unverified", "pattern-guess"] as const;
 // What GET /api/prospects returns beyond the row, so a fetched prospect can be sent back as is.
@@ -54,6 +54,26 @@ const IGNORED = new Set([
 // Epoch milliseconds; anything smaller is almost surely seconds.
 const MIN_EPOCH_MS = 1_000_000_000_000;
 export const MAX_UPSERT = 100;
+export const MAX_SECONDARY_CONTACTS = 10;
+const EMAIL_SHAPE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// Another person at the firm, written to in parallel with the owner.
+export interface SecondaryContact {
+  email: string;
+  followUpSentAt?: number;
+  linkedinUrl?: string;
+  name: string;
+  repliedAt?: number;
+  sentAt?: number;
+  title?: string;
+}
+const CONTACT_TEXT = {
+  email: TEXT_LIMITS.email,
+  linkedinUrl: TEXT_LIMITS.linkedinUrl,
+  name: TEXT_LIMITS.owner,
+  title: TEXT_LIMITS.jobRole,
+} as const;
+const CONTACT_TIMES = ["followUpSentAt", "repliedAt", "sentAt"] as const;
 
 export interface ProspectInput {
   channel?: "email" | "linkedin";
@@ -65,6 +85,7 @@ export interface ProspectInput {
   emailSubject?: string;
   firmName?: string;
   firmSlug: string;
+  followUpSentAt?: number;
   jobPostUrl?: string;
   jobRole?: string;
   linkedinNote?: string;
@@ -79,6 +100,7 @@ export interface ProspectInput {
   prototypeLive?: boolean;
   repliedAt?: number;
   savingsEstimate?: string;
+  secondaryContacts?: SecondaryContact[];
   sentAt?: number;
   source?: string;
   sourceBatch?: string;
@@ -107,6 +129,89 @@ function isObject(value: unknown): value is Record<string, unknown> {
 
 function isTextKey(key: string): key is TextKey {
   return Object.hasOwn(TEXT_LIMITS, key);
+}
+
+function isEpochMs(raw: unknown): raw is number {
+  return typeof raw === "number" && Number.isFinite(raw) && raw >= MIN_EPOCH_MS;
+}
+
+function parseContactField(key: string, value: unknown): Parsed<unknown> {
+  if (oneOf(CONTACT_TIMES, key)) {
+    return isEpochMs(value)
+      ? { ok: true, value: Math.round(value) }
+      : { error: "must be epoch milliseconds", ok: false };
+  }
+  if (!Object.hasOwn(CONTACT_TEXT, key)) {
+    return { error: "unknown field", ok: false };
+  }
+  if (typeof value !== "string") {
+    return { error: "must be a string", ok: false };
+  }
+  const limit = CONTACT_TEXT[key as keyof typeof CONTACT_TEXT];
+  const text = value.trim();
+  if (text.length > limit) {
+    return { error: `at most ${limit} characters`, ok: false };
+  }
+  if (key === "linkedinUrl" && text && !isHttpUrl(text)) {
+    return { error: "must be an http(s) URL", ok: false };
+  }
+  return { ok: true, value: text };
+}
+
+function parseContact(raw: unknown, at: string): Parsed<SecondaryContact> {
+  if (!isObject(raw)) {
+    return { error: `${at}: must be an object`, ok: false };
+  }
+  const contact: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(raw)) {
+    if (value === null || value === undefined || value === "") {
+      continue;
+    }
+    const parsed = parseContactField(key, value);
+    if (!parsed.ok) {
+      return { error: `${at}.${key}: ${parsed.error}`, ok: false };
+    }
+    if (parsed.value !== "") {
+      contact[key] = parsed.value;
+    }
+  }
+  if (!contact.name) {
+    return { error: `${at}.name: required`, ok: false };
+  }
+  if (!(typeof contact.email === "string" && EMAIL_SHAPE.test(contact.email))) {
+    return { error: `${at}.email: must be an email address`, ok: false };
+  }
+  return { ok: true, value: contact as unknown as SecondaryContact };
+}
+
+function parseContacts(raw: unknown): Parsed<SecondaryContact[]> {
+  if (!Array.isArray(raw)) {
+    return { error: "secondaryContacts: must be an array", ok: false };
+  }
+  if (raw.length > MAX_SECONDARY_CONTACTS) {
+    return {
+      error: `secondaryContacts: at most ${MAX_SECONDARY_CONTACTS}`,
+      ok: false,
+    };
+  }
+  const contacts: SecondaryContact[] = [];
+  const seen = new Set<string>();
+  for (const [index, item] of raw.entries()) {
+    const parsed = parseContact(item, `secondaryContacts[${index}]`);
+    if (!parsed.ok) {
+      return parsed;
+    }
+    const email = parsed.value.email.toLowerCase();
+    if (seen.has(email)) {
+      return {
+        error: `secondaryContacts[${index}].email: listed twice`,
+        ok: false,
+      };
+    }
+    seen.add(email);
+    contacts.push(parsed.value);
+  }
+  return { ok: true, value: contacts };
 }
 
 // One non-empty field's value, or an error.
@@ -147,10 +252,11 @@ function parseField(key: string, raw: unknown): Parsed<unknown> {
       ? { ok: true, value: raw }
       : { error: `${key}: must be a boolean`, ok: false };
   }
+  if (key === "secondaryContacts") {
+    return parseContacts(raw);
+  }
   if (oneOf(TIME_KEYS, key)) {
-    return typeof raw === "number" &&
-      Number.isFinite(raw) &&
-      raw >= MIN_EPOCH_MS
+    return isEpochMs(raw)
       ? { ok: true, value: Math.round(raw) }
       : { error: `${key}: must be epoch milliseconds`, ok: false };
   }
@@ -165,6 +271,7 @@ const KNOWN = new Set<string>([
   "emailConfidence",
   "outreachStatus",
   "prototypeLive",
+  "secondaryContacts",
 ]);
 const UNCLEARABLE = new Set(["channel", "firmName", "outreachStatus"]);
 
@@ -198,7 +305,11 @@ export function parseProspect(
     if (key === "firmSlug" || IGNORED.has(key)) {
       continue;
     }
-    if (raw === null || (typeof raw === "string" && !raw.trim())) {
+    if (
+      raw === null ||
+      (typeof raw === "string" && !raw.trim()) ||
+      (Array.isArray(raw) && raw.length === 0)
+    ) {
       const cleared = emptyField(key, clearable);
       if (!cleared.ok) {
         return cleared;
@@ -301,6 +412,52 @@ export function newProspect(input: ProspectInput, now: number): ProspectRow {
   );
 }
 
+// Contacts match by email. Known ones only gain what they lack; new ones join the end.
+export function mergeContacts(
+  existing: readonly SecondaryContact[],
+  incoming: readonly SecondaryContact[]
+): SecondaryContact[] {
+  const merged = existing.map((contact) => {
+    const match = incoming.find(
+      (item) => item.email.toLowerCase() === contact.email.toLowerCase()
+    );
+    // Existing keys keep their order, so an unchanged contact compares equal.
+    return match
+      ? {
+          ...contact,
+          ...Object.fromEntries(
+            Object.entries(match).filter(([key]) => !(key in contact))
+          ),
+        }
+      : contact;
+  });
+  for (const contact of incoming) {
+    const known = existing.some(
+      (item) => item.email.toLowerCase() === contact.email.toLowerCase()
+    );
+    if (!known) {
+      merged.push(contact);
+    }
+  }
+  return merged.slice(0, MAX_SECONDARY_CONTACTS);
+}
+
+// Overwrite replaces the list; otherwise it merges. Empty when nothing would change.
+function contactsPatch(
+  existing: SecondaryContact[] | undefined,
+  incoming: SecondaryContact[] | undefined,
+  overwrite: boolean
+): { secondaryContacts?: SecondaryContact[] } {
+  if (!incoming) {
+    return {};
+  }
+  const current = existing ?? [];
+  const next = overwrite ? incoming : mergeContacts(current, incoming);
+  return JSON.stringify(next) === JSON.stringify(current)
+    ? {}
+    : { secondaryContacts: next };
+}
+
 // What an upsert changes on an existing row; empty when nothing would.
 // Default: fill blanks only, and move the status forward only.
 // overwrite: write every field given. sentAt is never dropped either way.
@@ -316,6 +473,7 @@ export function mergeProspect(
     if (
       key === "firmSlug" ||
       key === "outreachStatus" ||
+      key === "secondaryContacts" ||
       value === undefined ||
       current[key] === value
     ) {
@@ -325,6 +483,14 @@ export function mergeProspect(
       patch[key] = value;
     }
   }
+  Object.assign(
+    patch,
+    contactsPatch(
+      existing.secondaryContacts,
+      input.secondaryContacts,
+      overwrite
+    )
+  );
   const merged = { ...existing, ...patch };
   const requested = input.outreachStatus;
   if (requested) {
