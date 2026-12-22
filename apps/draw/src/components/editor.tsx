@@ -5,7 +5,6 @@ import {
   Excalidraw,
   MainMenu,
   reconcileElements,
-  restoreElements,
 } from "@excalidraw/excalidraw";
 import type { RemoteExcalidrawElement } from "@excalidraw/excalidraw/data/reconcile";
 import type { ExcalidrawElement } from "@excalidraw/excalidraw/element/types";
@@ -22,10 +21,12 @@ import {
   useRef,
   useState,
 } from "react";
+import type { OpenedBoard } from "@/lib/boards.ts";
 import { currentTheme, saveTheme, type Theme } from "@/lib/theme.ts";
 import { loadMissingFiles, uploadNewFiles } from "./files.ts";
 import { OpeningBoard } from "./opening-board.tsx";
 import { loadDrawingPrefs, loadView, savePrefs } from "./prefs.ts";
+import { restoreMeasured } from "./restore.ts";
 import { registerPageTools } from "./webmcp.ts";
 
 type SyncState = "saved" | "saving" | "offline";
@@ -172,7 +173,14 @@ function BoardName({
   );
 }
 
-export default function Editor({ boardId }: { boardId: string }) {
+export default function Editor({
+  board,
+  boardId,
+}: {
+  /** The board the page already read; null if it doesn't exist. */
+  board: Promise<OpenedBoard | null>;
+  boardId: string;
+}) {
   const [api, setApi] = useState<ExcalidrawImperativeAPI | null>(null);
   const [initial, setInitial] = useState<ExcalidrawInitialDataState | null>(
     null
@@ -197,6 +205,15 @@ export default function Editor({ boardId }: { boardId: string }) {
     uploaded: new Set<string>(),
   });
 
+  /** Note the ETag and poll URLs, and hand back the document. */
+  const takeBoard = useCallback((opened: OpenedBoard) => {
+    s.current.etag = opened.etag;
+    s.current.headUrl = opened.headUrl;
+    s.current.getUrl = opened.getUrl;
+    s.current.pollExpiresAt = opened.pollExpiresAt;
+    return opened.doc as unknown as RemoteDoc;
+  }, []);
+
   const fetchBoard = useCallback(async () => {
     const res = await fetch(`/api/boards/${boardId}`, { cache: "no-store" });
     if (res.status === 401) {
@@ -204,49 +221,57 @@ export default function Editor({ boardId }: { boardId: string }) {
       throw new Error("signed out");
     }
     if (!res.ok) {
-      throw new Error(
-        res.status === 404
-          ? "This board doesn't exist."
-          : `Couldn't load the board (${res.status}).`
-      );
+      throw new Error(`load failed: ${res.status}`);
     }
-    const data = await res.json();
-    s.current.headUrl = data.headUrl;
-    s.current.getUrl = data.getUrl;
-    s.current.pollExpiresAt = data.pollExpiresAt;
-    return data as { doc: RemoteDoc; etag: string };
-  }, [boardId]);
+    return takeBoard(await res.json());
+  }, [boardId, takeBoard]);
 
   // Initial load.
   useEffect(() => {
-    fetchBoard()
-      .then(({ doc, etag }) => {
-        s.current.etag = etag;
-        s.current.background = doc.appState?.viewBackgroundColor ?? "#ffffff";
-        markSynced(s.current.synced, doc.elements);
-        // Files on the server were uploaded already.
-        for (const el of doc.elements) {
-          if (el.type === "image" && el.fileId) {
-            s.current.uploaded.add(el.fileId);
-          }
+    let stale = false;
+    const open = async () => {
+      const opened = await board;
+      if (stale) {
+        return;
+      }
+      if (!opened) {
+        setError("This board doesn't exist.");
+        return;
+      }
+      const doc = takeBoard(opened);
+      s.current.background = doc.appState?.viewBackgroundColor ?? "#ffffff";
+      markSynced(s.current.synced, doc.elements);
+      // Files on the server were uploaded already.
+      for (const el of doc.elements) {
+        if (el.type === "image" && el.fileId) {
+          s.current.uploaded.add(el.fileId);
         }
-        setName(doc.name);
-        const view = loadView(boardId);
-        setInitial({
-          appState: {
-            ...loadDrawingPrefs(),
-            ...view,
-            viewBackgroundColor: s.current.background,
-          },
-          elements: restoreElements(doc.elements, null, {
-            refreshDimensions: true,
-            repairBindings: true,
-          }),
-          scrollToContent: !view,
-        });
-      })
-      .catch((e) => setError(e.message));
-  }, [boardId, fetchBoard]);
+      }
+      const elements = await restoreMeasured(doc.elements);
+      if (stale) {
+        return;
+      }
+      setName(doc.name);
+      const view = loadView(boardId);
+      setInitial({
+        appState: {
+          ...loadDrawingPrefs(),
+          ...view,
+          viewBackgroundColor: s.current.background,
+        },
+        elements,
+        scrollToContent: !view,
+      });
+    };
+    open().catch(() => {
+      if (!stale) {
+        setError("Couldn't load the board.");
+      }
+    });
+    return () => {
+      stale = true;
+    };
+  }, [board, boardId, takeBoard]);
 
   useEffect(() => {
     if (name) {
@@ -255,14 +280,14 @@ export default function Editor({ boardId }: { boardId: string }) {
   }, [name]);
 
   const applyRemote = useCallback(
-    (doc: RemoteDoc) => {
+    async (doc: RemoteDoc) => {
       if (!api) {
         return;
       }
-      const remote = restoreElements(doc.elements, null, {
-        refreshDimensions: true,
-        repairBindings: false,
-      });
+      const remote = await restoreMeasured(
+        doc.elements,
+        api.getSceneElementsIncludingDeleted()
+      );
       const local = api.getSceneElementsIncludingDeleted();
       const merged = reconcileElements(
         local,
@@ -371,9 +396,7 @@ export default function Editor({ boardId }: { boardId: string }) {
     let timer: ReturnType<typeof setTimeout>;
     // Refetch through the API, which also hands out fresh presigned URLs.
     const refetch = async () => {
-      const { doc, etag } = await fetchBoard();
-      s.current.etag = etag;
-      applyRemote(doc);
+      await applyRemote(await fetchBoard());
     };
     // Cheap check: HEAD the board and GET it only if the ETag moved.
     const checkHead = async () => {
@@ -401,7 +424,7 @@ export default function Editor({ boardId }: { boardId: string }) {
       });
       if (res.ok) {
         s.current.etag = res.headers.get("etag") ?? "";
-        applyRemote(await res.json());
+        await applyRemote(await res.json());
       }
     };
     const tick = async () => {

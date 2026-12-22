@@ -114,6 +114,34 @@ export async function getBoard(
   return { doc: JSON.parse(dec.decode(obj.body)), etag: obj.etag };
 }
 
+const POLL_URL_TTL = 3600;
+
+/**
+ * Read a board along with what the browser needs to keep watching it. The
+ * browser sends HEAD requests straight to R2 and GETs the board only when the
+ * ETag changes, so watching costs no function invocations. (Conditional GETs
+ * don't work: R2 leaves CORS headers off 304 responses.) Without R2 it falls
+ * back to the poll route.
+ */
+export async function openBoard(id: string) {
+  const store = getStore();
+  const [{ doc, etag }, headUrl, getUrl] = await Promise.all([
+    getBoard(id),
+    store.presign(boardKey(id), "HEAD", POLL_URL_TTL),
+    store.presign(boardKey(id), "GET", POLL_URL_TTL),
+  ]);
+  const fallback = `/api/boards/${id}/poll`;
+  return {
+    doc,
+    etag,
+    getUrl: getUrl ?? fallback,
+    headUrl: headUrl ?? fallback,
+    pollExpiresAt: Date.now() + POLL_URL_TTL * 1000,
+  };
+}
+
+export type OpenedBoard = Awaited<ReturnType<typeof openBoard>>;
+
 /**
  * Apply a change to a board with optimistic concurrency: re-read and retry if
  * someone else (the browser or another agent) wrote in between.

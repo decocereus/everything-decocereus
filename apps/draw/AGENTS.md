@@ -7,7 +7,8 @@ A private Excalidraw whiteboard at draw.decocereus.com that Amartya and his agen
 - Agents use the MCP server at `/api/mcp` (bearer `DRAW_MCP_TOKEN`). The same tools reach in-browser agents through WebMCP; the page adds a few of its own in `src/components/webmcp.ts`.
 - The browser and agents write concurrently. Every board write is read-modify-write with `If-Match`, and elements merge by `version`/`versionNonce`. Keep that when touching `src/lib/boards.ts`.
 - R2 quirks the code depends on: read objects with `accept-encoding: identity` (gzip gives weak ETags that `If-Match` rejects), send PUT bodies as bytes (R2 requires `Content-Length`), and poll with HEAD (R2 omits CORS headers on 304s).
-- Text sizes computed on the server are estimates; the browser re-measures on load.
+- Text sizes computed on the server are estimates; the browser re-measures them. Pass stored elements through `restoreMeasured` (`src/components/restore.ts`), which loads the fonts first; measuring with a fallback font clips the text.
+- Functions run in Mumbai (`bom1`, set in `vercel.json`) because the R2 bucket is in Asia.
 - Env vars: `DRAW_PASSWORD`, `DRAW_SESSION_SECRET`, `DRAW_MCP_TOKEN`, `APP_URL`, `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET`, optional `WEBMCP_ORIGIN_TRIAL_TOKEN` and `CHROMIUM_PACK_URL`. Production values live in the Vercel project `draw`.
 - Run `pnpm --filter draw test` after changing `src/lib`.
 

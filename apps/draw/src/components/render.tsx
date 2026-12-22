@@ -1,9 +1,10 @@
 "use client";
-import { exportToBlob, restoreElements } from "@excalidraw/excalidraw";
+import { exportToBlob } from "@excalidraw/excalidraw";
 import type { BinaryFileData, BinaryFiles } from "@excalidraw/excalidraw/types";
 // Headless render target for get_board_image. Puppeteer loads this page with
 // a short-lived token and reads window.__renderResult.
 import { useEffect } from "react";
+import { restoreMeasured } from "./restore.ts";
 
 declare global {
   interface Window {
@@ -40,10 +41,9 @@ async function render(boardId: string) {
   }
   const { doc } = await res.json();
 
-  let elements = restoreElements(doc.elements, null, {
-    refreshDimensions: true,
-    repairBindings: true,
-  }).filter((e) => !e.isDeleted);
+  let elements = (await restoreMeasured(doc.elements)).filter(
+    (e) => !e.isDeleted
+  );
   if (ids?.length) {
     const want = new Set(ids);
     // Include labels of the requested shapes and arrows.
@@ -82,9 +82,6 @@ async function render(boardId: string) {
         } as BinaryFileData;
       })
   );
-
-  // Make sure the hand-drawn fonts are in before measuring and drawing text.
-  await document.fonts.ready;
 
   let out = { height: 0, width: 0 };
   const blob = await exportToBlob({
