@@ -2,10 +2,9 @@
 import { writeFileSync } from "node:fs";
 import { CAFE, MODEL } from "./cafe.mjs";
 import { EXHIBITS, FIGURES } from "./exhibits.mjs";
-import { PAST } from "./past.mjs";
 
 const src = new URL("../src/", import.meta.url);
-const drawings = { "cafe-model": CAFE, ...EXHIBITS, ...PAST };
+const drawings = { "cafe-model": CAFE, ...EXHIBITS };
 for (const [name, svg] of Object.entries(drawings)) {
   writeFileSync(new URL(`assets/${name}.svg`, src), `${svg}\n`);
 }

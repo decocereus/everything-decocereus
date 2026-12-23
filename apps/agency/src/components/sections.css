@@ -266,51 +266,20 @@
 .aboutTop {
   grid-template-columns: 36% 56%;
 }
-.about .bio > p {
+.bio p {
+  margin-top: 18px;
+  font-size: clamp(17px, 1.38vw, 21px);
+  line-height: 1.55;
+}
+.bio h2 + p {
   margin-top: 22px;
   font-size: clamp(20px, 1.8vw, 28px);
   line-height: 1.35;
   letter-spacing: -0.032em;
 }
-.about h3 {
-  margin-top: clamp(28px, 3vw, 44px);
-  font-size: 17px;
-  line-height: 1.3;
-  letter-spacing: -0.025em;
-}
-.built {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0 clamp(20px, 2.4vw, 40px);
-  margin-top: 12px;
-  list-style: none;
-}
-.built li {
-  display: grid;
-  grid-template-columns: clamp(84px, 7.4vw, 112px) 1fr;
-  gap: 16px;
-  align-items: start;
-  padding: 18px 0;
-  border-top: 1.5px solid rgb(255 249 233 / 28%);
-}
-.built svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-.built h4 {
-  font-size: clamp(21px, 1.6vw, 25px);
-  letter-spacing: -0.045em;
-}
-.built p {
-  margin-top: 6px;
-  font-size: 16px;
-  line-height: 1.42;
-}
 .bio .links {
   gap: 12px clamp(16px, 2vw, 32px);
-  margin-top: 22px;
+  margin-top: 28px;
 }
 .bio .links a {
   gap: 8px;
@@ -396,11 +365,6 @@
   }
 }
 
-@media (max-width: 1180px) {
-  .built {
-    grid-template-columns: 1fr;
-  }
-}
 @media (max-width: 900px) {
   .aboutTop {
     grid-template-columns: minmax(0, 1fr);
