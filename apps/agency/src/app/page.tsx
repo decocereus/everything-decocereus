@@ -69,7 +69,7 @@ function Hero() {
           <img alt="" height={46} src={drawingUrl("consultant")} width={46} />
           <span>
             <b>Amartya Singh</b>
-            The engineer who’ll build it
+            I’ll plan it, build it and look after it
           </span>
         </div>
       </div>

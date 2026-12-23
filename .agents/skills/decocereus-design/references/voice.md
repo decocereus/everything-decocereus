@@ -20,7 +20,7 @@ Every page can be traced back to that line. If a page only fits one visitor, say
 
 1. What I do, in one sentence with "AI" and "business" or "software" in it.
 2. The one thing the picture can't say.
-3. A person: Amartya's face, name and "The engineer who'll build it".
+3. A person: Amartya's face, name and "I'll plan it, build it and look after it". Don't position Amartya as only an engineer.
 4. "Book a call".
 
 Don't open with a story, a question, a customer's name or a claim about the future of AI.
@@ -38,7 +38,7 @@ Don't open with a story, a question, a customer's name or a claim about the futu
 
 Use facts from `docs/about-amartya.md` with the qualifiers it asks for. Trust comes from:
 
-- a named engineer who does the work,
+- a named person who does the work,
 - a clear timeline: a recommendation within 2 days, a build within 14 days of agreeing the scope, 30 days of support,
 - ownership: the client keeps the accounts, setup and data,
 - things people can try or see working.

@@ -49,7 +49,7 @@ test("sheets never overlap on the belt or share a drawing", () => {
   });
 });
 
-test("the café fills the frame at every screen shape", () => {
+test("the café fits the height of the frame at every screen shape", () => {
   for (const [width, height] of [
     [320, 260],
     [390, 420],
@@ -57,10 +57,8 @@ test("the café fills the frame at every screen shape", () => {
     [1440, 460],
     [1920, 700],
   ]) {
-    for (const near of [false, true]) {
-      const { scale, x, y } = frameRoom(width, height, near);
-      assert.ok(scale > 0.1 && scale < 3, `${width}×${height}`);
-      assert.ok(Number.isFinite(x) && Number.isFinite(y));
-    }
+    const { scale, x, y } = frameRoom(width, height);
+    assert.ok(scale > 0.1 && scale < 1, `${width}×${height}`);
+    assert.ok(Number.isFinite(x) && y >= 0);
   }
 });
