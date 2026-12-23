@@ -1,0 +1,26 @@
+{
+  "anime": {
+    "height": 11.49,
+    "left": 16.2,
+    "top": 14.63,
+    "width": 15.06
+  },
+  "cat": {
+    "height": 10.33,
+    "left": 69.68,
+    "top": 42.08,
+    "width": 15.95
+  },
+  "lamp": {
+    "height": 21.53,
+    "left": 13.53,
+    "top": 34.99,
+    "width": 10.28
+  },
+  "music": {
+    "height": 12.35,
+    "left": 22.04,
+    "top": 49.32,
+    "width": 13.92
+  }
+}

@@ -4,56 +4,55 @@ The private control plane for Decocereus outreach. Agents use Treg to find estab
 
 ## Visual system
 
-Keep the canvas cool and almost white. White panels carry content. Use space to group related details, light separators between records and shadows only where things sit above the page. Reserve cobalt for actions and selection. Green means connected, booked, verified or live. The small orange dot belongs only to the Decocereus mark.
+This is a decocereus tool, so it follows “Back of house” in `.agents/skills/decocereus-design/SKILL.md`: a milk page, white panels, navy ink and cobalt for actions, links and today. Use space to group related details and light separators between records. Buttons, inputs, funnel cards, menus and dialogs have a 1.5px navy outline. Buttons stand on a 2px navy edge and press down onto it. Only the selected funnel card and an open dialog get the hard offset shadow. No soft shadows. Green means connected, booked, verified or live. Orange is the focus ring, the dot in the mark and the outbox in the drawing.
 
-Use the existing Geist Sans and Geist Mono variable fonts. Set the root to 16px, color scheme light and the browser theme color to the canvas. Use this Tailwind v4 theme in the app stylesheet.
+Use the existing Geist Sans and Geist Mono variable fonts. Set the root to 16px, color scheme light and the browser theme color to the canvas. The brand tokens (`--milk`, `--ink`, `--blue`, `--edge` and the rest) come from the skill’s `brand.css`, which loads in its own layer below this app’s components. The Tailwind v4 theme in `src/app/globals.css` points at them:
 
 ```css
+@layer theme, base, brand, components, utilities;
 @import "tailwindcss";
+@import "../../../../.agents/skills/decocereus-design/brand.css" layer(brand);
 
 @theme {
   --spacing: 0.25rem;
-  --color-canvas: #fafafa;
-  --color-panel: #ffffff;
-  --color-soft: #fafbfc;
-  --color-hover: #f4f4f5;
-  --color-row-hover: #f8faff;
-  --color-line: #e5e7eb;
-  --color-divider: #eef0f3;
-  --color-input: #dce0e7;
-  --color-ink: #0f172a;
-  --color-secondary: #465267;
-  --color-muted: #606b7e;
-  --color-icon: #64748b;
-  --color-primary: #2563eb;
-  --color-primary-hover: #1d4ed8;
-  --color-primary-down: #1e40af;
-  --color-selection: #dbeafe;
-  --color-brand-dot: #ff995e;
-  --color-sent: #49566b;
-  --color-sent-bg: #f1f3f6;
-  --color-viewed: #215bc5;
-  --color-viewed-bg: #ebf3ff;
-  --color-engaged: #995300;
-  --color-engaged-bg: #fff4dc;
-  --color-clicked: #6d44bd;
-  --color-clicked-bg: #f3eeff;
-  --color-booked: #047857;
-  --color-booked-bg: #e8f8f1;
-  --color-live: #10b981;
-  --color-call: #f0faf6;
-  --color-call-line: #d1efe2;
-  --color-danger: #b23443;
-  --color-danger-bg: #fff0f2;
-  --color-scrim: rgb(17 24 39 / 22%);
-  --radius-control: 0.5rem;
-  --radius-segment: 0.6875rem;
-  --radius-panel: 0.9375rem;
-  --radius-dialog: 1.125rem;
-  --shadow-panel: 0 1px 2px rgb(15 23 42 / 3%), 0 3px 9px rgb(15 23 42 / 1%);
-  --shadow-control: 0 1px 3px rgb(15 23 42 / 7%), 0 0 0 1px rgb(15 23 42 / 4%);
-  --shadow-menu: 0 8px 28px rgb(15 23 42 / 10%);
-  --shadow-overlay: 0 24px 80px rgb(15 23 42 / 15%), 0 4px 14px rgb(15 23 42 / 4%);
+  --color-canvas: var(--milk);
+  --color-panel: var(--raised);
+  --color-soft: var(--milk);
+  --color-hover: #f5eedb;
+  --color-row-hover: #fffaec;
+  --color-line: #13235526;
+  --color-divider: #1323551a;
+  --color-input: var(--ink);
+  --color-ink: var(--ink);
+  --color-secondary: #3a4365;
+  --color-muted: #565e79;
+  --color-icon: #565e79;
+  --color-primary: var(--blue);
+  --color-primary-hover: #1c39b8;
+  --color-primary-down: #182f9c;
+  --color-selection: #d6e3ff;
+  --color-sent: #48506c;
+  --color-sent-bg: #f1ebdb;
+  --color-viewed: #1f3fc4;
+  --color-viewed-bg: #e4edff;
+  --color-engaged: #8f4500;
+  --color-engaged-bg: #ffe9d6;
+  --color-clicked: #6540b3;
+  --color-clicked-bg: #f1eafd;
+  --color-booked: var(--ok);
+  --color-booked-bg: #e2f4e9;
+  --color-live: #10a36f;
+  --color-call: #eef8f1;
+  --color-call-line: #0478573d;
+  --color-danger: var(--bad);
+  --color-danger-bg: #ffecec;
+  --color-scrim: rgb(16 29 76 / 34%);
+  --radius-control: 0.625rem;
+  --radius-segment: 0.75rem;
+  --radius-panel: 0.875rem;
+  --radius-dialog: 1rem;
+  --shadow-edge: 0 2px var(--ink);
+  --shadow-menu: 3px 4px rgb(16 29 76 / 16%);
   --text-meta: 0.75rem;
   --text-meta--line-height: 1rem;
   --text-control: 0.8125rem;
@@ -74,10 +73,12 @@ Use the existing Geist Sans and Geist Mono variable fonts. Set the root to 16px,
   --ease-settle: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-shift: cubic-bezier(0.65, 0, 0.35, 1);
 }
+
 @theme inline {
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
+
 :root {
   --press: 90ms;
   --feedback: 140ms;
@@ -86,12 +87,14 @@ Use the existing Geist Sans and Geist Mono variable fonts. Set the root to 16px,
   --overlay-out: 150ms;
   --reject: 230ms;
   --arrival: 850ms;
+  --gutter: 96px;
+  color-scheme: light;
 }
 ```
 
 Use body at weight 420 with −.012em tracking, controls at 520, names at 580 and headings at 620 with −.03em tracking. Totals use 600 and −.04em. Set tabular figures for counts, rates, dates and times. Use mono only for identifiers or technical values. Keep notes at 14/22 and readable at 200% zoom.
 
-Use 4px between related lines, 8px inside control groups, 12px between icon and name, 16px between fields, 20–24px panel padding and 32px between sections. Panels have a single 1px line and panel shadow. Quiet actions have no outline until focus. Controls are 36px high with 12px horizontal padding. Use 44px targets on touch and 16px form text on phones. Keep one-pixel borders light. Interactive states also have text, icons or shape cues. Use a 2px primary focus outline with 2px offset. Draw icons in a 24-unit viewBox with 1.75-unit round strokes, 16–18px in controls and 14px in badges.
+Use 4px between related lines, 8px inside control groups, 12px between icon and name, 16px between fields, 20–24px panel padding and 32px between sections. Panels have a single 1px line. Quiet actions have no outline until focus. Controls are 36px high with 12px horizontal padding. Use 44px targets on touch and 16px form text on phones. Keep one-pixel borders light. Interactive states also have text, icons or shape cues. Focus is the brand’s 3px orange ring, 2px out. Draw icons in a 24-unit viewBox with 1.75-unit round strokes, 16–18px in controls and 14px in badges.
 
 ## Architecture and interaction
 
@@ -110,15 +113,15 @@ Keep the underlying page inert while a dialog is open. Lock document scroll, tra
 
 ## Login
 
-Center a white 390px-wide card on the canvas with 32px padding, 20px corners, a fine border and a long, faint shadow. Use the app's double-stroke lowercase d in white on cobalt with the orange dot, 42px. Follow with “Unlock Outreach” at 24/30, “Decocereus private workspace”, a persistent Password label, a 44px input with Show password / Hide password, then a full-width primary Unlock button. No dashboard chrome. Allow scrolling on short screens.
+Center a 320px column on the canvas, with no card: the machine beside its outbox (`src/assets/outbox.svg`, drawn by `pnpm draw`), the mark and “Outreach” at 32px, a persistent Password label, a 44px input with Show password / Hide password, then a full-width primary Unlock button. No dashboard chrome. Allow scrolling on short screens.
 
 Autofocus the password, allow paste and password managers, set autocomplete to current-password and submit on Enter. Keep the caret when revealing the password. Disable duplicate submits and show “Unlocking…” without changing width. On rejection, select the input and announce “Incorrect password. Try again.” Keep a network failure distinct and offer Retry. Never ship sample passwords or a bypass.
 
 ## Header
 
-Center the 76px white header contents and the page on the same 1280px measure. Place the 32px mark, Outreach at 19px and a small Live badge on the left. The dot stays still. Show Live only while Convex is connected. Use Connecting or Reconnecting with a hollow indicator otherwise. Keep the last results visible and identify stale data. A working subscription says nothing about Cal.com delivery.
+Center the 76px header contents and the page on the same 1280px measure. Place the 26px mark, Outreach at 19px and a small Live badge on the left. The dot stays still. Show Live only while Convex is connected. Use Connecting or Reconnecting with a hollow indicator otherwise. Keep the last results visible and identify stale data. A working subscription says nothing about Cal.com delivery.
 
-Leave 32px to the segmented Leads, Pipeline, Calendar and Activity tabs. Use a soft gray track with 4px padding and a raised white active segment. Open Pipeline on load. Keep the active tab steady as data arrives. Leads counts distinct `lead` and `draft` firms before search or filters. Use a cobalt count on pale blue when waiting and a neutral badge at zero. Calendar counts upcoming calls. Reserve space for both badges.
+Leave 32px to the segmented Leads, Pipeline, Calendar and Activity tabs. Use a cream track with 4px padding and a white active segment with a navy outline. Open Pipeline on load. Keep the active tab steady as data arrives. Leads counts distinct `lead` and `draft` firms before search or filters. Use a cobalt count on pale blue when waiting and a neutral badge at zero. Calendar counts upcoming calls. Reserve space for both badges.
 
 Right align a quiet secondary + Prospect button, Setup and Lock. Open Setup over the current view. Lock ends the session and returns to login. Preserve existing server checks and authenticated Convex access.
 
@@ -131,7 +134,7 @@ Use full-width white `.data-panel` rows with 20–24px padding and faint separat
 | Area | Content |
 | --- | --- |
 | Firm | Mark and firm name above "San Ramon, CA · ~30 staff". Show a quiet Owner-led chip when confirmed or an amber PE flag for a reported investor or ownership change. |
-| Evidence | Owner and email with a compact confidence pill. Use emerald for Verified, amber for Unverified and slate for Pattern. Follow the job role with a two-line pain quote, a savings pill such as ~$34k/yr and an emerald Demo live link or neutral No demo yet. Omit absent research. |
+| Evidence | Owner and email with a compact confidence pill. Use emerald for Verified, amber for Unverified and neutral for Pattern. Follow the job role with a two-line pain quote, a savings pill such as ~$34k/yr and an emerald Demo live link or neutral No demo yet. Omit absent research. |
 | Actions | Cobalt Review & Send opens the dossier with the Email panel in view and focus on its heading. Quiet Skip saves `skipped` and removes the firm from All waiting. |
 
 Announce the skipped firm in a brief status message with keyboard-accessible Undo. Undo restores the previous status. Agent updates must preserve `skipped` so the firm stays out of the queue. Keep skipped rows available for inspection without send actions.
@@ -149,7 +152,7 @@ Use a rounded white table with a 42px pale header and 80px minimum rows. Use 22p
 | Column | Width | Content |
 | --- | --- | --- |
 | Firm / Contact | 1.5fr | 38px rounded firm mark or deterministic initials, wrapping firm name, owner or email below. Use “No contact” if absent. |
-| Stage | min 120px, .64fr | Highest observed stage. Use a 24px tinted badge with text and icon. Sent uses slate, Viewed blue, Engaged amber, CTA Clicked violet and Booked emerald. |
+| Stage | min 120px, .64fr | Highest observed stage. Use a 24px tinted badge with text and icon. Sent uses a neutral cream, Viewed blue, Engaged amber, CTA Clicked violet and Booked emerald. |
 | Journey | 1.04fr | Strongest observed action and relevant context. “Clicked header CTA” over “Played demo · e1”. Dwell alone never implies a play. |
 | Next call / Last activity | 1fr | Green calendar icon and relative day over time and zone. Otherwise show relative activity and location when known. Include the exact timestamp on focus. |
 | Outreach | 144px | One split Copy link button. The smaller end shows the selected touch and a chevron. Keep Copy link on one line. |
@@ -174,7 +177,7 @@ Center a 900px-wide feed. Put the shared hide switch and All firms picker beside
 
 ## Firm dossier
 
-Open a 550px right-side sheet over a 22% ink scrim. Use 18px left corners, white background and a diffused shadow. Keep 24px gutters. The sticky header pairs the firm and stage with Close. For a live demo, show the untracked prototype URL at `agents.decocereus.com/<slug>` with an external-link icon.
+Open a 550px right-side sheet over a 34% ink scrim. Use a milk background and a navy left edge. Keep 24px gutters. The sticky header pairs the firm and stage with Close. For a live demo, show the untracked prototype URL at `agents.decocereus.com/<slug>` with an external-link icon.
 
 ### Call details
 

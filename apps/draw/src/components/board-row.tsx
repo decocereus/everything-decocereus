@@ -51,7 +51,7 @@ export function BoardRow({ board, remove, rename }: Props) {
             required
           />
           <Submit label="Save" pendingLabel="Saving" />
-          <button className="btn ghost" onClick={cancel} type="button">
+          <button className="btn quiet small" onClick={cancel} type="button">
             Cancel
           </button>
         </form>
@@ -70,7 +70,7 @@ export function BoardRow({ board, remove, rename }: Props) {
           {/* The safe choice takes focus so a stray Enter doesn't delete. */}
           <button
             autoFocus
-            className="btn ghost"
+            className="btn quiet small"
             onClick={cancel}
             type="button"
           >
@@ -119,7 +119,7 @@ export function Submit({
   const text = pending ? pendingLabel : label;
   return (
     <button
-      className={danger ? "btn danger-solid" : "btn"}
+      className={danger ? "btn danger small" : "btn primary small"}
       disabled={pending}
       type="submit"
     >

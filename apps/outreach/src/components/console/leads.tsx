@@ -9,6 +9,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { Figure } from "@/components/ui/figure.tsx";
 import { Icon } from "@/components/ui/icons.tsx";
 import { Segmented } from "@/components/ui/radio-group.tsx";
 import { DISPATCH_ORIGIN, type OutreachStatus } from "@/lib/funnel.ts";
@@ -298,6 +299,7 @@ function LeadList({
     if (nothingWaiting) {
       body = (
         <div className="empty">
+          <Figure className="empty-figure" />
           <p className="row-strong">No leads waiting</p>
           <p className="meta">
             Agents add researched firms through the Agent API in Setup.

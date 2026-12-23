@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Mark } from "@/components/mark.tsx";
 import { SetupSnippets } from "@/components/setup-snippets.tsx";
+import { ThemeToggle } from "@/components/theme-toggle.tsx";
 import { mcpToken } from "@/lib/auth.ts";
 import { agentSetups, TOKEN_PLACEHOLDER } from "@/lib/connect.ts";
 import { appOrigin } from "@/lib/origin.ts";
@@ -26,11 +28,18 @@ export default function ConnectPage() {
   const token = mcpToken() ?? "";
   return (
     <main className="page connect">
-      <p className="back">
-        <Link className="quiet-link" href="/">
-          All boards
-        </Link>
-      </p>
+      <header className="page-head">
+        <span className="product">
+          <Mark />
+          Draw
+        </span>
+        <nav className="head-actions">
+          <Link className="quiet-link" href="/">
+            All boards
+          </Link>
+          <ThemeToggle />
+        </nav>
+      </header>
       <h1>Connect an agent</h1>
       <p>
         Agents connect over MCP and work on the same boards you see. What they

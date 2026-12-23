@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { AgentUsage as Usage } from "@/lib/portfolio-feed.ts";
 import styles from "./agent-usage.module.css";
 
@@ -23,14 +24,24 @@ function daysBetween(from: string, to: string) {
   return (Date.parse(to) - Date.parse(from)) / DAY_MS;
 }
 
+// The largest share takes the brand color. Every block has an outline, so none rely on color alone.
+const FILLS = ["var(--blue)", "var(--accent)", "var(--sky)", "var(--ink)"];
+
 export function AgentUsage({ usage }: { usage: Usage }) {
   const total = usage.providers.reduce((sum, { tokens }) => sum + tokens, 0);
+  const providers = usage.providers.map((provider, index) => ({
+    ...provider,
+    style: {
+      "--fill": FILLS[index % FILLS.length],
+      "--share": provider.tokens / total,
+    } as CSSProperties,
+  }));
   const lateStarts = usage.providers.filter(
     ({ firstDay }) => daysBetween(usage.since, firstDay) > LATE_START_DAYS
   );
 
   return (
-    <section aria-labelledby="usage-title" className={styles.section}>
+    <section aria-labelledby="usage-title" className={styles.usage}>
       <div className={styles.heading}>
         <h2 id="usage-title">Agent usage</h2>
         <p>
@@ -41,9 +52,14 @@ export function AgentUsage({ usage }: { usage: Usage }) {
         I used {TOKEN_FORMATTER.format(total)} tokens across {usage.activeDays}{" "}
         of the last {daysBetween(usage.since, usage.until) + 1} days.
       </p>
+      <div aria-hidden="true" className={styles.bar}>
+        {providers.map(({ name, style }) => (
+          <span key={name} style={style} />
+        ))}
+      </div>
       <dl className={styles.providers}>
-        {usage.providers.map(({ name, tokens }) => (
-          <div key={name}>
+        {providers.map(({ name, style, tokens }) => (
+          <div key={name} style={style}>
             <dt>{name}</dt>
             <dd>{TOKEN_FORMATTER.format(tokens)}</dd>
           </div>

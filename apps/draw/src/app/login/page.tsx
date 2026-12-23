@@ -1,5 +1,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { Figure } from "@/components/figure.tsx";
+import { Mark } from "@/components/mark.tsx";
 import { checkPassword, createSession, SESSION_COOKIE } from "@/lib/auth.ts";
 
 async function login(formData: FormData) {
@@ -27,21 +29,32 @@ export default async function LoginPage({
   const { error, next } = await searchParams;
   return (
     <main className="login">
+      <Figure />
       <form action={login}>
+        <h1>
+          <Mark />
+          Draw
+        </h1>
         <input name="next" type="hidden" value={next ?? "/"} />
+        <label htmlFor="password">Password</label>
         <input
-          aria-label="Password"
+          aria-describedby={error ? "login-error" : undefined}
+          aria-invalid={error ? true : undefined}
           autoFocus
           className="input"
+          id="password"
           name="password"
-          placeholder="Password"
           required
           type="password"
         />
-        <button className="btn" type="submit">
+        {error ? (
+          <p className="error" id="login-error" role="alert">
+            Wrong password.
+          </p>
+        ) : null}
+        <button className="btn primary" type="submit">
           Sign in
         </button>
-        {error ? <p className="error">Wrong password.</p> : null}
       </form>
     </main>
   );

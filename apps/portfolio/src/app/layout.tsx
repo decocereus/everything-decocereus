@@ -1,16 +1,16 @@
+import { GeistMono } from "geist/font/mono";
+import { GeistSans } from "geist/font/sans";
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
 import type React from "react";
 import { SITE } from "@/lib/site.ts";
-import { cn } from "@/lib/utils.ts";
+import { THEME_BOOT } from "@/lib/theme.ts";
 import "./globals.css";
-
-const inter = Inter({
-  subsets: ["latin"],
-});
+import "../../../../.agents/skills/decocereus-design/brand.css";
+import "../../../../.agents/skills/decocereus-design/brand-dark.css";
 
 export const viewport: Viewport = {
   initialScale: 1,
+  themeColor: "#2344d5",
   width: "device-width",
 };
 
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     description: SITE.description,
     images: [
       {
-        alt: "Amartya Singh's sketchbook with a cat, game controller, football, devices, headphones, and guitar.",
+        alt: "Amartya Singh at his desk with a record player, a guitar, and a cat asleep on a small machine.",
         height: 630,
         url: "/opengraph-image.png",
         width: 1200,
@@ -81,7 +81,7 @@ export const metadata: Metadata = {
     description: SITE.description,
     images: [
       {
-        alt: "Amartya Singh's sketchbook with a cat, game controller, football, devices, headphones, and guitar.",
+        alt: "Amartya Singh at his desk with a record player, a guitar, and a cat asleep on a small machine.",
         height: 630,
         url: "/twitter-image.png",
         width: 1200,
@@ -97,15 +97,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={cn(
-          "min-h-screen bg-background font-sans antialiased",
-          inter.className
-        )}
-      >
-        {children}
-      </body>
+    // The boot script sets data-theme before React hydrates.
+    <html
+      className={`${GeistSans.variable} ${GeistMono.variable}`}
+      lang="en"
+      suppressHydrationWarning
+    >
+      <head>
+        <script
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: a fixed inline script, no user input; it must run before the first paint
+          dangerouslySetInnerHTML={{ __html: THEME_BOOT }}
+        />
+      </head>
+      <body>{children}</body>
     </html>
   );
 }

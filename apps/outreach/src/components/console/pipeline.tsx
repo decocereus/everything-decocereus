@@ -1,6 +1,7 @@
 "use client";
 
 import { type ChangeEvent, type MouseEvent, useCallback } from "react";
+import { Figure } from "@/components/ui/figure.tsx";
 import { Icon } from "@/components/ui/icons.tsx";
 import { Switch } from "@/components/ui/switch.tsx";
 import { Hint } from "@/components/ui/tooltip.tsx";
@@ -284,6 +285,7 @@ function ProspectTable({
   } else if (prospects?.length === 0) {
     body = (
       <div className="empty">
+        <Figure className="empty-figure" />
         <p className="row-strong">No outreach sent</p>
         <p className="meta">
           Firms appear here once you mark them sent or they visit their page.

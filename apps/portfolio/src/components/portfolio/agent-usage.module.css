@@ -1,73 +1,73 @@
-.section {
-  padding-block-start: 64px;
+.usage {
   font-variant-numeric: tabular-nums;
 }
 
 .heading {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 16px;
-  align-items: center;
+  gap: 4px 20px;
+  align-items: baseline;
   justify-content: space-between;
 }
 
 .heading h2 {
-  font-size: 1.125rem;
-  font-weight: 600;
-  line-height: 1.4;
-  letter-spacing: -0.02em;
+  font-size: clamp(26px, 2.3vw, 38px);
 }
 
 .heading p,
 .footnote {
-  font-size: 0.75rem;
-  line-height: 1.5;
-  color: var(--prototype-muted);
+  font-size: 15px;
+  color: var(--muted);
 }
 
 .summary {
-  margin-block: 14px 20px;
-  font-size: 0.9375rem;
-  line-height: 1.6;
-  color: var(--prototype-muted);
-  text-wrap: pretty;
+  margin: 12px 0 24px;
+  color: var(--muted);
+}
+
+/* One bar, split by how much each agent used. */
+.bar {
+  display: flex;
+  height: 40px;
+  overflow: hidden;
+  border: var(--edge);
+  border-radius: 10px;
+}
+
+.bar span {
+  flex: var(--share) 0 5px;
+  background: var(--fill);
+}
+
+.bar span + span {
+  border-left: var(--edge);
 }
 
 .providers {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 24px;
-  justify-content: space-between;
-  padding-block-start: 15px;
-  margin: 0 0 10px;
-  font-size: 0.75rem;
-  line-height: 1.55;
-  border-block-start: 1px solid var(--prototype-line);
+  gap: 8px 36px;
+  margin: 16px 0 10px;
 }
 
 .providers div {
   display: flex;
-  gap: 5px;
+  gap: 8px;
+  align-items: center;
 }
 
-.providers dt {
-  color: var(--prototype-muted);
+.providers dt::before {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  margin-right: 8px;
+  vertical-align: -1px;
+  content: "";
+  background: var(--fill);
+  border: var(--edge);
+  border-radius: 4px;
 }
 
 .providers dd {
-  margin: 0;
-  font-weight: 550;
-}
-
-@media (max-width: 680px) {
-  .section {
-    padding-block-start: 48px;
-  }
-}
-
-@media (max-width: 520px) {
-  .providers {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
+  font-weight: 580;
 }

@@ -145,6 +145,9 @@ function useMusicPlayer() {
   return context;
 }
 
+/** Whether a song is playing, for the record on the desk. */
+export const useIsPlaying = () => useMusicPlayer().isPlaying;
+
 function PreviousIcon() {
   return (
     <svg aria-hidden="true" viewBox="0 0 20 20">

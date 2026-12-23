@@ -11,6 +11,7 @@ A private Excalidraw whiteboard at draw.decocereus.com that Amartya and his agen
 - `/` and `/b/[id]` are static so a sleeping function never delays them. Keep cookies, headers and board data out of them; `src/components/board-store.ts` shows the browser's saved copy, then the API's. Every API route must check auth itself, because the proxy only covers `/connect`.
 - Functions run in Mumbai (`bom1`, set in `vercel.json`) because the R2 bucket is in Asia.
 - Env vars: `DRAW_PASSWORD`, `DRAW_SESSION_SECRET`, `DRAW_MCP_TOKEN`, `APP_URL`, `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET`, optional `WEBMCP_ORIGIN_TRIAL_TOKEN` and `CHROMIUM_PACK_URL`. Production values live in the Vercel project `draw`.
+- Colors come from the brand skill. `src/app/globals.css` maps Excalidraw's own variables to them for day and night, so check both after upgrading Excalidraw.
 - Run `pnpm --filter draw test` after changing `src/lib`.
 
 <!-- BEGIN:nextjs-agent-rules -->

@@ -61,22 +61,28 @@ export function Icon({
   );
 }
 
-// The Decocereus mark: a double-stroke lowercase d in white on cobalt, with the orange dot.
-export function Mark({ size = 32 }: { size?: number }) {
+/** The decocereus mark. The dot stays orange on every background. */
+export function Mark({ size = 26 }: { size?: number }) {
   return (
     <svg
       aria-hidden="true"
       className="flex-none"
+      fill="none"
       height={size}
-      viewBox="0 0 64 64"
+      viewBox="0 0 40 40"
       width={size}
     >
-      <rect fill="#2563eb" height="64" rx="15" width="64" />
-      <g fill="none" stroke="#fff" transform="translate(7 10) scale(1.25)">
-        <path d="M32 1v21a13 13 0 1 1-13-13h6" strokeWidth="5.7" />
-        <path d="M25 15v7a6 6 0 1 1-6-6h1" strokeWidth="4.2" />
-        <circle cx="24.5" cy="4" fill="#ff995e" r="3" stroke="none" />
-      </g>
+      <path
+        d="M32 1v21a13 13 0 1 1-13-13h6"
+        stroke="currentColor"
+        strokeWidth="5.7"
+      />
+      <path
+        d="M25 15v7a6 6 0 1 1-6-6h1"
+        stroke="currentColor"
+        strokeWidth="4.2"
+      />
+      <circle cx="24.5" cy="4" fill="#ff8a48" r="3" />
     </svg>
   );
 }

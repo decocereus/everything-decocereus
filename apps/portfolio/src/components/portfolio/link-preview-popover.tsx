@@ -3,7 +3,7 @@
 import { Popover } from "@base-ui/react/popover";
 import Image from "next/image";
 import Link from "next/link";
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { PORTFOLIO_LINK_PREVIEWS } from "@/lib/constants.ts";
 import styles from "./link-preview-popover.module.css";
 
@@ -13,17 +13,12 @@ export function LinkPreviewPopover({
   children,
   href,
   previewKey,
-  theme,
 }: {
   children: ReactNode;
   href: string;
   previewKey: LinkPreviewKey;
-  theme: "dark" | "light";
 }) {
   const preview = PORTFOLIO_LINK_PREVIEWS[previewKey];
-  const accentStyle = {
-    "--link-preview-accent": preview.accent,
-  } as CSSProperties;
 
   return (
     <Popover.Root>
@@ -35,7 +30,6 @@ export function LinkPreviewPopover({
         nativeButton={false}
         openOnHover
         render={<Link href={href} rel="noreferrer" target="_blank" />}
-        style={accentStyle}
       >
         {children}
       </Popover.Trigger>
@@ -46,7 +40,7 @@ export function LinkPreviewPopover({
           positionMethod="fixed"
           sideOffset={10}
         >
-          <Popover.Popup className={styles.popup} data-theme={theme}>
+          <Popover.Popup className={styles.popup}>
             <Image
               alt={preview.imageAlt}
               className={styles.image}

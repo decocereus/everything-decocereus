@@ -9,6 +9,10 @@
   --ink: #101d4c;
   --muted: #48506c;
   --rule: #13235530;
+  --link: var(--blue); /* links on paper and milk */
+  --on-blue: #fff9e9; /* text on cobalt, day or night */
+  --on-accent: #101d4c; /* text on orange, day or night */
+  --raised: #fff; /* the selected card, inputs */
   /* illustration only: see references/illustration.md */
   --sky: #a6c7ff;
   /* status, for tools */
@@ -82,7 +86,18 @@
   box-shadow: 0 2px var(--ink);
 }
 .btn.accent {
+  color: var(--on-accent);
   background: var(--accent);
+}
+/* In tools: one cobalt button per view, and flat ones for the rest. */
+.btn.primary {
+  color: var(--on-blue);
+  background: var(--blue);
+}
+.btn.quiet {
+  font-weight: 540;
+  background: transparent;
+  box-shadow: none;
 }
 .btn:active {
   box-shadow: 0 1px var(--ink);
@@ -99,7 +114,7 @@
 }
 .card[aria-pressed="true"],
 .card[aria-selected="true"] {
-  background: #fff;
+  background: var(--raised);
   box-shadow: var(--lift);
 }
 
@@ -116,6 +131,7 @@
   border-radius: 99px;
 }
 .chip[aria-pressed="true"] {
+  color: var(--on-accent);
   background: var(--accent);
 }
 
