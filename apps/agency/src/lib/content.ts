@@ -19,30 +19,6 @@ export const HELP = [
   },
 ] as const;
 
-// Facts and qualifiers come from docs/about-amartya.md. Don't name employers here.
-export const PAST = [
-  {
-    body: "I helped build the app 20+ airlines used for check-ins, baggage and flight schedules.",
-    drawing: "past-suitcase",
-    title: "Airports",
-  },
-  {
-    body: "I worked on a booking product, from the first search to the payment.",
-    drawing: "past-bell",
-    title: "Hotels",
-  },
-  {
-    body: "Setting up a player’s wallet took about a minute. I cut it to about 15 seconds.",
-    drawing: "past-stopwatch",
-    title: "Games",
-  },
-  {
-    body: "I built an AI writing app on my own. It went from first line of code to launch in about six weeks.",
-    drawing: "past-typewriter",
-    title: "AI",
-  },
-] as const;
-
 /** `day` is where the cup stops on the ruler. */
 export const STEPS = [
   {

@@ -4,7 +4,7 @@ import { BookLink } from "@/components/brand.tsx";
 import { Cafe } from "@/components/cafe.tsx";
 import { AppsBoard, Live, Timeline } from "@/components/figures.tsx";
 import { Header } from "@/components/header.tsx";
-import { FAQ, HELP, PAST } from "@/lib/content.ts";
+import { FAQ, HELP } from "@/lib/content.ts";
 import { LINKS, SITE } from "@/lib/site.ts";
 import { TOOLS } from "@/lib/tools.ts";
 
@@ -131,26 +131,22 @@ function About() {
         </div>
         <div className="bio">
           <h2>
-            I’m Amartya.
-            <br />
-            You’ll <em>work with me.</em>
+            I’m <em>Amartya Singh.</em>
           </h2>
           <p>
-            I take your call, build the system and fix it if something breaks.
-            You don’t get passed to someone else.
+            I’ve spent the last four years working on software that people rely
+            on to book rooms, take payments and move money.
           </p>
-          <h3>What I’ve worked on in the last four years</h3>
-          <ul className="built">
-            {PAST.map((item) => (
-              <li key={item.title}>
-                <Artwork name={item.drawing} />
-                <div>
-                  <h4>{item.title}</h4>
-                  <p>{item.body}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
+          <p>
+            Now I want to use what I’ve learned to help businesses put AI to
+            work.
+          </p>
+          <p>
+            I help teams figure out where they’re losing time or money and what
+            we can do about it. Sometimes that means building something from
+            scratch around the way their business works. Other times, it’s as
+            simple as setting up the right tools.
+          </p>
           <div className="links">
             {LINKS.map((link) => (
               <a

@@ -18,7 +18,7 @@ Everyone we want already has something running.
 
 The buyer may know what is going wrong without knowing what to automate. Many arrive from a direct message, so the first screen has five seconds to say what I do, for whom, who does it and what to do next.
 
-The hero makes the promise. “Three ways I can help” gives each visitor their own way in. About introduces the engineer they will work with and shows past work by the problem solved. It doesn’t name employers. Leave the delivery timeline to the process section and career details to the linked portfolio.
+The hero makes the promise. “Three ways I can help” gives each visitor their own way in. About introduces the engineer they will work with. It doesn’t name employers. Leave the delivery timeline to the process section and career details to the linked portfolio.
 
 Daybreak Café and the people in it are fictional. They illustrate the work and are not client results.
 
@@ -43,7 +43,7 @@ These are the operating details for the practice. The public page starts with th
 
 ## Evidence and voice
 
-The founder is Amartya Singh. His introduction says who does the work, then shows four things he has worked on in the last four years: airports, hotels, games and AI. Say “helped build” or “worked on” for team work and “built” only for solo work. Do not turn it into a list of employers or a row of engineering metrics. Do not suggest a current employer. The founder facts in `docs/about-amartya.md` at the repo root are engineering experience, separate from consultancy outcomes.
+The founder is Amartya Singh. The introduction covers four years working on bookings, payments and money movement, then explains when to build custom software and when to set up existing tools. Keep it as plain paragraphs. Do not turn it into a list of employers or a row of engineering metrics. Do not suggest a current employer. The founder facts in `docs/about-amartya.md` at the repo root are engineering experience, separate from consultancy outcomes.
 
 - Automated wallet setup at a gaming startup, cutting the wait from about 60 seconds to 15. Worked on hotel bookings, payment integrations and airport operations software.
 - The failure rate for opening trades on a system he worked on fell from roughly 19% in July 2026 to 3% in September 2026. Keep the period explicit.
