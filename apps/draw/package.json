@@ -9,6 +9,7 @@
     "build": "node scripts/copy-fonts.mjs && next build",
     "check": "ultracite check",
     "dev": "node scripts/copy-fonts.mjs && next dev --port 3002",
+    "draw": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON drawings/whiteboard.mjs",
     "fix": "ultracite fix",
     "react:doctor": "react-doctor . --no-telemetry --no-supply-chain",
     "start": "next start --port 3002",
@@ -35,6 +36,7 @@
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.4",
     "baseline-browser-mapping": "2.11.13",
+    "geist": "1.5.1",
     "react-doctor": "0.9.11",
     "typescript": "7.0.2",
     "vitest": "^5.0.0"

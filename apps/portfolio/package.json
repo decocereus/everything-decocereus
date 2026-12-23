@@ -8,6 +8,7 @@
     "build": "next build",
     "check": "ultracite check",
     "dev": "next dev",
+    "draw": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON drawings/desk.mjs",
     "fix": "ultracite fix",
     "react:doctor": "react-doctor . --no-telemetry --no-supply-chain",
     "start": "next start",
@@ -29,6 +30,7 @@
     "@types/react-dom": "^19.2.4",
     "@vercel/blob": "2.4.0",
     "baseline-browser-mapping": "2.11.13",
+    "geist": "1.5.1",
     "react-doctor": "0.9.11",
     "tailwindcss": "^4.3.3",
     "typescript": "7.0.2"

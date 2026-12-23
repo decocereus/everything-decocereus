@@ -10,6 +10,7 @@ Warm paper, solid cobalt, one orange stroke, and small well-made objects drawn w
 The reference is `references/home.jpg`. Look at it first. When a rule and that picture disagree, the picture wins, and the rule needs fixing.
 
 - `brand.css`: tokens and shared primitives. Import it. Don't retype the values.
+- `brand-dark.css`: the same tokens at night. Import it after `brand.css`, only in an app with a light and dark switch. It applies under `[data-theme="dark"]`.
 - `references/illustration.md` and `kit/`: read before drawing anything.
 - `references/voice.md`: read before writing public copy.
 
@@ -25,9 +26,18 @@ The reference is `references/home.jpg`. Look at it first. When a rule and that p
 | Illustration | One main scene and a figure per idea | The machine or the cat, only on sign-in, empty, waiting and error screens |
 | Outlines | 1.5px navy, hard shadow on the selected item | 1px `--rule`. Navy outline on buttons and dialogs |
 
-The portfolio is Amartya's personal site. It shares the mark, colors and type. It doesn't sell the agency.
+The portfolio is Amartya's personal site. It shares the mark, colors, type and drawing style. It doesn't sell the agency, so its scene is a desk at home, not the café. The things on the desk are the controls: the lamp is the light and dark switch, and the record player, books and cat open what they are.
 
-Existing apps have their own tokens today. New screens in an existing app match that app. Move an app to this brand only when Amartya asks, and then move all of it.
+Every app here uses this brand. How each one takes it on:
+
+| App | Import | Its drawing |
+| --- | --- | --- |
+| `agency`, `design` | `brand.css` | The café, `apps/agency/drawings` |
+| `portfolio` | `brand.css`, `brand-dark.css` | The desk, `apps/portfolio/drawings/desk.mjs` |
+| `draw` | `brand.css`, `brand-dark.css`. Excalidraw's own colors are mapped to the tokens | A whiteboard, `apps/draw/drawings/whiteboard.mjs` |
+| `outreach` | `brand.css` in a layer below its Tailwind components | An outbox, `apps/outreach/drawings/outbox.mjs` |
+
+A new tool gets one drawing: the machine beside the object that tool is about. Run `pnpm draw` in the app to redraw it.
 
 ## Color
 
@@ -44,6 +54,8 @@ Existing apps have their own tokens today. New screens in an existing app match 
 - One cobalt band and one orange band per page after the hero. Never put them next to each other.
 - No gradients, no glass, no gray shadows. A shadow is solid navy, offset, with no blur.
 - Status colors (`--ok`, `--warn`, `--bad`) are for tools. Pair each with a word or an icon.
+- `--link`, `--raised`, `--on-blue` and `--on-accent` exist so one rule works day and night. Use `--link` for links, `--raised` for inputs and the selected card, and the `--on-` pair for text on cobalt and orange.
+- At night the page is deep navy, text and outlines are cream, and links are sky. Cobalt and orange don't change. Drawings keep their colors.
 
 ## Type
 
@@ -71,7 +83,7 @@ Sentence case. Headings on the front of house end with a full stop. Each has one
 
 ## Components
 
-- **Button.** `.btn`: paper fill, navy outline, solid navy edge underneath. It presses down. One primary button per view. In tools use `.btn.small`.
+- **Button.** `.btn`: paper fill, navy outline, solid navy edge underneath. It presses down. One primary button per view. In tools use `.btn.small`, with `.btn.primary` (cobalt) for the main action and `.btn.quiet` (no edge) for the rest.
 - **Header link.** Text and an arrow with the orange stroke below it.
 - **Card.** An outline. Only the selected card gets the hard shadow, so the shadow always means "selected".
 - **Chip.** Outlined pill. Orange fill when active.

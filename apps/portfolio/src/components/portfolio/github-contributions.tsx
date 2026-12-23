@@ -18,7 +18,7 @@ export function GitHubContributionGraph({
     : "Contribution activity is temporarily unavailable.";
 
   return (
-    <section aria-labelledby="github-title" className={styles.section}>
+    <section aria-labelledby="github-title">
       <div className={styles.heading}>
         <div>
           <h2 id="github-title">On GitHub</h2>
@@ -30,7 +30,7 @@ export function GitHubContributionGraph({
           rel="noreferrer"
           target="_blank"
         >
-          View profile <span aria-hidden="true">↗</span>
+          View profile
         </Link>
       </div>
       {contributions ? (

@@ -7,6 +7,7 @@ import {
   useMemo,
   useState,
 } from "react";
+import { Figure } from "@/components/ui/figure.tsx";
 import { Icon } from "@/components/ui/icons.tsx";
 import { Select } from "@/components/ui/select.tsx";
 import { Switch } from "@/components/ui/switch.tsx";
@@ -140,7 +141,10 @@ export function Activity({
   } else if (shown) {
     body =
       shown.length === 0 ? (
-        <div className="empty">No events recorded</div>
+        <div className="empty">
+          <Figure className="empty-figure" />
+          No events recorded
+        </div>
       ) : (
         GROUPS.map((group) => {
           const items = shown.filter(

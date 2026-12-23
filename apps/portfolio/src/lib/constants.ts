@@ -3,7 +3,7 @@ export const PORTFOLIO_BIO = [
     id: "what-i-enjoy",
     segments: [
       {
-        text: "I'm an engineer who likes taking a product from an idea to something people can use. My work spans backend systems, interfaces, and tools I've built for myself.",
+        text: "I like taking a product from an idea to something people can use. My work spans backend systems, interfaces, and tools I’ve built for myself.",
       },
     ],
   },
@@ -75,6 +75,9 @@ export const PORTFOLIO_BIO = [
     ],
   },
 ] as const;
+
+export const PORTFOLIO_DESK_HINT =
+  "Try the lamp, the record player, the books or the cat.";
 
 export const PORTFOLIO_MUSIC = [
   {
@@ -183,21 +186,18 @@ export const PORTFOLIO_ANIME = [
 
 export const PORTFOLIO_LINK_PREVIEWS = {
   avail: {
-    accent: "oklch(0.67 0.22 255)",
     domain: "availproject.org",
     imageAlt: "Avail website preview.",
     imageSrc: "https://www.availproject.org/assets/og/og-image.jpg",
     title: "Avail",
   },
   nexus: {
-    accent: "oklch(0.67 0.22 255)",
     domain: "widgets.availproject.org",
     imageAlt: "Nexus by Avail website preview.",
     imageSrc: "/images/work/nexus.jpg",
     title: "Nexus",
   },
   "real-madrid": {
-    accent: "oklch(0.68 0.23 260)",
     domain: "realmadrid.com",
     imageAlt: "Real Madrid official website preview.",
     imageSrc:
@@ -205,7 +205,6 @@ export const PORTFOLIO_LINK_PREVIEWS = {
     title: "Real Madrid",
   },
   shieldtx: {
-    accent: "oklch(0.8 0.16 205)",
     domain: "shieldtx.xyz",
     imageAlt: "ShieldTX website preview.",
     imageSrc: "/images/work/shieldtx.jpg",
@@ -332,7 +331,7 @@ export const PORTFOLIO_CONTACT = {
     body: "Have a role or project in mind? Email me or DM me on X.",
     button: "Get in touch",
     emailLabel: "Send me an email",
-    title: "Let's talk",
+    title: "Let’s talk",
     xLabel: "DM me on X",
   },
   links: [

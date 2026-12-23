@@ -1,17 +1,11 @@
+/* A word with an orange mark under it opens a small card. */
 .trigger {
-  --interest-underline-active: currentColor;
   position: relative;
   display: inline;
-  padding: 0;
-  font: inherit;
-  color: inherit;
-  text-decoration: none;
-  cursor: pointer;
-  background: transparent;
-  border: 0;
-  border-radius: 2px;
+  letter-spacing: inherit;
 }
 
+/* A 44px target that doesn't move the line. */
 .trigger::before {
   position: absolute;
   top: 50%;
@@ -25,64 +19,14 @@
 
 .label {
   position: relative;
-  display: inline-block;
+  background:
+    linear-gradient(var(--accent), var(--accent)) no-repeat 0 96% / 100% 0.13em;
+  transition: background-size 180ms var(--out);
 }
 
-.label::before,
-.label::after {
+.spot {
   position: absolute;
-  right: 0;
-  bottom: 0.06em;
-  left: 0;
-  height: 0.12em;
-  pointer-events: none;
-  content: "";
-  border-radius: 999px;
-}
-
-.label::before {
-  background: var(--interest-underline);
-  transform: scaleX(1);
-  transform-origin: right center;
-  transition: transform 120ms cubic-bezier(0.4, 0, 1, 1);
-  transition-delay: 100ms;
-}
-
-.label::after {
-  background: var(--interest-underline-active);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 180ms cubic-bezier(0.2, 0, 0, 1);
-}
-
-.trigger[data-interest="cat"] {
-  --interest-underline: oklch(0.74 0.19 48 / 72%);
-  --interest-underline-active: oklch(0.74 0.19 48);
-}
-
-.trigger[data-interest="music"] {
-  --interest-underline: oklch(0.72 0.2 326 / 70%);
-  --interest-underline-active: oklch(0.72 0.2 326);
-}
-
-.trigger[data-interest="anime"] {
-  --interest-underline: oklch(0.76 0.17 215 / 72%);
-  --interest-underline-active: oklch(0.76 0.17 215);
-}
-
-.trigger:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 4px;
-}
-
-.trigger:focus-visible .label::before {
-  transform: scaleX(0);
-  transition: none;
-}
-
-.trigger:focus-visible .label::after {
-  transform: scaleX(1);
-  transition: none;
+  border-radius: 12px;
 }
 
 .positioner {
@@ -90,37 +34,25 @@
 }
 
 .popup {
-  --popover-bg: oklch(0.99 0.006 80);
-  --popover-text: oklch(0.22 0.01 65);
-  --popover-muted: oklch(0.5 0.012 65);
-  --popover-line: oklch(0.22 0.01 65 / 11%);
+  --popover-bg: var(--milk);
+  --popover-text: var(--ink);
+  --popover-muted: var(--muted);
+  --popover-line: var(--rule);
   width: min(390px, calc(100vw - 24px));
   max-height: min(70svh, var(--available-height), 560px);
   padding: 12px;
   overflow-y: auto;
   color: var(--popover-text);
-  outline: 1px solid oklch(0 0 0 / 8%);
+  outline: 0;
   background: var(--popover-bg);
-  border-radius: 18px;
-  box-shadow:
-    0 2px 5px oklch(0.16 0.01 65 / 8%),
-    0 12px 30px oklch(0.16 0.01 65 / 12%);
+  border: var(--edge);
+  border-radius: var(--r-card);
+  box-shadow: 0 4px var(--ink);
   transform: scale(1) translateY(0);
   transform-origin: var(--transform-origin);
   transition:
     opacity 140ms cubic-bezier(0.2, 0, 0, 1),
     transform 180ms cubic-bezier(0.2, 0, 0, 1);
-}
-
-.popup[data-theme="dark"] {
-  --popover-bg: oklch(0.23 0.01 67);
-  --popover-text: oklch(0.92 0.008 82);
-  --popover-muted: oklch(0.69 0.012 75);
-  --popover-line: oklch(0.92 0.008 82 / 13%);
-  outline-color: oklch(1 0 0 / 11%);
-  box-shadow:
-    0 2px 5px oklch(0 0 0 / 18%),
-    0 14px 34px oklch(0 0 0 / 28%);
 }
 
 .popup[data-interest="cat"] {
@@ -202,10 +134,6 @@
   border-radius: 10px;
 }
 
-.popup[data-theme="dark"] .catImage {
-  outline-color: oklch(1 0 0 / 10%);
-}
-
 .catFigure figcaption {
   padding: 0 4px 4px;
   font-size: 0.8125rem;
@@ -264,7 +192,7 @@
   place-items: center;
   min-height: 84px;
   overflow: hidden;
-  background: oklch(0.9 0.04 80);
+  background: var(--sky);
   border-radius: 6px;
 }
 
@@ -276,9 +204,7 @@
 }
 
 .animeArtwork[data-anime="haikyu"] {
-  background:
-    radial-gradient(circle at 78% 20%, oklch(0.82 0.16 75), transparent 25%),
-    linear-gradient(145deg, oklch(0.29 0.015 65), oklch(0.16 0.01 65));
+  background: #101d4c;
 }
 
 .animeArtwork[data-anime="haikyu"] img {
@@ -298,9 +224,8 @@
   inset-inline-start: 6px;
   padding: 4px 5px;
   color: white;
-  background: oklch(0 0 0 / 55%);
+  background: #101d4c;
   border-radius: 5px;
-  backdrop-filter: blur(4px);
 }
 
 .animeList strong {
@@ -317,14 +242,13 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .trigger:hover .label::before {
-    transform: scaleX(0);
-    transition-delay: 0ms;
+  .trigger:hover .label {
+    background-size: 100% 0.34em;
   }
 
-  .trigger:hover .label::after {
-    transform: scaleX(1);
-    transition-delay: 70ms;
+  .spot:hover {
+    outline: 2px dashed var(--on-blue);
+    outline-offset: 2px;
   }
 
   .close:hover {
@@ -348,8 +272,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .label::before,
-  .label::after,
+  .label,
   .popup,
   .close,
   .animeList a,
@@ -368,16 +291,5 @@
 
   .animeList a:hover .animeArrow {
     transform: none;
-  }
-}
-
-@media (forced-colors: active) {
-  .trigger {
-    text-decoration: underline;
-  }
-
-  .label::before,
-  .label::after {
-    display: none;
   }
 }

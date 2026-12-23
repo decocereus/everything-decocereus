@@ -1,0 +1,66 @@
+.trigger svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.trigger[data-popup-open] svg {
+  transform: rotate(180deg);
+}
+
+.positioner {
+  z-index: 20;
+  outline: 0;
+}
+
+.popup {
+  min-width: 212px;
+  padding: 6px;
+  color: var(--ink);
+  background: var(--milk);
+  border: var(--edge);
+  border-radius: var(--r-card);
+  box-shadow: 0 4px var(--ink);
+  transform-origin: var(--transform-origin);
+}
+
+.item {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding-inline: 12px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  outline: 0;
+  border-radius: 9px;
+}
+
+.item[data-highlighted] {
+  color: var(--on-blue);
+  background: var(--blue);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .trigger svg {
+    transition: transform 0.14s var(--out);
+  }
+
+  .popup {
+    transition:
+      opacity 0.14s var(--out),
+      transform 0.14s var(--out);
+  }
+
+  .popup[data-starting-style],
+  .popup[data-ending-style] {
+    opacity: 0;
+    transform: translateY(4px) scale(0.98);
+  }
+}

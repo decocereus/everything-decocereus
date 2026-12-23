@@ -12,6 +12,8 @@ import {
   renameBoard,
   savedBoards,
 } from "./board-store.ts";
+import { Figure } from "./figure.tsx";
+import { Mark } from "./mark.tsx";
 import { ThemeToggle } from "./theme-toggle.tsx";
 
 export function BoardList() {
@@ -71,12 +73,10 @@ export function BoardList() {
   return (
     <main className="page">
       <header className="page-head">
-        <h1>
-          Boards
-          {boards?.length ? (
-            <span className="count">{boards.length}</span>
-          ) : null}
-        </h1>
+        <span className="product">
+          <Mark />
+          Draw
+        </span>
         <nav className="head-actions">
           <Link className="quiet-link" href="/connect">
             Connect an agent
@@ -84,6 +84,10 @@ export function BoardList() {
           <ThemeToggle />
         </nav>
       </header>
+      <h1>
+        Boards
+        {boards?.length ? <span className="count">{boards.length}</span> : null}
+      </h1>
       <form action={create} className="row">
         <input
           aria-label="New board name"
@@ -112,10 +116,13 @@ export function BoardList() {
       ) : null}
       {boards || error ? null : <p className="loading">Loading boards</p>}
       {boards?.length === 0 ? (
-        <p className="empty">
-          No boards yet. Name one above, or ask a connected agent to draw
-          something.
-        </p>
+        <div className="empty">
+          <Figure />
+          <p>
+            No boards yet. Name one above, or ask a connected agent to draw
+            something.
+          </p>
+        </div>
       ) : null}
     </main>
   );

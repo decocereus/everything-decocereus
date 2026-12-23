@@ -149,6 +149,9 @@ importers:
       baseline-browser-mapping:
         specifier: 2.11.13
         version: 2.11.13
+      geist:
+        specifier: 1.5.1
+        version: 1.5.1(next@16.3.0(@babel/core@7.29.7)(@opentelemetry/api@1.9.1)(@types/node@26.2.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.51.0))
       react-doctor:
         specifier: 0.9.11
         version: 0.9.11(@opentelemetry/core@2.10.0(@opentelemetry/api@1.9.1))(eslint@10.8.0(jiti@2.7.0))
@@ -247,6 +250,9 @@ importers:
       baseline-browser-mapping:
         specifier: 2.11.13
         version: 2.11.13
+      geist:
+        specifier: 1.5.1
+        version: 1.5.1(next@16.3.0(@babel/core@7.29.7)(@opentelemetry/api@1.9.1)(@types/node@26.2.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.51.0))
       react-doctor:
         specifier: 0.9.11
         version: 0.9.11(@opentelemetry/core@2.10.0(@opentelemetry/api@1.9.1))(eslint@10.8.0(jiti@2.7.0))

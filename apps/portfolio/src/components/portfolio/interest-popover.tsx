@@ -3,13 +3,12 @@
 import { Popover } from "@base-ui/react/popover";
 import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { PORTFOLIO_ANIME, PORTFOLIO_CAT } from "@/lib/constants.ts";
 import styles from "./interest-popover.module.css";
 import { MusicPopoverPlayer } from "./music-player.tsx";
 
-type Interest = "anime" | "cat" | "music";
-type Theme = "dark" | "light";
+export type Interest = "anime" | "cat" | "music";
 type OpenType = "" | "keyboard" | "mouse" | "pen" | "touch";
 
 const INTEREST_TITLES: Record<Interest, string> = {
@@ -83,22 +82,26 @@ function InterestContent({ interest }: { interest: Interest }) {
 export function InterestPopover({
   children,
   interest,
-  theme,
+  label,
+  spot,
 }: {
-  children: ReactNode;
+  children?: ReactNode;
   interest: Interest;
-  theme: Theme;
+  label?: string;
+  /** Position over the desk drawing, for a trigger with no text of its own. */
+  spot?: CSSProperties;
 }) {
   return (
     <Popover.Root>
       <Popover.Trigger
-        className={styles.trigger}
+        aria-label={label}
+        className={spot ? styles.spot : styles.trigger}
         closeDelay={120}
-        data-interest={interest}
         delay={180}
-        openOnHover
+        openOnHover={!spot}
+        style={spot}
       >
-        <span className={styles.label}>{children}</span>
+        {children ? <span className={styles.label}>{children}</span> : null}
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Positioner
@@ -110,7 +113,6 @@ export function InterestPopover({
           <Popover.Popup
             className={styles.popup}
             data-interest={interest}
-            data-theme={theme}
             initialFocus={focusPopupOnKeyboard}
           >
             <div className={styles.header}>

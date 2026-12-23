@@ -80,8 +80,11 @@ export function Parts() {
           <button className="btn" type="button">
             Book a call
           </button>
-          <button className="btn small" type="button">
+          <button className="btn small primary" type="button">
             Add a lead
+          </button>
+          <button className="btn small quiet" type="button">
+            Cancel
           </button>
         </div>
       </div>

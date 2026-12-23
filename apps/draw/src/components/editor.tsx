@@ -30,6 +30,7 @@ import {
   renameBoard,
   savedBoard,
 } from "./board-store.ts";
+import { Figure } from "./figure.tsx";
 import { loadMissingFiles, uploadNewFiles } from "./files.ts";
 import { OpeningBoard } from "./opening-board.tsx";
 import { loadDrawingPrefs, loadView, savePrefs } from "./prefs.ts";
@@ -545,8 +546,9 @@ export default function Editor({
   if (error) {
     return (
       <main className="status-page">
+        <Figure />
         <p>{error}</p>
-        <a className="btn ghost" href="/">
+        <a className="btn small" href="/">
           All boards
         </a>
       </main>

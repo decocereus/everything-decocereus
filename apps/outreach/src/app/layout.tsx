@@ -6,13 +6,13 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   robots: { follow: false, index: false },
-  title: "Outreach · Decocereus",
+  title: "Outreach · decocereus",
 };
 
 export const viewport: Viewport = {
   colorScheme: "light",
   interactiveWidget: "resizes-content",
-  themeColor: "#fafafa",
+  themeColor: "#fffdf6",
 };
 
 export default function RootLayout({

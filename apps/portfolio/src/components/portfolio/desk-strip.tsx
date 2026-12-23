@@ -30,7 +30,7 @@ export function DeskStrip({
   }, []);
 
   return (
-    <section aria-labelledby="desk-title" className={styles.section}>
+    <div className={styles.strip}>
       <div className={styles.heading}>
         <h2 id="desk-title">On my desk</h2>
         <p>
@@ -44,7 +44,7 @@ export function DeskStrip({
         <Tabs.List
           activateOnFocus
           aria-labelledby="desk-title"
-          className={styles.strip}
+          className={styles.tiles}
         >
           {projects.map((project) => (
             <Tabs.Tab
@@ -61,11 +61,11 @@ export function DeskStrip({
                   className={styles.image}
                   data-fit={project.image.fit}
                   fill
-                  sizes="(max-width: 680px) 25vw, 171px"
+                  sizes="(max-width: 620px) 45vw, 290px"
                   src={project.image.src}
                 />
               ) : (
-                <span className={styles.paper}>{project.name}</span>
+                <span className={styles.name}>{project.name}</span>
               )}
             </Tabs.Tab>
           ))}
@@ -82,7 +82,7 @@ export function DeskStrip({
               <strong>
                 {project.href ? (
                   <Link href={project.href} rel="noreferrer" target="_blank">
-                    {project.name} <span aria-hidden="true">↗</span>
+                    {project.name}
                   </Link>
                 ) : (
                   project.name
@@ -93,6 +93,6 @@ export function DeskStrip({
           ))}
         </div>
       </Tabs.Root>
-    </section>
+    </div>
   );
 }

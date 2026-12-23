@@ -17,7 +17,7 @@ export function SetupSnippets({ masked, real }: Props) {
       <div className="row connect-toggle">
         <button
           aria-pressed={revealed}
-          className="btn ghost"
+          className="btn quiet small"
           onClick={toggle}
           type="button"
         >
