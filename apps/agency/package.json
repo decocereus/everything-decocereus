@@ -8,6 +8,7 @@
     "build": "next build",
     "check": "ultracite check",
     "dev": "next dev --port 3001",
+    "draw": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON drawings/build.mjs",
     "fix": "ultracite fix",
     "react:doctor": "react-doctor . --no-telemetry --no-supply-chain",
     "start": "next start --port 3001",

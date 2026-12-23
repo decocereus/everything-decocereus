@@ -10,11 +10,17 @@ A client may need an existing tool configured correctly, a connection between sy
 
 ## Who it’s for
 
-Established businesses with steady demand and startups with real operational bottlenecks. Look for repeated work that costs money, slows delivery or stops the team taking on more customers. The buyer might be an owner, a founder or an operations lead. The buyer may know exactly what is going wrong without knowing what to automate. Many visitors arrive from a direct message. Show them what changes in their work and who will build it.
+Everyone we want already has something running.
 
-The hero explains the value to the buyer. About introduces the engineer the buyer will work with. Connect his habit of automating repeated work to what he offers businesses. Leave the delivery timeline to the process section and career details to the linked portfolio. The “How I work” section covers both recommending and setting up existing tools and building new software from scratch.
+- **Small business owners** with steady work and a routine job that eats the week.
+- **Tech and product founders** who want AI inside software people already use.
+- **AI founders and teams** whose system mostly works and needs someone to make it reliable.
 
-Daybreak Café and its customers are fictional. Leo and Sarah run an online store. Leo calls Amartya about copying orders by hand every Monday. Once his report arrives in Slack, Sarah calls about her backlog of delivery questions. Her system sends tracking details and asks her to step in when a parcel goes missing. The examples also cover a shop reorder when a delivery is late, a service team’s double booking and a startup’s disputed invoice. Use these examples to explain decisions and safeguards. They are not client results.
+The buyer may know what is going wrong without knowing what to automate. Many arrive from a direct message, so the first screen has five seconds to say what I do, for whom, who does it and what to do next.
+
+The hero makes the promise. “Three ways I can help” gives each visitor their own way in. About introduces the engineer they will work with and shows past work by the problem solved. It doesn’t name employers. Leave the delivery timeline to the process section and career details to the linked portfolio.
+
+Daybreak Café and the people in it are fictional. They illustrate the work and are not client results.
 
 ## How the engagement works
 
@@ -37,7 +43,7 @@ These are the operating details for the practice. The public page starts with th
 
 ## Evidence and voice
 
-The founder is Amartya Singh. His introduction covers four years working on bookings, payments and money movement. Explain when he builds custom software and when he sets up existing tools. Keep the founder introduction personal. Do not turn it into a list of employers or a row of engineering metrics. Do not suggest a current employer. The founder facts in `docs/about-amartya.md` at the repo root are engineering experience, separate from consultancy outcomes.
+The founder is Amartya Singh. His introduction says who does the work, then shows four things he has worked on in the last four years: airports, hotels, games and AI. Say “helped build” or “worked on” for team work and “built” only for solo work. Do not turn it into a list of employers or a row of engineering metrics. Do not suggest a current employer. The founder facts in `docs/about-amartya.md` at the repo root are engineering experience, separate from consultancy outcomes.
 
 - Automated wallet setup at a gaming startup, cutting the wait from about 60 seconds to 15. Worked on hotel bookings, payment integrations and airport operations software.
 - The failure rate for opening trades on a system he worked on fell from roughly 19% in July 2026 to 3% in September 2026. Keep the period explicit.
@@ -48,6 +54,6 @@ Do not invent clients, testimonials, logos, case studies or performance figures.
 
 ## Implementation
 
-The site lives in `apps/agency` and runs at agents.decocereus.com on Vercel project `decocereus-agents`. Edit the story, examples, process and FAQ in `src/lib/content.ts`. The page opens with the café story, followed by examples, About, the process, four questions and the closing invitation. Edit the other page copy in `src/app/page.tsx`. Site identity, metadata and contact details live in `src/lib/site.ts`. JSON-LD describes the professional service, founder and visible FAQ. See `DESIGN.md` for the visual system and social assets.
+The site lives in `apps/agency` and runs at agents.decocereus.com on Vercel project `decocereus-agents`. Edit the three offers, past work, process and FAQ in `src/lib/content.ts`. The page opens with the promise and the working café, followed by the three offers, the apps, About, the process, four questions and the closing invitation. Edit the other page copy in `src/app/page.tsx`. Site identity, metadata and contact details live in `src/lib/site.ts`. JSON-LD describes the professional service, founder and visible FAQ. See `DESIGN.md` for the visual system and social assets.
 
 Search Console uses `GOOGLE_SITE_VERIFICATION`. Analytics use Amartya’s personal PostHog project only when `NEXT_PUBLIC_POSTHOG_KEY` is set. Region comes from `NEXT_PUBLIC_POSTHOG_REGION`. The first-party proxy is `/ingest` and persistence stays in memory.

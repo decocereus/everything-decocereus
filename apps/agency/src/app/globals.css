@@ -1,15 +1,8 @@
 * {
   box-sizing: border-box;
 }
+/* Colors, buttons, cards and chips come from the shared brand.css, imported in layout.tsx. */
 :root {
-  --paper: #fff9e9;
-  --milk: #fffdf6;
-  --ink: #101d4c;
-  --blue: #2344d5;
-  --accent: #ff793b;
-  --rule: #13235530;
-  --muted: #48506c;
-  --out: cubic-bezier(0.23, 1, 0.32, 1);
   --header: 54px;
   --gut: clamp(24px, 5vw, 94px);
   --measure: 1210px;
@@ -104,11 +97,7 @@ header {
 nav,
 .brand,
 .book,
-.links,
-.apps,
-.apps span,
-.condition,
-:where(.process-list li) > div {
+.links {
   display: flex;
   align-items: center;
 }
@@ -156,7 +145,7 @@ nav a,
   align-items: center;
   min-height: 44px;
 }
-.book {
+.book:not(.btn) {
   gap: 14px;
   justify-content: center;
   height: 44px;
@@ -291,10 +280,10 @@ em:after {
   opacity: 0;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .book {
+  .book:not(.btn) {
     transition: transform 0.16s var(--out);
   }
-  .book:active {
+  .book:not(.btn):active {
     transform: scale(0.975);
   }
 }

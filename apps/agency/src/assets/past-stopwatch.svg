@@ -1,0 +1,72 @@
+<svg
+  aria-label="A stopwatch showing fifteen seconds."
+  class="past"
+  fill="#fff7df"
+  role="img"
+  stroke="#111e53"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  stroke-width="3.25"
+  viewBox="-36.3 -182 256.6 263.1"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <g transform="matrix(1.237 0.111 -0.263 0.523 92.993 36.226)">
+    <rect
+      fill="#111e53"
+      height="68"
+      opacity=".28"
+      rx="16"
+      stroke="none"
+      width="142"
+      x="-66"
+      y="-23"
+    />
+  </g>
+  <path
+    d="M35.1 21.5L35.1 19.8L43 4.1L44.6 2.6L47.4 1.4L51.1 0.8L55 0.8L144.1 8.8L147.7 9.5L150.5 10.7L152 12.2L152 30.6L151.9 32.2L144 47.9L142.5 49.4L139.6 50.6L136 51.2L132 51.2L42.9 43.2L39.3 42.5L36.5 41.4L35.1 39.8Z"
+    fill="#111e53"
+    stroke="none"
+  />
+  <path
+    d="M151.9 32.2L142.8 50.4L142.8 32.1L151.9 13.9Z"
+    fill="#0b1439"
+    stroke="none"
+  />
+  <path
+    d="M151.9 32.2L142.8 50.4L142.8 32.1L151.9 13.9Z"
+    fill="url(#dc-shade)"
+    opacity=".5"
+    stroke="none"
+  />
+  <path
+    d="M144.1 8.8L147.7 9.5L150.5 10.7L152 12.2L151.9 13.9L144 29.6L142.5 31.1L139.6 32.3L136 32.9L132 32.9L42.9 24.9L39.3 24.2L36.5 23L35.1 21.5L35.1 19.8L43 4.1L44.6 2.6L47.4 1.4L51.1 0.8L55 0.8Z"
+    fill="#24357c"
+    stroke-width="2.6"
+  />
+  <path
+    d="M35.1 21.5L35.1 19.8L43 4.1L44.6 2.6L47.4 1.4L51.1 0.8L55 0.8L144.1 8.8L147.7 9.5L150.5 10.7L152 12.2M152 30.6L151.9 32.2L144 47.9L142.5 49.4L139.6 50.6L136 51.2L132 51.2L42.9 43.2L39.3 42.5L36.5 41.4L35.1 39.8M152 12.2L152 30.6M35.1 21.5L35.1 39.8"
+    fill="none"
+    stroke-width="3.25"
+  />
+  <g transform="matrix(1.237 0.111 0 1.146 -10.52 20.916)">
+    <g transform="translate(86 -76)">
+      <rect fill="#ff7738" height="18" rx="4" width="18" x="-9" y="-70" />
+      <path d="M36-46l10-10" stroke-width="12" />
+      <circle cx="8" cy="1" fill="#182f9c" r="56" />
+    </g>
+  </g>
+  <g transform="matrix(1.237 0.111 0 1.146 -15.253 30.328)">
+    <g transform="translate(86 -72)">
+      <circle fill="#a6c7ff" r="56" />
+      <circle fill="#fffef6" r="45" stroke-width="2.8" />
+      <path d="M0 0V-45A45 45 0 0 1 45 0Z" fill="#ff7738" stroke-width="2.4" />
+      <path
+        d="M0.0 -34.0L0.0 -41.0M18.5 -32.0L20.5 -35.5M32.0 -18.5L35.5 -20.5M34.0 -0.0L41.0 -0.0M32.0 18.5L35.5 20.5M18.5 32.0L20.5 35.5M0.0 34.0L0.0 41.0M-18.5 32.0L-20.5 35.5M-32.0 18.5L-35.5 20.5M-34.0 0.0L-41.0 0.0M-32.0 -18.5L-35.5 -20.5M-18.5 -32.0L-20.5 -35.5"
+        fill="none"
+        stroke-width="2.6"
+      />
+      <path d="M-8 0H34" fill="none" stroke-width="5" />
+      <circle fill="#111e53" r="6" stroke="none" />
+    </g>
+  </g>
+</svg>

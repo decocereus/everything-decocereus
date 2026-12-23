@@ -1,0 +1,138 @@
+/* decocereus brand: tokens and the few primitives every product shares.
+   Import once, after the reset. Fonts come from the `geist` package. */
+:root {
+  --paper: #fff9e9; /* default page */
+  --milk: #fffdf6; /* alternate section, panels, cards */
+  --blue: #2344d5; /* hero, one feature band, actions on paper */
+  --accent: #ff793b; /* underline, selection, one closing band */
+  /* text */
+  --ink: #101d4c;
+  --muted: #48506c;
+  --rule: #13235530;
+  /* illustration only: see references/illustration.md */
+  --sky: #a6c7ff;
+  /* status, for tools */
+  --ok: #047857;
+  --warn: #995300;
+  --bad: #b23443;
+  /* shape */
+  --r-control: 12px;
+  --r-card: 14px;
+  --edge: 1.5px solid var(--ink);
+  --lift: 5px 6px var(--ink);
+  /* motion */
+  --out: cubic-bezier(0.23, 1, 0.32, 1);
+  /* type */
+  --font-sans: var(--font-geist-sans), Arial, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  color-scheme: light;
+}
+
+/* The orange stroke. One phrase per heading. */
+.underline-stroke {
+  position: relative;
+  display: inline-block;
+  font-style: normal;
+  white-space: nowrap;
+  isolation: isolate;
+}
+.underline-stroke::after {
+  position: absolute;
+  bottom: -0.07em;
+  left: -1.5%;
+  z-index: -1;
+  width: 104%;
+  height: 0.175em;
+  content: "";
+  background: var(--accent);
+  clip-path: polygon(
+    0 72%,
+    18% 32%,
+    52% 5%,
+    81% 16%,
+    100% 60%,
+    69% 47%,
+    26% 66%,
+    3% 100%
+  );
+}
+
+/* Primary button. It sits on a solid navy edge and presses down. */
+.btn {
+  display: inline-flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 50px;
+  padding: 0 22px;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 580;
+  color: var(--ink);
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  background: var(--paper);
+  border: var(--edge);
+  border-radius: var(--r-control);
+  box-shadow: 0 4px var(--ink);
+}
+.btn.small {
+  min-height: 36px;
+  padding: 0 14px;
+  font-size: 14px;
+  box-shadow: 0 2px var(--ink);
+}
+.btn.accent {
+  background: var(--accent);
+}
+.btn:active {
+  box-shadow: 0 1px var(--ink);
+  transform: translateY(3px);
+}
+
+/* A card is an outline. Only the selected one lifts. */
+.card {
+  padding: 20px;
+  color: var(--ink);
+  background: var(--milk);
+  border: var(--edge);
+  border-radius: var(--r-card);
+}
+.card[aria-pressed="true"],
+.card[aria-selected="true"] {
+  background: #fff;
+  box-shadow: var(--lift);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 15px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 540;
+  color: var(--ink);
+  background: var(--paper);
+  border: var(--edge);
+  border-radius: 99px;
+}
+.chip[aria-pressed="true"] {
+  background: var(--accent);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn {
+    transition:
+      transform 0.14s var(--out),
+      box-shadow 0.14s var(--out);
+  }
+  .card {
+    transition:
+      box-shadow 0.2s var(--out),
+      background 0.2s;
+  }
+}

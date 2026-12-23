@@ -6,6 +6,14 @@ import { bookingHref, trackDispatchEvent } from "@/app/(dispatch)/tracking.ts";
 import { TRACKED_SLUGS } from "@/lib/outreach.ts";
 import { SITE } from "@/lib/site.ts";
 
+// The hero button counts as "demo", the same as the button on a prototype's opening scene.
+function placementOf(link: Element) {
+  if (link.closest("header")) {
+    return "header";
+  }
+  return link.closest(".cafe") ? "demo" : "footer";
+}
+
 // Outreach to firms without a demo links to /?f=<slug>&s=<touch>. This gives those visits the same
 // funnel as a prototype page: a view, an engaged visit and attributed booking links.
 // Without a known ?f= it renders nothing and leaves the page alone.
@@ -48,7 +56,7 @@ export function RootOutreachTracker() {
       trackDispatchEvent({
         eventType: "booking_cta_clicked",
         firmSlug,
-        placement: link.closest("header") ? "header" : "footer",
+        placement: placementOf(link),
       });
     };
     const listeners = new AbortController();

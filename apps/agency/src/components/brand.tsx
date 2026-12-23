@@ -22,11 +22,13 @@ export function Brand() {
 }
 
 export function BookLink({
+  button = false,
   dispatch = false,
   href,
   label,
   onClick,
 }: {
+  button?: boolean;
   dispatch?: boolean;
   href?: string;
   label?: string;
@@ -34,7 +36,7 @@ export function BookLink({
 }) {
   return (
     <a
-      className="book"
+      className={button ? "book btn" : "book"}
       href={href ?? (dispatch ? SITE.dispatchBookingUrl : SITE.bookingUrl)}
       onClick={onClick}
       rel="noopener"
