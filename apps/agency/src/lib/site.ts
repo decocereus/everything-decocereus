@@ -1,13 +1,13 @@
 export const SITE = {
   bookingUrl: "https://cal.com/decocereus/intro",
   description:
-    "Tell me where your business loses time or money. I’ll figure out what’s worth automating and build it for you.",
+    "I build AI into the business you already run. I set up or build the tool that takes over your routine work, or make your AI system better.",
   dispatchBookingUrl: "https://cal.com/decocereus/intro",
   email: "amartya@decocereus.com",
   name: "decocereus",
   shareDescription:
-    "Tell me which task eats up your week. I’ll show you where AI can help and build a system you own.",
-  shareTitle: "I’ll tell you what’s worth automating.",
+    "I set up or build the tool that takes over your routine work. If you already have an AI system, I’ll make it better.",
+  shareTitle: "I build AI into the business you already run.",
   title: "AI Consulting & Automation",
   url: "https://agents.decocereus.com",
   x: { handle: "@decocereus", url: "https://x.com/decocereus" },
@@ -24,7 +24,7 @@ export const LINKS = [
 ] as const;
 
 export const NAV = [
-  { href: "#examples", label: "Who I help" },
+  { href: "#what", label: "What I do" },
   { href: "#about", label: "About me" },
   { href: "#process", label: "How I work" },
   { href: "#faq", label: "FAQ" },

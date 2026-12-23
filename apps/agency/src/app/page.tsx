@@ -1,11 +1,12 @@
 import { Tabs } from "@base-ui/react/tabs";
-import { Artwork } from "@/components/artwork.tsx";
+import { Artwork, drawingUrl } from "@/components/artwork.tsx";
 import { BookLink } from "@/components/brand.tsx";
-import { Examples } from "@/components/examples.tsx";
-import { Experience } from "@/components/experience.tsx";
+import { Cafe } from "@/components/cafe.tsx";
+import { AppsBoard, Live, Timeline } from "@/components/figures.tsx";
 import { Header } from "@/components/header.tsx";
-import { CHAPTERS, FAQ, STEPS } from "@/lib/content.ts";
+import { FAQ, HELP, PAST } from "@/lib/content.ts";
 import { LINKS, SITE } from "@/lib/site.ts";
+import { TOOLS } from "@/lib/tools.ts";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -49,69 +50,73 @@ const jsonLd = {
   ],
 };
 
-function Story() {
+function Hero() {
   return (
-    <div className="stage" data-stage="0">
-      <div className="intro">
-        {CHAPTERS.map((chapter, index) => {
-          const Title = index === 0 ? "h1" : "h2";
-          return (
-            <div
-              aria-hidden={index !== 0}
-              data-beats={chapter.beats.join(" ")}
-              key={chapter.heading}
-            >
-              <Title>
-                {chapter.heading}
-                <em>{chapter.emphasis}</em>
-              </Title>
-              <p>{chapter.copy}</p>
-            </div>
-          );
-        })}
-      </div>
-      <section
-        aria-label="Daybreak Café. On phones swipe sideways to explore the room."
-        className="pan"
-      >
-        <div className="lens">
-          <Artwork name="cafe" />
+    <Cafe drawing={<Artwork name="cafe-model" />}>
+      <h1>
+        I build AI into the business <em>you already run.</em>
+      </h1>
+      <p>
+        <span>
+          I set up or build the tool that takes over your routine work.
+        </span>{" "}
+        <span>If you already have an AI system, I’ll make it better.</span>
+      </p>
+      <div className="act">
+        <BookLink button />
+        <div className="who">
+          {/* biome-ignore lint/performance/noImgElement: a small inline drawing, nothing to optimize. */}
+          <img alt="" height={46} src={drawingUrl("consultant")} width={46} />
+          <span>
+            <b>Amartya Singh</b>
+            The engineer who’ll build it
+          </span>
         </div>
-      </section>
-    </div>
+      </div>
+    </Cafe>
   );
 }
 
-function Process() {
+function Help() {
   return (
-    <section className="work section" id="process">
-      <div className="wrap work-grid">
-        <div>
-          <h2>
-            From the first call to <em>handover.</em>
-          </h2>
-          <p>
-            I’ll work out which parts of the job should run automatically, which
-            decisions need your judgment and where the biggest savings are.
-          </p>
-          <p>
-            If the right software already exists, I’ll recommend it and set it
-            up. If the job calls for a custom system, I’ll build it from
-            scratch.
-          </p>
-          <BookLink />
-        </div>
-        <ol className="process-list">
-          {STEPS.map((step) => (
-            <li key={step.title}>
-              <div>
-                <b>{step.title}</b>
-                <small>{step.when}</small>
-              </div>
-              <p>{step.body}</p>
+    <section className="paper section" id="what">
+      <div className="wrap">
+        <h2>
+          Three ways I <em>can help.</em>
+        </h2>
+        <ul className="help">
+          {HELP.map((item) => (
+            <li key={item.drawing}>
+              <Live>
+                <Artwork name={item.drawing} />
+              </Live>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+              <p className="eg">{item.examples}</p>
             </li>
           ))}
-        </ol>
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+function Apps() {
+  return (
+    <section className="apps section" id="apps">
+      <div className="wrap">
+        <div className="split-head">
+          <h2>
+            Keep the software <em>you know.</em>
+          </h2>
+          <p>
+            I connect AI to the tools your team already uses. These are
+            examples. Tell me what you use and I’ll check what’s possible.
+          </p>
+        </div>
+        <AppsBoard names={Object.values(TOOLS).map((tool) => tool.name)}>
+          <Artwork name="board" />
+        </AppsBoard>
       </div>
     </section>
   );
@@ -120,49 +125,62 @@ function Process() {
 function About() {
   return (
     <section className="about section" id="about">
-      <div className="wrap">
-        <div className="aboutTop">
-          <div className="portrait">
-            <Artwork name="consultant" />
-          </div>
-          <div className="bio">
-            <h2>
-              I’m <em>Amartya Singh.</em>
-            </h2>
-            <p>
-              I’m an engineer with a habit of building software to get out of
-              doing the same thing twice.
-            </p>
-            <p>
-              I’ve spent the last four years working on software that people
-              rely on to book rooms, take payments and move money.
-            </p>
-            <p>
-              Now I want to use what I’ve learned to help businesses put AI to
-              work.
-            </p>
-            <p>
-              I help teams figure out where they’re losing time or money and
-              what we can do about it. Sometimes that means building something
-              from scratch around the way their business works. Other times,
-              it’s as simple as setting up the right tools.
-            </p>
-            <div className="links">
-              {LINKS.map((link) => (
-                <a
-                  aria-label={link.icon === "x" ? "Twitter (X)" : undefined}
-                  href={link.href}
-                  key={link.href}
-                  rel="noopener"
-                  target="_blank"
-                >
-                  <Artwork name={link.icon} />
-                  <span>{link.label}</span>
-                </a>
-              ))}
-            </div>
+      <div className="wrap aboutTop">
+        <div className="portrait">
+          <Artwork name="consultant" />
+        </div>
+        <div className="bio">
+          <h2>
+            I’m Amartya.
+            <br />
+            You’ll <em>work with me.</em>
+          </h2>
+          <p>
+            I take your call, build the system and fix it if something breaks.
+            You don’t get passed to someone else.
+          </p>
+          <h3>What I’ve worked on in the last four years</h3>
+          <ul className="built">
+            {PAST.map((item) => (
+              <li key={item.title}>
+                <Artwork name={item.drawing} />
+                <div>
+                  <h4>{item.title}</h4>
+                  <p>{item.body}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <div className="links">
+            {LINKS.map((link) => (
+              <a
+                aria-label={link.icon === "x" ? "Twitter (X)" : undefined}
+                href={link.href}
+                key={link.href}
+                rel="noopener"
+                target="_blank"
+              >
+                <Artwork name={link.icon} />
+                <span>{link.label}</span>
+              </a>
+            ))}
           </div>
         </div>
+      </div>
+    </section>
+  );
+}
+
+function Process() {
+  return (
+    <section className="process section" id="process">
+      <div className="wrap">
+        <h2>
+          From the first call to <em>handover.</em>
+        </h2>
+        <Timeline>
+          <Artwork name="ruler" />
+        </Timeline>
       </div>
     </section>
   );
@@ -216,12 +234,14 @@ export default function Home() {
         }}
         type="application/ld+json"
       />
-      <a className="skip" href="#examples">
-        Skip to examples
+      <a className="skip" href="#what">
+        Skip to what I do
       </a>
       <Header />
       <main id="start">
-        <Experience examples={<Examples />} story={<Story />} />
+        <Hero />
+        <Help />
+        <Apps />
         <About />
         <Process />
         <Questions />
@@ -232,11 +252,11 @@ export default function Home() {
                 Let’s talk <em>about your work.</em>
               </h2>
               <p>
-                You don’t need a brief or a list of requirements. Tell me what’s
-                frustrating you and I’ll take it from there.
+                Tell me what’s taking too long or going wrong. I’ll tell you
+                whether AI is the right fix.
               </p>
               <div className="links">
-                <BookLink />
+                <BookLink button />
                 <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
               </div>
             </div>

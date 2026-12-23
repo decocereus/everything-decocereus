@@ -4,9 +4,11 @@ import type { Metadata, Viewport } from "next";
 import type React from "react";
 import { RootOutreachTracker } from "@/components/root-outreach-tracker.tsx";
 import { SITE } from "@/lib/site.ts";
+import "../../../../.agents/skills/decocereus-design/brand.css";
 import "./globals.css";
 import "@/components/gestures.css";
 import "@/components/cafe.css";
+import "@/components/hero.css";
 import "@/components/sections.css";
 
 export const viewport: Viewport = { themeColor: "#2344d5" };

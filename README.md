@@ -4,7 +4,8 @@ Amartya Singh's sites, in one pnpm and Turborepo monorepo.
 
 ```text
 apps/portfolio/   decocereus.com, the personal portfolio
-apps/agency/      The AI consultancy site, in progress (dev port 3001)
+apps/agency/      agents.decocereus.com, the AI consultancy site (dev port 3001)
+apps/design/      design.decocereus.com, the design system (dev port 3004)
 apps/draw/        draw.decocereus.com, a private whiteboard agents can draw on (dev port 3002)
 docs/             Canonical profile source material shared by the sites
 output/           Generated résumé files

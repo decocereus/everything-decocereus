@@ -1,0 +1,173 @@
+/* The opening screen: the promise, who does the work, and the café doing it. */
+.stage.cafe {
+  position: relative;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: calc(100svh - var(--header));
+  min-height: 560px;
+  max-height: 1200px;
+}
+.cafe .intro {
+  z-index: 1;
+  display: block;
+  flex: none;
+  height: auto;
+  padding: clamp(18px, 3.4svh, 40px) 4vw clamp(16px, 2.4svh, 26px);
+}
+.cafe .intro p {
+  max-width: 58ch;
+  margin-top: 0.8rem;
+}
+.act {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 30px;
+  align-items: center;
+  justify-content: center;
+  margin-top: clamp(16px, 2.4svh, 26px);
+}
+.who {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  font-size: 15px;
+  line-height: 1.25;
+  text-align: left;
+}
+.who img {
+  object-fit: cover;
+  object-position: 50% 12%;
+  background: var(--sky);
+  border: 1.5px solid var(--paper);
+  border-radius: 50%;
+}
+.who b {
+  display: block;
+  font-weight: 580;
+}
+.cafe .pan {
+  flex: 1;
+  min-height: 0;
+  overflow: clip;
+}
+.cafe .room {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: auto;
+  max-width: none;
+  height: auto;
+  margin: 0;
+  transform-origin: 0 0;
+}
+/* Before the script measures the frame, show nothing rather than a jump. */
+.cafe:not(.ready) .room {
+  visibility: hidden;
+}
+.cafe [class^="scene-"] {
+  cursor: default;
+}
+.printed {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.count {
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cafe .sunset {
+    transition: opacity 1.2s;
+  }
+  .cafe [data-part="ropes"] {
+    transition: opacity 0.25s 0.5s;
+  }
+}
+
+/* The big machine replaces the small ones in the original drawing, except for the crew at the far end. */
+.cafe :is(.report, .compact),
+.cafe :is(.scene-shop, .scene-team) .device,
+.cafe:not(.asking) .objection {
+  display: none;
+}
+.cafe[data-stage="8"] .scene-team .coffee-break {
+  display: inline;
+}
+.cafe[data-stage="8"] .scene-team :is(.table-coffee, .chatting) {
+  display: none;
+}
+.cafe[data-stage="4"] .tools-flow {
+  transform: translate(610px, 96px) scale(0.8);
+}
+.cafe[data-stage="8"] .sunset {
+  opacity: 0.62;
+}
+.cafe.landed [data-part="ropes"] {
+  opacity: 0;
+}
+.cafe .reel {
+  transform-origin: 0 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cafe.ready .room {
+    transition: transform 1.5s cubic-bezier(0.5, 0, 0.15, 1);
+  }
+  .cafe [data-part="floor-cat"] {
+    transition: opacity 0.4s;
+  }
+  .cafe .reel,
+  .seen .reel {
+    animation: spin 3.6s linear infinite;
+  }
+  .cafe.asking .reel {
+    animation-play-state: paused;
+  }
+}
+@media (min-width: 821px) and (min-height: 521px) {
+  .cafe .intro p {
+    max-width: none;
+  }
+  .cafe .intro p span {
+    display: block;
+  }
+}
+@media (max-width: 820px) {
+  .act {
+    gap: 14px 20px;
+  }
+  .who {
+    font-size: 14px;
+  }
+}
+/* Short landscape screens: words on the left, café on the right. */
+@media (min-width: 555px) and (max-height: 520px) {
+  .stage.cafe {
+    flex-direction: row;
+    min-height: 300px;
+  }
+  .cafe .intro {
+    align-self: center;
+    justify-items: start;
+    width: 38%;
+    padding: 0 2.4vw 0 4vw;
+    text-align: left;
+  }
+  .cafe .intro h1 {
+    font-size: clamp(25px, 3.7vw, 34px);
+  }
+  .cafe .intro p {
+    margin: 10px 0 0;
+    font-size: clamp(13px, 1.75vw, 16px);
+    line-height: 1.4;
+  }
+  .act {
+    justify-content: flex-start;
+    margin-top: 14px;
+  }
+  .who {
+    display: none;
+  }
+}
