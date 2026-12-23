@@ -6,13 +6,13 @@ The brand lives in `.agents/skills/decocereus-design`: colors, type, parts, draw
 
 The hero is one counter seen as a model. Work arrives on the left, the machine checks it, and finished work leaves on the right. It plays by itself:
 
-1. **Busy.** The whole model is in view. Orders arrive faster than the team clears them.
-2. **Install.** At 0.7 seconds the machine is lowered in. The view moves closer and the pile clears.
+1. **Busy.** Orders arrive faster than the team clears them.
+2. **Install.** At 0.7 seconds the machine is lowered in. The pile clears.
 3. **Calm.** From 5.2 seconds it keeps up. Now and then the cat rides the belt. The machine stops, says “That’s not an order.” and the cat ends up in the “Needs you” tray.
 
-The words never wait for the café, and the café never takes over scrolling. It pauses offscreen. With reduced motion it shows the finished picture.
+The whole shop stays in view, small, with cobalt around it. Don’t zoom in or let it fill the screen: the words come first. The words never wait for the café, and the café never takes over scrolling. It pauses offscreen. With reduced motion it shows the finished picture.
 
-On tall screens the view stays close to the machine. Short landscape screens put the words beside the café.
+Phones crop the ends of the counter and center the machine. Short landscape screens put the words beside the café.
 
 ## Drawings
 

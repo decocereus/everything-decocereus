@@ -106,37 +106,21 @@ function createPainter(stage: HTMLElement, room: SVGSVGElement) {
   };
 }
 
-/** Which stretch of the counter fills the frame. Tall frames look closer, so the machine stays large on phones. */
-export function frameRoom(width: number, height: number, near: boolean) {
-  const [left, top, roomWidth, roomHeight] = model.view;
+/** Keeps the whole model small in the frame, with room around it. Tall frames crop its ends and center the machine. */
+export function frameRoom(width: number, height: number) {
+  const [left, , roomWidth, roomHeight] = model.view;
   const tall = width < height * 1.25;
-  if (!(tall || near)) {
-    // The whole model, sitting near the bottom of the frame.
-    const scale = Math.min(
-      width / roomWidth,
-      (height + Math.min(26, height * 0.05)) / roomHeight
-    );
-    const spare = Math.max(0, height - roomHeight * scale) / 2;
-    return { scale, x: (width - roomWidth * scale) / 2, y: spare };
-  }
-  const close = near ? [372, 846] : [250, 900];
-  const [from, to] = tall ? close : [40, 1560];
-  const middle = tall ? (from + to) / 2 : 720;
-  const span = project([to, 60, 170])[0] - project([from, 60, 170])[0];
-  const [, highest] = project([middle, 0, tall ? 600 : 520]);
-  const [, lowest] = project([middle, 206, tall ? -40 : 40]);
-  const room = lowest - highest;
-  const scale = tall
-    ? Math.min(width / span, (height / room) * 1.15)
-    : Math.max(width / span, height / room);
-  const [centerX] = project([middle, 60, 170]);
-  // Wide frames keep the labels above the crew in view.
-  const raise = tall ? 0 : Math.max(0, 34 - (height / scale - room) * 0.1);
-  const centerY = (highest + lowest) / 2 - raise;
+  const shown = tall
+    ? Math.min(width * 1.9, Math.max(width * 1.15, 740))
+    : width * 0.8;
+  const scale = Math.min(shown / roomWidth, (height * 0.93) / roomHeight);
+  const [machine] = project([model.machine, model.lane, 0]);
+  const center = tall ? machine - left : roomWidth / 2;
   return {
     scale,
-    x: width / 2 - (centerX - left) * scale,
-    y: height / 2 - (centerY - top) * scale,
+    x: width / 2 - center * scale,
+    // A little above the middle leaves room for the shadow.
+    y: (height - roomHeight * scale) * 0.4,
   };
 }
 
@@ -152,7 +136,6 @@ export function attachCafe(stage: HTMLElement) {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const counter = createWork();
   const paint = createPainter(stage, room);
-  let near = false;
   let clock = 0;
   let cue = 0;
   let last = 0;
@@ -160,16 +143,12 @@ export function attachCafe(stage: HTMLElement) {
   let onscreen = true;
 
   function frame() {
-    const { scale, x, y } = frameRoom(pan.clientWidth, pan.clientHeight, near);
+    const { scale, x, y } = frameRoom(pan.clientWidth, pan.clientHeight);
     room.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${scale.toFixed(4)})`;
   }
   function enter(scene: Scene) {
     counter.work.scene = scene;
     stage.dataset.stage = MOOD[scene];
-    if (scene !== "busy") {
-      near = true;
-      frame();
-    }
   }
   /** The finished picture: work done, cat in the tray. */
   function settle() {
@@ -214,8 +193,6 @@ export function attachCafe(stage: HTMLElement) {
   }
   paint(counter);
   frame();
-  // Force the first frame to apply before camera moves start to animate.
-  room.getBoundingClientRect();
   stage.classList.add("ready");
   const size = new ResizeObserver(frame);
   size.observe(pan);

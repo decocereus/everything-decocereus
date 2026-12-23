@@ -5,7 +5,7 @@ description: The decocereus brand for every app in this repository. Colors, type
 
 # decocereus design
 
-Warm paper, solid cobalt, one orange stroke, and small well-made objects drawn with a heavy navy line. It should feel like a good shop run by one careful engineer.
+Warm paper, solid cobalt, one orange stroke, and small well-made objects drawn with a heavy navy line. It should feel like a good shop run by one careful person.
 
 The reference is `references/home.jpg`. Look at it first. When a rule and that picture disagree, the picture wins, and the rule needs fixing.
 
@@ -51,8 +51,8 @@ Geist for everything. Geist Mono for figures, times and labels printed on object
 
 | Role | Size | Weight | Tracking | Line height |
 | --- | --- | --- | --- | --- |
-| Hero | `clamp(38px, 4.65vw, 80px)`, phones `clamp(29px, 8.6vw, 46px)` | 560 | -0.061em | 1.035 |
-| Section heading | `clamp(40px, 4.4vw, 72px)`, smaller on phones | 555 | -0.057em | 1.035 |
+| Hero | `clamp(36px, 4.1vw, 70px)`, phones `clamp(29px, 8.6vw, 46px)` | 560 | -0.061em | 1.035 |
+| Section heading | `clamp(36px, 3.7vw, 60px)`, smaller on phones | 555 | -0.057em | 1.035 |
 | Item heading | `clamp(24px, 2.05vw, 34px)` | 560 | -0.05em | 1.08 |
 | Body | `clamp(17px, 1.38vw, 21px)` | 400 | -0.022em | 1.5 |
 | Tool text | 14 to 16px | 400 to 580 | -0.01em | 1.4 |
@@ -64,6 +64,7 @@ Sentence case. Headings on the front of house end with a full stop. Each has one
 - Content is 1210px wide at most. Side gutters are `clamp(24px, 5vw, 94px)`. Sections breathe at `clamp(64px, 7.85vw, 136px)` top and bottom.
 - Center the hero. Left-align everything after it.
 - The hero must work in five seconds: what we do, for whom, who does it, and one button. All four sit above the fold on a 390 × 844 phone.
+- The hero scene is a small model with cobalt around it. It never fills the screen or competes with the headline.
 - One figure per section, standing directly on the page. Don't put figures in frames or cards.
 - Sections alternate paper and milk with a 1px rule between them.
 - Header is 54px, 48px on small screens, sticky, with "Book a call" always visible on the agency site.
