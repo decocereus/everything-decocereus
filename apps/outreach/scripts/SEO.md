@@ -1,6 +1,14 @@
 # Outreach search reports
 
-The signed-in /seo page reads Google Search Console through the read-only webmasters scope. Web results use 28 calendar days ending three days before the current Pacific date. The daily report provides totals independently of the landing page and query reports. Google may omit queries. Rank is impression-weighted. A hostname filter prevents double counting a parent domain shared by several sites. Agents is limited to the homepage.
+The signed-in /seo page reads Google Search Console through the read-only webmasters scope. Web results use 180 calendar days ending three days before the current Pacific date. The daily report provides totals independently of the landing page and query reports. Google may omit queries. Rank is impression-weighted. A hostname filter prevents double counting a parent domain shared by several sites. Agents is limited to the homepage.
+
+## Reading the reports
+
+Choose 7, 14, 28 or 90 days to compare with the preceding period of equal length. Check the reporting-day counts before interpreting changes. The Queries tab groups queries within a hostname, shows the page with the most impressions and flags average positions 5 through 20. Low CTR uses a starting heuristic of at least 100 impressions and less than 2% CTR.
+
+The Indexing tab reads Google’s URL Inspection results for public paths from the crawl and the sitemaps listed for that host. Missing submissions, missing permissions and unknown coverage are distinct states. The Link plan tab groups pages by task with their average embedding similarity. Directory tiles and navigation are excluded from downward editorial link warnings.
+
+Fortnightly uses the last completed 14-day search window, anchored to December 24, 2026. The authenticated report combines those results with the latest health and crawl evidence. It presents up to three distinct URLs, ordered by coverage, sitemap and query evidence before link suggestions. It updates inside Outreach without sending messages.
 
 ## Google access
 

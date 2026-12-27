@@ -14,7 +14,10 @@ class IncompleteSync extends Error {
 // Both the daily cron and authenticated page fill the same cache. Never cache tokens.
 export function report() {
   const grant = process.env.GSC_OAUTH;
-  const hosts = audit.sites.map(({ host }) => ({ host }));
+  const hosts = audit.sites.map(({ host, pages }) => ({
+    host,
+    pages: pages.map(({ path }) => ({ path })),
+  }));
   if (!grant) {
     return sync(hosts, undefined);
   }
@@ -34,7 +37,7 @@ export function report() {
       }
       return data;
     },
-    ["gsc-web-v1", identity, JSON.stringify(hosts), windowId],
+    ["gsc-web-v2", identity, JSON.stringify(hosts), windowId],
     { revalidate: 21_600 }
   )().catch((error: unknown) => {
     if (error instanceof IncompleteSync) {

@@ -61,7 +61,8 @@ class Page(HTMLParser):
             target = urlsplit(urljoin(self.url, attrs['href']))
             if target.scheme == 'https' and target.netloc == urlsplit(self.url).netloc:
                 self.anchor = target.path or '/'
-                self.links[self.anchor] = [self.area, attrs.get('aria-label') or '']
+                area = 'directory' if 'tile' in (attrs.get('class') or '').split() else self.area
+                self.links[self.anchor] = [area, attrs.get('aria-label') or '']
 
     def handle_data(self, text):
         if self.ignore:
@@ -88,7 +89,8 @@ TOPICS = {
     "Reading long replies": ["focus","sorted-reply","pinned-messages"],
     "Managing projects": ["sidebar-profiles","project-shortcuts","t3-ui","g3code"],
     "Monitoring agents": ["dot-moon","agent-map","project-shortcuts","g3code"],
-    "Installing frontends": ["docs","cli","updates","registries"],
+    "Installing frontends": ["docs","cli","updates","registries","compare"],
+    "Frontend setup options": ["compare","blood-code"],
     "Publishing frontends": ["submit","publishing","schemas","registries"],
 }
 

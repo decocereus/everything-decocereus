@@ -134,6 +134,9 @@
 .seo .bars [data-current="true"] {
   background: var(--accent);
 }
+.seo .bars [data-missing="true"] {
+  background: var(--color-line);
+}
 .seo .reports {
   display: flex;
   gap: 26px;
@@ -302,5 +305,89 @@
   .seo .reports {
     gap: 4px;
     font-size: 12px;
+  }
+}
+
+.seo .comparison {
+  margin: 0 0 14px;
+  font-size: 12px;
+}
+.seo .reports {
+  flex-wrap: wrap;
+  gap: 4px 22px;
+}
+.seo .reports button {
+  min-height: 44px;
+}
+.seo .query-filter {
+  justify-content: flex-start;
+  margin-bottom: 14px;
+}
+.seo .query-filter p {
+  font-size: 13px;
+}
+.seo .signal {
+  display: inline-block;
+  padding: 2px 6px;
+  font-size: 12px;
+  background: var(--color-viewed-bg);
+  border-radius: 5px;
+}
+.seo .brief ol {
+  margin: 20px 0;
+  counter-reset: step;
+}
+.seo .brief li {
+  display: flex;
+  gap: 15px;
+  padding: 18px 0;
+  overflow-wrap: anywhere;
+  border-top: var(--seo-line);
+}
+.seo .brief li::before {
+  display: grid;
+  flex: 0 0 32px;
+  place-items: center;
+  height: 32px;
+  font-weight: 600;
+  color: var(--blue);
+  content: counter(step);
+  counter-increment: step;
+  background: var(--color-viewed-bg);
+  border-radius: 50%;
+}
+.seo .brief h3,
+.seo .cluster h3 {
+  margin-top: 6px;
+  font-size: 16px;
+  font-weight: 580;
+}
+.seo .brief a,
+.seo .cluster a {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.seo .cluster {
+  margin: 16px 0;
+}
+.seo .cluster a {
+  display: inline-block;
+  margin: 4px 14px 6px 0;
+}
+.seo .brief .health-item {
+  margin: 0;
+}
+.seo .health-item .seo-table {
+  margin: 12px 0 20px;
+}
+@media (width <= 650px) {
+  .seo .reports {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0 4px;
+  }
+  .seo .query-filter {
+    flex-direction: column;
+    align-items: start;
   }
 }

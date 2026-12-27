@@ -1,3 +1,4 @@
+import { type Health, hostSitemaps, inspectPaths } from "./health.ts";
 import type { Entry, Site } from "./model.ts";
 
 const endpoint = "https://www.googleapis.com/webmasters/v3/sites";
@@ -11,8 +12,8 @@ const pacific = new Intl.DateTimeFormat("en-CA", {
 });
 export function reportingDays(now: Date) {
   const today = pacific.format(now);
-  return Array.from({ length: 28 }, (_, i) =>
-    new Date(Date.parse(today) - (30 - i) * dayMs).toISOString().slice(0, 10)
+  return Array.from({ length: 180 }, (_, i) =>
+    new Date(Date.parse(today) - (182 - i) * dayMs).toISOString().slice(0, 10)
   );
 }
 interface Property {
@@ -37,6 +38,7 @@ export function propertyFor(host: string, properties: Property[]) {
 }
 export interface Report {
   days: Entry[];
+  health?: Health;
   host: string;
   pages: Entry[];
   property?: string;
@@ -97,7 +99,11 @@ async function tokenFor(grant: string) {
 }
 
 async function request(token: string, path: string, body?: object) {
-  const res = await fetch(endpoint + path, {
+  const url =
+    path === "inspect"
+      ? "https://searchconsole.googleapis.com/v1/urlInspection/index:inspect"
+      : endpoint + path;
+  const res = await fetch(url, {
     body: body ? JSON.stringify(body) : undefined,
     cache: "no-store",
     headers: {
@@ -136,7 +142,7 @@ interface Row {
 }
 type Dimension = "page" | "query" | "date";
 function normalize(row: Row, dimension: Dimension): Entry {
-  const [day, key] = row.keys;
+  const [day, key, page] = row.keys;
   if (
     !([row.clicks, row.impressions, row.position].every(Number.isFinite) && day)
   ) {
@@ -147,6 +153,7 @@ function normalize(row: Row, dimension: Dimension): Entry {
     day,
     impressions: row.impressions,
     key: dimension === "page" ? new URL(key).pathname : (key ?? ""),
+    page: page ? new URL(page).pathname : undefined,
     position: row.position,
   };
 }
@@ -169,7 +176,11 @@ async function readRows(
         ],
       },
     ],
-    dimensions: dimension === "date" ? ["date"] : ["date", dimension],
+    dimensions: {
+      date: ["date"],
+      page: ["date", "page"],
+      query: ["date", "query", "page"],
+    }[dimension],
     endDate: dates.at(-1),
     rowLimit: 25_000,
     startDate: dates[0],
@@ -192,24 +203,52 @@ async function readRows(
 function empty(host: string, status: string): Report {
   return { days: [], host, pages: [], queries: [], status };
 }
+type Source = Pick<Site, "host"> & {
+  pages?: Pick<Site["pages"][number], "path">[];
+};
+async function healthFor(
+  site: Source,
+  property: string,
+  token: string
+): Promise<Health> {
+  const paths = (site.pages ?? []).map((p) => p.path);
+  const inspections = inspectPaths(site.host, paths, property, (body) =>
+    request(token, "inspect", body)
+  );
+  try {
+    const result = await request(
+      token,
+      `/${encodeURIComponent(property)}/sitemaps`
+    );
+    return {
+      inspections: await inspections,
+      maps: hostSitemaps(site.host, result.sitemap ?? []),
+    };
+  } catch (error) {
+    return { error: explain(error), inspections: await inspections, maps: [] };
+  }
+}
 async function readSite(
   token: string,
   properties: Property[],
-  host: string,
+  site: Source,
   dates: string[]
 ): Promise<Report> {
+  const { host } = site;
   const property = propertyFor(host, properties);
   if (!property) {
     return empty(host, "No verified property");
   }
   try {
-    const [days, pages, queries] = await Promise.all([
+    const [days, pages, queries, health] = await Promise.all([
       readRows(token, property, host, dates, "date"),
       readRows(token, property, host, dates, "page"),
       readRows(token, property, host, dates, "query"),
+      site.pages ? healthFor(site, property, token) : undefined,
     ]);
     return {
       days,
+      health,
       host,
       pages,
       property,
@@ -221,7 +260,7 @@ async function readSite(
   }
 }
 export async function sync(
-  sites: Pick<Site, "host">[],
+  sites: Source[],
   grant: string | undefined,
   now = new Date()
 ): Promise<SearchData> {
@@ -233,7 +272,7 @@ export async function sync(
     const token = await tokenFor(grant);
     const { siteEntry = [] } = await request(token, "");
     const reports = await Promise.all(
-      sites.map((s) => readSite(token, siteEntry, s.host, dates))
+      sites.map((s) => readSite(token, siteEntry, s, dates))
     );
     return { at: now.toISOString(), dates, reports };
   } catch (error) {

@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Mark } from "@/components/ui/icons.tsx";
 import { Select } from "@/components/ui/select.tsx";
 import { Tab, Tabs, TabsList, TabsPanel } from "@/components/ui/tabs.tsx";
+import { compare, period, queryRows } from "./insights.ts";
 import {
   type Entry,
   groupRows,
@@ -13,6 +14,7 @@ import {
   type Site,
   summarize,
 } from "./model.ts";
+import { Clusters, Fortnight, HealthPanel } from "./panels.tsx";
 import { SearchConsole } from "./search-console.tsx";
 import "./seo.css";
 
@@ -41,12 +43,37 @@ function format(key: Metric, n: number) {
   return fmt(n);
 }
 type Metric = (typeof metrics)[number][0];
-const ranges = [7, 14, 28].map((n) => ({
+const ranges = [7, 14, 28, 90].map((n) => ({
   label: `${n} days`,
   value: String(n),
 }));
 
-function Trend({ days, rows }: { days: string[]; rows: Entry[] }) {
+function delta(metric: Metric, value: number | undefined) {
+  if (value === undefined) {
+    return "No baseline";
+  }
+  const prefix = value > 0 ? "+" : "";
+  if (metric === "ctr") {
+    return `${prefix + value.toFixed(2)} pp`;
+  }
+  if (metric === "position") {
+    return `${prefix + value.toFixed(1)} positions`;
+  }
+  return prefix + fmt(value);
+}
+function Trend({
+  days,
+  rows,
+  prior,
+  previous,
+}: {
+  days: string[];
+  rows: Entry[];
+  prior: string[];
+  previous: Entry[];
+}) {
+  const change = compare(rows, previous);
+
   const [metric, setMetric] = useState<Metric>("clicks");
   const [focused, setFocused] = useState("");
   const changeMetric = useCallback(
@@ -60,17 +87,17 @@ function Trend({ days, rows }: { days: string[]; rows: Entry[] }) {
     []
   );
   const sums = summarize(rows);
-  const series = days.map((day) => ({
-    day,
-    ...summarize(rows.filter((r) => r.day === day)),
-  }));
+  const series = days.map((day) => {
+    const entries = rows.filter((r) => r.day === day);
+    return { day, reported: entries.length > 0, ...summarize(entries) };
+  });
   const high = Math.max(1, ...series.map((p) => p[metric]));
   const active = series.find((p) => p.day === focused) ?? series.at(-1);
   if (!rows.length) {
     return (
       <p className="empty">
-        No Google Search results for this selection. Check property access under
-        Products.
+        No rows reported for these dates. Check access under Products or review
+        URL coverage under Indexing.
       </p>
     );
   }
@@ -87,21 +114,29 @@ function Trend({ days, rows }: { days: string[]; rows: Entry[] }) {
           >
             {label}
             <strong>{format(key, sums[key])}</strong>
+            <small>{delta(key, change?.[key])}</small>
           </button>
         ))}
       </div>
       <div className="plot">
+        <p className="comparison">
+          {date(days[0])} – {date(days.at(-1) ?? days[0])} vs {date(prior[0])} –{" "}
+          {date(prior.at(-1) ?? prior[0])} ·{" "}
+          {new Set(rows.map((r) => r.day)).size}/{days.length} days reported
+          now, {new Set(previous.map((r) => r.day)).size}/{prior.length} before.
+          Lower position is better.
+        </p>
         <div className="spread">
           <span>Google Search · Pacific time</span>
           <b>
             {!!active && date(active.day)}  {" "}
-            {!!active && format(metric, active[metric])}
+            {active?.reported ? format(metric, active[metric]) : "No data"}
           </b>
         </div>
         <div className="bars">
           {series.map((p) => (
             <button
-              aria-label={`${date(p.day)} · ${format(metric, p[metric])} ${metric}`}
+              aria-label={`${date(p.day)} · ${p.reported ? format(metric, p[metric]) : "No data"} ${metric}`}
               key={p.day}
               onClick={focus}
               onFocus={focus}
@@ -111,6 +146,7 @@ function Trend({ days, rows }: { days: string[]; rows: Entry[] }) {
             >
               <span
                 data-current={active?.day === p.day}
+                data-missing={!p.reported}
                 style={{ height: `${(100 * p[metric]) / high}%` }}
               />
             </button>
@@ -282,36 +318,72 @@ function Pages({ sites, reports }: Selection) {
   );
 }
 function Queries({ reports }: { reports: Report[] }) {
-  const rows = reports
-    .flatMap((r) => groupRows(r.queries).map((q) => ({ ...q, host: r.host })))
-    .sort((a, b) => b.impressions - a.impressions);
-  if (rows.length === 0) {
-    return (
-      <p className="empty">Google returned no queries for this selection.</p>
-    );
-  }
+  const [filter, setFilter] = useState("all");
+  const all = queryRows(reports);
+  const rows = all.filter(
+    (r) => filter === "all" || (filter === "low" ? r.low : r.near)
+  );
   return (
-    <div className="seo-table">
-      <table>
-        <thead>
-          <tr>
-            <th>Top queries · by impressions</th>
-            <Headings />
-          </tr>
-        </thead>
-        <tbody>
-          {rows.slice(0, 250).map((row) => (
-            <tr key={`${row.host}:${row.key}`}>
-              <td>
-                {row.key}
-                <small>{row.host}</small>
-              </td>
-              <Numbers values={row} />
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <>
+      <div className="spread query-filter">
+        <Select
+          ariaLabel="Query filter"
+          onValueChange={setFilter}
+          options={[
+            { label: "All queries", value: "all" },
+            { label: "Low CTR", value: "low" },
+            { label: "Position 5–20", value: "near" },
+          ]}
+          value={filter}
+        />
+        <p>
+          Low CTR flags at least 100 impressions and under 2% CTR. The most
+          visible landing page is shown for each query.
+        </p>
+      </div>
+      {rows.length === 0 ? (
+        <p className="empty">
+          {all.length
+            ? "No matching queries."
+            : "No queries reported for this selection."}
+        </p>
+      ) : (
+        <div className="seo-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Top queries · by impressions</th>
+                <Headings />
+              </tr>
+            </thead>
+            <tbody>
+              {rows.slice(0, 250).map((row) => (
+                <tr key={`${row.host}:${row.key}`}>
+                  <td>
+                    {row.key}
+                    <small>
+                      {row.page ? (
+                        <a href={`https://${row.host}${row.page}`}>
+                          {row.host}
+                          {row.page}
+                        </a>
+                      ) : (
+                        row.host
+                      )}
+                    </small>
+                    {!!row.low && <span className="signal">Low CTR</span>}{" "}
+                    {!!row.near && (
+                      <span className="signal">Position 5–20</span>
+                    )}
+                  </td>
+                  <Numbers values={row} />
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </>
   );
 }
 function Links({ sites }: { sites: Site[] }) {
@@ -324,6 +396,7 @@ function Links({ sites }: { sites: Site[] }) {
   );
   return (
     <div className="link-plan">
+      <Clusters sites={sites} />
       <h2>{suggested.length} suggested links</h2>
       <p>
         Tier 1 is a primary destination, tier 2 a resource, tier 3 a supporting
@@ -365,10 +438,10 @@ function Links({ sites }: { sites: Site[] }) {
         </div>
       )}
       <details>
-        <summary>{review.length} existing downward links to review</summary>
+        <summary>{review.length} downward links in content to review</summary>
         <p>
-          Keep navigation and essential product paths accessible. No public
-          links have been edited.
+          Navigation, headers, footers and directory tiles are excluded. Check
+          whether readers need each link before editing.
         </p>
         {review.map(({ from, to, area, anchor, s }) => (
           <div className="down" key={`${s.host + from.path}>${to.path}`}>
@@ -405,16 +478,10 @@ export function Dashboard({
     return () => clearInterval(id);
   }, [router]);
   const days = data.dates.slice(-Number(range));
-  const inRange = (entry: Entry) =>
-    entry.day >= days[0] && entry.day <= (days.at(-1) ?? "");
-  const reports = data.reports
-    .filter((r) => host === "all" || r.host === host)
-    .map((r) => ({
-      ...r,
-      days: r.days.filter(inRange),
-      pages: r.pages.filter(inRange),
-      queries: r.queries.filter(inRange),
-    }));
+  const prior = data.dates.slice(-2 * Number(range), -Number(range));
+  const sources = data.reports.filter((r) => host === "all" || r.host === host);
+  const reports = period(sources, days);
+  const previous = period(sources, prior).flatMap((r) => r.days);
   const rows = reports.flatMap((r) => r.days);
   const options = [
     { label: "All products", value: "all" },
@@ -469,7 +536,7 @@ export function Dashboard({
           </div>
         </div>
         {data.at.length > 0 ? (
-          <Trend days={days} rows={rows} />
+          <Trend days={days} previous={previous} prior={prior} rows={rows} />
         ) : (
           <section className="connect-note">
             <h2>Search data is unavailable</h2>
@@ -486,8 +553,10 @@ export function Dashboard({
             {[
               ["products", "Products"],
               ["pages", "Pages"],
-              ["links", "Link plan"],
               ["queries", "Queries"],
+              ["health", "Indexing"],
+              ["links", "Link plan"],
+              ["review", "Fortnightly"],
               ["google", "CSV"],
             ].map(([key, label]) => (
               <Tab key={key} value={key}>
@@ -500,6 +569,12 @@ export function Dashboard({
           </TabsPanel>
           <TabsPanel value="pages">
             <Pages reports={reports} sites={selected} />
+          </TabsPanel>
+          <TabsPanel value="health">
+            <HealthPanel reports={reports} sites={selected} />
+          </TabsPanel>
+          <TabsPanel value="review">
+            <Fortnight data={data} sites={selected} />
           </TabsPanel>
           <TabsPanel value="links">
             <Links sites={selected} />

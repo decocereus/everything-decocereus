@@ -22,6 +22,7 @@ export interface Entry {
   day: string;
   impressions: number;
   key: string;
+  page?: string;
   position: number;
 }
 export function summarize(rows: Entry[]) {
@@ -115,6 +116,9 @@ export function linkPlan(site: Site) {
         return [];
       }
       const [area, anchor] = existing;
+      if (["nav", "header", "footer", "directory"].includes(area)) {
+        return [];
+      }
       return [{ anchor, area, from, to }];
     })
   );

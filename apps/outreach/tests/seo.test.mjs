@@ -88,8 +88,8 @@ test("rollup uses clicks over impressions and impression-weighted rank", () => {
 test("reporting days respect Pacific midnight and calendar dates over DST", () => {
   const days = reportingDays(new Date("2026-03-12T05:00:00Z"));
   assert.equal(days.at(-1), "2026-03-08");
-  assert.equal(days.length, 28);
-  assert.equal(new Set(days).size, 28);
+  assert.equal(days.length, 180);
+  assert.equal(new Set(days).size, 180);
 });
 const sites = [{ host: "agents.decocereus.com" }, { host: "unknown.test" }];
 const grant = JSON.stringify({
@@ -153,4 +153,137 @@ test("OAuth refresh, scoped web queries, independent totals and missing site", a
   assert.equal(result.reports[0].queries.length, 0);
   assert.equal(result.reports[1].status, "No verified property");
   assert.ok(!JSON.stringify(result).includes("secret"));
+});
+
+import { hostSitemaps, inspectPaths } from "../src/app/seo/health.ts";
+import {
+  clusters,
+  compare,
+  fortnight,
+  period,
+  queryRows,
+  review,
+} from "../src/app/seo/insights.ts";
+
+const sampleDates = reportingDays(new Date("2026-12-27T12:00:00Z"));
+const sample = (day, clicks = 1, impressions = 100, position = 8) => ({
+  clicks,
+  day,
+  impressions,
+  key: "setup",
+  page: "/docs",
+  position,
+});
+test("equal adjacent 7, 28 and 90 day reports handle missing history and weighted metrics", () => {
+  const data = [
+    { days: sampleDates.map((d) => sample(d)), pages: [], queries: [] },
+  ];
+  for (const range of [7, 28, 90]) {
+    const now = period(data, sampleDates.slice(-range))[0].days;
+    const previous = period(data, sampleDates.slice(-range * 2, -range))[0]
+      .days;
+    assert.equal(now.length, range);
+    assert.equal(previous.length, range);
+    assert.ok(previous.at(-1).day < now[0].day);
+    assert.equal(compare(now, previous).impressions, 0);
+  }
+  assert.equal(compare([sample("today")], []), undefined);
+  assert.equal(
+    compare([sample("today")], [sample("yesterday", 0, 0, 0)]).ctr,
+    undefined
+  );
+  assert.equal(compare([sample("today", 5)], [sample("yesterday")]).ctr, 4);
+});
+test("queries roll up per host and select the leading page before applying CTR and position cutoffs", () => {
+  const rows = queryRows([
+    {
+      host: "a",
+      queries: [
+        sample("a", 1, 80, 5),
+        { ...sample("b", 0, 20, 5), page: "/other" },
+      ],
+    },
+    { host: "b", queries: [sample("a", 2, 100, 20)] },
+  ]);
+  const a = rows.find((r) => r.host === "a");
+  const b = rows.find((r) => r.host === "b");
+  assert.ok(a.low && a.near);
+  assert.equal(a.page, "/docs");
+  assert.ok(!b.low && b.near);
+  assert.equal(
+    queryRows([{ host: "c", queries: [sample("d", 0, 99, 20.1)] }])[0].low,
+    false
+  );
+});
+test("health checks isolate subdomains and retain other URLs when one inspection fails", async () => {
+  const urls = hostSitemaps("site.test", [
+    { errors: "2", path: "https://site.test/sitemap.xml" },
+    { path: "https://other.site.test/sitemap.xml" },
+  ]);
+  assert.equal(urls.length, 1);
+  assert.equal(urls[0].errors, 2);
+  const result = await inspectPaths(
+    "site.test",
+    ["/", "/unknown"],
+    "sc-domain:site.test",
+    ({ inspectionUrl, siteUrl }) => {
+      assert.equal(siteUrl, "sc-domain:site.test");
+      if (inspectionUrl.endsWith("unknown")) {
+        throw new Error("quota");
+      }
+      return Promise.resolve({
+        inspectionResult: {
+          indexStatusResult: { coverageState: "Indexed", verdict: "PASS" },
+        },
+      });
+    }
+  );
+  assert.equal(result[0].verdict, "PASS");
+  assert.equal(result[1].verdict, "UNKNOWN");
+});
+test("report rolls every fourteen days and selects up to three different URLs with evidence", () => {
+  assert.equal(fortnight(sampleDates).length, 14);
+  assert.equal(fortnight(sampleDates).at(-1), "2026-12-24");
+  assert.deepEqual(
+    fortnight(reportingDays(new Date("2027-01-09T12:00:00Z"))),
+    fortnight(sampleDates)
+  );
+  assert.equal(
+    fortnight(reportingDays(new Date("2027-01-10T12:00:00Z"))).at(-1),
+    "2027-01-07"
+  );
+  const site = { host: "site.test", pages: [], sitemapSize: 1 };
+  const reports = [
+    {
+      days: [],
+      health: {
+        inspections: [{ path: "/", status: "Blocked", verdict: "FAIL" }],
+        maps: [],
+      },
+      host: site.host,
+      pages: [],
+      property: "sc-domain:site.test",
+      queries: ["/a", "/b", "/c", "/b"].map((page, i) => ({
+        ...sample("2026-12-22", 1, 150 + i),
+        key: String(i),
+        page,
+      })),
+    },
+  ];
+  const result = review({ dates: sampleDates, reports }, [site]);
+  assert.deepEqual(
+    result.items.map((item) => item.path),
+    ["/", "/b", "/c"]
+  );
+  assert.deepEqual(
+    review({ dates: sampleDates, reports: [] }, [site]).items,
+    []
+  );
+});
+test("exclude site navigation and directory cards from editorial link warnings", () => {
+  const site = audit.sites.find((s) => s.host === "t3extensions.com");
+  assert.ok(clusters(site).length > 0);
+  for (const link of linkPlan(site).downward) {
+    assert.ok(!["header", "footer", "nav", "directory"].includes(link.area));
+  }
 });

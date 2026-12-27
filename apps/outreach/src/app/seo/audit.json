@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-27T11:22:47.797117+00:00",
+  "at": "2026-12-27T13:54:32.025145+00:00",
   "sites": [
     {
       "host": "bloodcode.dev",
@@ -72,95 +72,103 @@
         {
           "topics": [],
           "path": "/",
-          "title": "Custom frontends for T3 Code | t3extensions",
+          "title": "T3 Code Custom Frontends | T3 Extensions",
           "code": 200,
           "mapped": true,
           "canonical": "https://t3extensions.com/",
-          "description": "Preview custom frontends for T3 Code. Install one with your coding agent or terminal and switch back anytime.",
+          "description": "Compare custom frontends for T3 Code desktop. Preview layouts, check tested versions and install with your coding agent or the t3extensions CLI.",
           "tier": 1,
           "noindex": false,
           "links": {
             "/docs": ["main", "Read the agent prompt"],
             "/submit": ["nav", "Submit"],
+            "/docs/compare": ["nav", "Compare"],
             "/404-nan/dot-moon": [
-              "main",
-              "Dot Moon @404-nan \u00b7 @404-nan/dot-moon \u00b7 T3 0.1.17"
+              "directory",
+              "Dot Moon See every agent you run on one page, and which ones are waiting for you. @404-nan"
             ],
             "/bhekanik/sorted-reply": [
-              "main",
-              "Sorted Reply @bhekanik \u00b7 @bhekanik/sorted-reply \u00b7 T3 0.1.17"
+              "directory",
+              "Sorted Reply Split long agent replies into decisions, checkable tasks, and folded details."
             ],
             "/decocereus/blood-code": [
-              "main",
-              "Blood Code @decocereus \u00b7 @decocereus/blood-code \u00b7 T3 0.1.17"
+              "directory",
+              "Blood Code Custom frontend for T3 Code, written in Blood and compiled to WebAssembly. @dec"
             ],
             "/decocereus/focus": [
-              "main",
-              "Focus @decocereus \u00b7 @decocereus/focus \u00b7 T3 0.1.17"
+              "directory",
+              "Focus A reading mode for long threads in T3 Code. @decocereus \u00b7 @decocereus/focus \u00b7 T3 0.1"
             ],
             "/mba380/vi3code": [
-              "main",
-              "vi3code @MBA380 \u00b7 @mba380/vi3code \u00b7 T3 0.1.18"
+              "directory",
+              "vi3code Keyboard-first, Vim-native custom frontend for T3 Code with split panes. @MBA380 \u00b7"
             ],
             "/tzachbon/agent-map": [
-              "main",
-              "Agent Map @tzachbonfil \u00b7 @tzachbon/agent-map \u00b7 T3 0.1.18"
+              "directory",
+              "Agent Map See every session's side chats and subagents in the sidebar. @tzachbonfil \u00b7 @tza"
             ],
             "/tzachbon/voice-call": [
-              "main",
-              "Voice Call @tzachbonfil \u00b7 @tzachbon/voice-call \u00b7 T3 0.1.18"
+              "directory",
+              "Voice Call Talk to any chat out loud while its agent works. @tzachbonfil \u00b7 @tzachbon/voice"
             ],
             "/t3-curated/aperture": [
-              "main",
-              "Aperture @RolandSherwin \u00b7 Curated"
+              "directory",
+              "Aperture Rewrite a selected passage in an agent reply. @RolandSherwin \u00b7 Curated"
             ],
             "/t3-curated/bot2bot-inbox": [
-              "main",
-              "bot2bot Inbox @DusanZabrodsky \u00b7 Curated"
+              "directory",
+              "bot2bot Inbox Turn messages from other bots into editable drafts. @DusanZabrodsky \u00b7 Curate"
             ],
-            "/t3-curated/g3code": ["main", "G3code @gsemetfr \u00b7 Curated"],
+            "/t3-curated/g3code": [
+              "directory",
+              "G3code Group projects into Realms and see which agents need you. @gsemetfr \u00b7 Curated"
+            ],
             "/t3-curated/pinned-messages": [
-              "main",
-              "Pinned Messages @ea_vlad_knysh \u00b7 Curated"
+              "directory",
+              "Pinned Messages Pin useful replies and jump back to them in a long thread. @ea_vlad_knysh "
             ],
             "/t3-curated/project-shortcuts": [
-              "main",
-              "Project Shortcuts @__finality__ \u00b7 Curated"
+              "directory",
+              "Project Shortcuts Filter chats by project and by what your agents are doing. @__finality__"
             ],
             "/t3-curated/sidebar-profiles": [
-              "main",
-              "Sidebar Profiles @MrBye32 \u00b7 Curated"
+              "directory",
+              "Sidebar Profiles Switch between groups of projects in the sidebar. @MrBye32 \u00b7 Curated"
             ],
-            "/t3-curated/t3-ui": ["main", "T3 UI @rayel_zz \u00b7 Curated"],
+            "/t3-curated/t3-ui": [
+              "directory",
+              "T3 UI Switch projects from a Dock and keep files, Git and chats together. @rayel_zz \u00b7 Cura"
+            ],
             "/t3-curated/vim-mode": [
-              "main",
-              "Vim Mode @leojeon_ \u00b7 Curated"
+              "directory",
+              "Vim Mode Edit prompts and navigate T3 Code with Vim keys. @leojeon_ \u00b7 Curated"
             ],
             "/privacy": ["footer", "Privacy"]
           },
           "similarity": {
-            "/404-nan/dot-moon": 46,
-            "/bhekanik/sorted-reply": 48,
-            "/decocereus/blood-code": 73,
-            "/decocereus/focus": 65,
-            "/docs": 79,
-            "/docs/cli": 58,
-            "/docs/publishing": 65,
-            "/docs/registries": 63,
-            "/docs/schemas": 76,
-            "/docs/updates": 73,
-            "/mba380/vi3code": 61,
-            "/submit": 66,
-            "/t3-curated/aperture": 58,
-            "/t3-curated/bot2bot-inbox": 59,
-            "/t3-curated/g3code": 43,
+            "/404-nan/dot-moon": 37,
+            "/bhekanik/sorted-reply": 51,
+            "/decocereus/blood-code": 76,
+            "/decocereus/focus": 63,
+            "/docs": 77,
+            "/docs/cli": 67,
+            "/docs/compare": 73,
+            "/docs/publishing": 68,
+            "/docs/registries": 57,
+            "/docs/schemas": 77,
+            "/docs/updates": 71,
+            "/mba380/vi3code": 60,
+            "/submit": 55,
+            "/t3-curated/aperture": 59,
+            "/t3-curated/bot2bot-inbox": 67,
+            "/t3-curated/g3code": 46,
             "/t3-curated/pinned-messages": 48,
-            "/t3-curated/project-shortcuts": 64,
-            "/t3-curated/sidebar-profiles": 48,
-            "/t3-curated/t3-ui": 50,
-            "/t3-curated/vim-mode": 70,
-            "/tzachbon/agent-map": 50,
-            "/tzachbon/voice-call": 52
+            "/t3-curated/project-shortcuts": 62,
+            "/t3-curated/sidebar-profiles": 53,
+            "/t3-curated/t3-ui": 54,
+            "/t3-curated/vim-mode": 68,
+            "/tzachbon/agent-map": 49,
+            "/tzachbon/voice-call": 56
           }
         },
         {
@@ -175,17 +183,19 @@
           "noindex": false,
           "links": {
             "/": ["main", "Directory"],
-            "/docs": ["main", "Connect T3 Code"],
+            "/docs": ["main", "connect the active folder in T3 Code"],
             "/submit": ["nav", "Submit"],
+            "/tzachbon/agent-map": ["main", "Agent Map"],
             "/privacy": ["footer", "Privacy"]
           },
           "similarity": {
-            "/": 46,
+            "/": 37,
             "/bhekanik/sorted-reply": 39,
             "/decocereus/blood-code": 38,
             "/decocereus/focus": 30,
             "/docs": 38,
             "/docs/cli": 36,
+            "/docs/compare": 37,
             "/docs/publishing": 45,
             "/docs/registries": 35,
             "/docs/schemas": 42,
@@ -216,17 +226,19 @@
           "noindex": false,
           "links": {
             "/": ["main", "Directory"],
-            "/docs": ["main", "Connect T3 Code"],
+            "/docs": ["main", "connect the active folder in T3 Code"],
             "/submit": ["nav", "Submit"],
+            "/decocereus/focus": ["main", "Focus"],
             "/privacy": ["footer", "Privacy"]
           },
           "similarity": {
-            "/": 48,
+            "/": 51,
             "/404-nan/dot-moon": 39,
             "/decocereus/blood-code": 44,
             "/decocereus/focus": 55,
             "/docs": 42,
             "/docs/cli": 58,
+            "/docs/compare": 50,
             "/docs/publishing": 39,
             "/docs/registries": 34,
             "/docs/schemas": 55,
@@ -246,7 +258,7 @@
           }
         },
         {
-          "topics": [],
+          "topics": ["Frontend setup options"],
           "path": "/decocereus/blood-code",
           "title": "Blood Code for T3 Code (@decocereus/blood-code)",
           "code": 200,
@@ -257,17 +269,18 @@
           "noindex": false,
           "links": {
             "/": ["main", "Directory"],
-            "/docs": ["main", "Connect T3 Code"],
+            "/docs": ["main", "connect the active folder in T3 Code"],
             "/submit": ["nav", "Submit"],
             "/privacy": ["footer", "Privacy"]
           },
           "similarity": {
-            "/": 73,
+            "/": 76,
             "/404-nan/dot-moon": 38,
             "/bhekanik/sorted-reply": 44,
             "/decocereus/focus": 58,
             "/docs": 69,
             "/docs/cli": 55,
+            "/docs/compare": 73,
             "/docs/publishing": 65,
             "/docs/registries": 58,
             "/docs/schemas": 68,
@@ -298,17 +311,19 @@
           "noindex": false,
           "links": {
             "/": ["main", "Directory"],
-            "/docs": ["main", "Connect T3 Code"],
+            "/docs": ["main", "connect the active folder in T3 Code"],
             "/submit": ["nav", "Submit"],
+            "/bhekanik/sorted-reply": ["main", "Sorted Reply"],
             "/privacy": ["footer", "Privacy"]
           },
           "similarity": {
-            "/": 65,
+            "/": 63,
             "/404-nan/dot-moon": 30,
             "/bhekanik/sorted-reply": 55,
             "/decocereus/blood-code": 58,
             "/docs": 57,
             "/docs/cli": 54,
+            "/docs/compare": 63,
             "/docs/publishing": 52,
             "/docs/registries": 43,
             "/docs/schemas": 63,
@@ -340,7 +355,8 @@
           "links": {
             "/": ["body", "frontend link"],
             "/submit": ["nav", "Submit"],
-            "/docs/updates": ["nav", "Updates & recovery"],
+            "/docs/compare": ["nav", "Compare frontends"],
+            "/docs/updates": ["body", "switch back to the built-in interface"],
             "/docs/cli": ["nav", "CLI reference"],
             "/docs/registries": ["nav", "Private registries"],
             "/docs/publishing": ["nav", "Publishing"],
@@ -348,12 +364,13 @@
             "/privacy": ["footer", "Privacy"]
           },
           "similarity": {
-            "/": 79,
+            "/": 77,
             "/404-nan/dot-moon": 38,
             "/bhekanik/sorted-reply": 42,
             "/decocereus/blood-code": 69,
             "/decocereus/focus": 57,
             "/docs/cli": 53,
+            "/docs/compare": 67,
             "/docs/publishing": 66,
             "/docs/registries": 56,
             "/docs/schemas": 67,
@@ -386,6 +403,7 @@
             "/": ["nav", "t3extensions"],
             "/docs": ["nav", "Installation"],
             "/submit": ["nav", "Submit"],
+            "/docs/compare": ["nav", "Compare frontends"],
             "/docs/updates": ["nav", "Updates & recovery"],
             "/docs/registries": ["nav", "Private registries"],
             "/docs/publishing": ["body", "publishing guide"],
@@ -393,12 +411,13 @@
             "/privacy": ["footer", "Privacy"]
           },
           "similarity": {
-            "/": 58,
+            "/": 67,
             "/404-nan/dot-moon": 36,
             "/bhekanik/sorted-reply": 58,
             "/decocereus/blood-code": 55,
             "/decocereus/focus": 54,
             "/docs": 53,
+            "/docs/compare": 60,
             "/docs/publishing": 60,
             "/docs/registries": 51,
             "/docs/schemas": 64,
@@ -418,6 +437,61 @@
           }
         },
         {
+          "topics": ["Installing frontends", "Frontend setup options"],
+          "path": "/docs/compare",
+          "title": "Compare T3 Code custom frontends | t3extensions",
+          "code": 200,
+          "mapped": true,
+          "canonical": "https://t3extensions.com/docs/compare",
+          "description": "Compare T3 Code desktop frontends by task, from Blood Code and Focus to Agent Map and Dot Moon. Check setup, compatibility and how to switch back.",
+          "tier": 3,
+          "noindex": false,
+          "links": {
+            "/": ["nav", "t3extensions"],
+            "/docs": ["nav", "Installation"],
+            "/submit": ["nav", "Submit"],
+            "/docs/updates": ["nav", "Updates & recovery"],
+            "/docs/cli": ["nav", "CLI reference"],
+            "/docs/registries": ["nav", "Private registries"],
+            "/docs/publishing": ["nav", "Publishing"],
+            "/docs/schemas": ["nav", "Schemas"],
+            "/decocereus/blood-code": ["body", "Blood Code"],
+            "/decocereus/focus": ["body", "Focus"],
+            "/bhekanik/sorted-reply": ["body", "Sorted Reply"],
+            "/404-nan/dot-moon": ["body", "Dot Moon"],
+            "/tzachbon/agent-map": ["body", "Agent Map"],
+            "/t3-curated/sidebar-profiles": ["body", "Sidebar Profiles"],
+            "/mba380/vi3code": ["body", "vi3code"],
+            "/t3-curated/vim-mode": ["body", "Vim Mode"],
+            "/privacy": ["footer", "Privacy"]
+          },
+          "similarity": {
+            "/": 73,
+            "/404-nan/dot-moon": 37,
+            "/bhekanik/sorted-reply": 50,
+            "/decocereus/blood-code": 73,
+            "/decocereus/focus": 63,
+            "/docs": 67,
+            "/docs/cli": 60,
+            "/docs/publishing": 64,
+            "/docs/registries": 46,
+            "/docs/schemas": 67,
+            "/docs/updates": 62,
+            "/mba380/vi3code": 61,
+            "/submit": 43,
+            "/t3-curated/aperture": 49,
+            "/t3-curated/bot2bot-inbox": 59,
+            "/t3-curated/g3code": 41,
+            "/t3-curated/pinned-messages": 45,
+            "/t3-curated/project-shortcuts": 53,
+            "/t3-curated/sidebar-profiles": 43,
+            "/t3-curated/t3-ui": 52,
+            "/t3-curated/vim-mode": 66,
+            "/tzachbon/agent-map": 45,
+            "/tzachbon/voice-call": 45
+          }
+        },
+        {
           "topics": ["Publishing frontends"],
           "path": "/docs/publishing",
           "title": "Publish a T3 Code frontend on GitHub | t3extensions",
@@ -431,6 +505,7 @@
             "/": ["nav", "t3extensions"],
             "/docs": ["nav", "Installation"],
             "/submit": ["body", "namespace form"],
+            "/docs/compare": ["nav", "Compare frontends"],
             "/docs/updates": ["body", "check for updates"],
             "/docs/cli": ["nav", "CLI reference"],
             "/docs/registries": ["nav", "Private registries"],
@@ -438,13 +513,14 @@
             "/privacy": ["footer", "Privacy"]
           },
           "similarity": {
-            "/": 65,
+            "/": 68,
             "/404-nan/dot-moon": 45,
             "/bhekanik/sorted-reply": 39,
             "/decocereus/blood-code": 65,
             "/decocereus/focus": 52,
             "/docs": 66,
             "/docs/cli": 60,
+            "/docs/compare": 64,
             "/docs/registries": 55,
             "/docs/schemas": 70,
             "/docs/updates": 64,
@@ -476,6 +552,7 @@
             "/": ["nav", "t3extensions"],
             "/docs": ["nav", "Installation"],
             "/submit": ["nav", "Submit"],
+            "/docs/compare": ["nav", "Compare frontends"],
             "/docs/updates": ["nav", "Updates & recovery"],
             "/docs/cli": ["nav", "CLI reference"],
             "/docs/publishing": ["nav", "Publishing"],
@@ -483,13 +560,14 @@
             "/privacy": ["footer", "Privacy"]
           },
           "similarity": {
-            "/": 63,
+            "/": 57,
             "/404-nan/dot-moon": 35,
             "/bhekanik/sorted-reply": 34,
             "/decocereus/blood-code": 58,
             "/decocereus/focus": 43,
             "/docs": 56,
             "/docs/cli": 51,
+            "/docs/compare": 46,
             "/docs/publishing": 55,
             "/docs/schemas": 51,
             "/docs/updates": 59,
@@ -521,6 +599,7 @@
             "/": ["nav", "t3extensions"],
             "/docs": ["nav", "Installation"],
             "/submit": ["nav", "Submit"],
+            "/docs/compare": ["nav", "Compare frontends"],
             "/docs/updates": ["nav", "Updates & recovery"],
             "/docs/cli": ["nav", "CLI reference"],
             "/docs/registries": ["nav", "Private registries"],
@@ -528,13 +607,14 @@
             "/privacy": ["footer", "Privacy"]
           },
           "similarity": {
-            "/": 76,
+            "/": 77,
             "/404-nan/dot-moon": 42,
             "/bhekanik/sorted-reply": 55,
             "/decocereus/blood-code": 68,
             "/decocereus/focus": 63,
             "/docs": 67,
             "/docs/cli": 64,
+            "/docs/compare": 67,
             "/docs/publishing": 70,
             "/docs/registries": 51,
             "/docs/updates": 57,
@@ -564,8 +644,9 @@
           "noindex": false,
           "links": {
             "/": ["nav", "t3extensions"],
-            "/docs": ["nav", "Installation"],
+            "/docs": ["body", "install another frontend"],
             "/submit": ["nav", "Submit"],
+            "/docs/compare": ["nav", "Compare frontends"],
             "/docs/cli": ["nav", "CLI reference"],
             "/docs/registries": ["nav", "Private registries"],
             "/docs/publishing": ["nav", "Publishing"],
@@ -573,13 +654,14 @@
             "/privacy": ["footer", "Privacy"]
           },
           "similarity": {
-            "/": 73,
+            "/": 71,
             "/404-nan/dot-moon": 35,
             "/bhekanik/sorted-reply": 45,
             "/decocereus/blood-code": 60,
             "/decocereus/focus": 54,
             "/docs": 77,
             "/docs/cli": 52,
+            "/docs/compare": 62,
             "/docs/publishing": 64,
             "/docs/registries": 59,
             "/docs/schemas": 57,
@@ -609,18 +691,20 @@
           "noindex": false,
           "links": {
             "/": ["main", "Directory"],
-            "/docs": ["main", "Connect T3 Code"],
+            "/docs": ["main", "connect the active folder in T3 Code"],
             "/submit": ["nav", "Submit"],
+            "/t3-curated/vim-mode": ["main", "Vim Mode"],
             "/privacy": ["footer", "Privacy"]
           },
           "similarity": {
-            "/": 61,
+            "/": 60,
             "/404-nan/dot-moon": 28,
             "/bhekanik/sorted-reply": 37,
             "/decocereus/blood-code": 63,
             "/decocereus/focus": 58,
             "/docs": 49,
             "/docs/cli": 51,
+            "/docs/compare": 61,
             "/docs/publishing": 45,
             "/docs/registries": 37,
             "/docs/schemas": 50,
@@ -654,13 +738,14 @@
             "/submit": ["nav", "Submit"]
           },
           "similarity": {
-            "/": 56,
+            "/": 72,
             "/404-nan/dot-moon": 36,
             "/bhekanik/sorted-reply": 59,
             "/decocereus/blood-code": 48,
             "/decocereus/focus": 56,
             "/docs": 56,
             "/docs/cli": 71,
+            "/docs/compare": 58,
             "/docs/publishing": 52,
             "/docs/registries": 35,
             "/docs/schemas": 72,
@@ -697,13 +782,14 @@
             "/privacy": ["footer", "Privacy"]
           },
           "similarity": {
-            "/": 66,
+            "/": 55,
             "/404-nan/dot-moon": 48,
             "/bhekanik/sorted-reply": 43,
             "/decocereus/blood-code": 58,
             "/decocereus/focus": 51,
             "/docs": 52,
             "/docs/cli": 50,
+            "/docs/compare": 43,
             "/docs/publishing": 57,
             "/docs/registries": 64,
             "/docs/schemas": 59,
@@ -738,13 +824,14 @@
             "/privacy": ["footer", "Privacy"]
           },
           "similarity": {
-            "/": 58,
+            "/": 59,
             "/404-nan/dot-moon": 41,
             "/bhekanik/sorted-reply": 55,
             "/decocereus/blood-code": 53,
             "/decocereus/focus": 47,
             "/docs": 47,
             "/docs/cli": 54,
+            "/docs/compare": 49,
             "/docs/publishing": 55,
             "/docs/registries": 43,
             "/docs/schemas": 52,
@@ -779,13 +866,14 @@
             "/privacy": ["footer", "Privacy"]
           },
           "similarity": {
-            "/": 59,
+            "/": 67,
             "/404-nan/dot-moon": 45,
             "/bhekanik/sorted-reply": 49,
             "/decocereus/blood-code": 59,
             "/decocereus/focus": 49,
             "/docs": 53,
             "/docs/cli": 62,
+            "/docs/compare": 59,
             "/docs/publishing": 62,
             "/docs/registries": 49,
             "/docs/schemas": 55,
@@ -815,18 +903,19 @@
           "noindex": false,
           "links": {
             "/": ["main", "Directory"],
-            "/docs": ["main", "Connect T3 Code"],
+            "/docs": ["main", "connect the active folder in T3 Code"],
             "/submit": ["nav", "Submit"],
             "/privacy": ["footer", "Privacy"]
           },
           "similarity": {
-            "/": 43,
+            "/": 46,
             "/404-nan/dot-moon": 42,
             "/bhekanik/sorted-reply": 35,
             "/decocereus/blood-code": 37,
             "/decocereus/focus": 25,
             "/docs": 24,
             "/docs/cli": 41,
+            "/docs/compare": 41,
             "/docs/publishing": 45,
             "/docs/registries": 24,
             "/docs/schemas": 50,
@@ -868,6 +957,7 @@
             "/decocereus/focus": 40,
             "/docs": 37,
             "/docs/cli": 46,
+            "/docs/compare": 45,
             "/docs/publishing": 37,
             "/docs/registries": 35,
             "/docs/schemas": 34,
@@ -899,16 +989,18 @@
             "/": ["main", "Directory"],
             "/docs": ["nav", "Docs"],
             "/submit": ["nav", "Submit"],
+            "/t3-curated/sidebar-profiles": ["main", "Sidebar Profiles"],
             "/privacy": ["footer", "Privacy"]
           },
           "similarity": {
-            "/": 64,
+            "/": 62,
             "/404-nan/dot-moon": 48,
             "/bhekanik/sorted-reply": 43,
             "/decocereus/blood-code": 48,
             "/decocereus/focus": 39,
             "/docs": 50,
             "/docs/cli": 54,
+            "/docs/compare": 53,
             "/docs/publishing": 49,
             "/docs/registries": 47,
             "/docs/schemas": 56,
@@ -938,18 +1030,20 @@
           "noindex": false,
           "links": {
             "/": ["main", "Directory"],
-            "/docs": ["main", "Connect T3 Code"],
+            "/docs": ["main", "connect the active folder in T3 Code"],
             "/submit": ["nav", "Submit"],
+            "/t3-curated/project-shortcuts": ["main", "Project Shortcuts"],
             "/privacy": ["footer", "Privacy"]
           },
           "similarity": {
-            "/": 48,
+            "/": 53,
             "/404-nan/dot-moon": 29,
             "/bhekanik/sorted-reply": 45,
             "/decocereus/blood-code": 38,
             "/decocereus/focus": 45,
             "/docs": 42,
             "/docs/cli": 45,
+            "/docs/compare": 43,
             "/docs/publishing": 37,
             "/docs/registries": 32,
             "/docs/schemas": 58,
@@ -984,13 +1078,14 @@
             "/privacy": ["footer", "Privacy"]
           },
           "similarity": {
-            "/": 50,
+            "/": 54,
             "/404-nan/dot-moon": 39,
             "/bhekanik/sorted-reply": 36,
             "/decocereus/blood-code": 39,
             "/decocereus/focus": 36,
             "/docs": 42,
             "/docs/cli": 61,
+            "/docs/compare": 52,
             "/docs/publishing": 54,
             "/docs/registries": 37,
             "/docs/schemas": 50,
@@ -1022,16 +1117,18 @@
             "/": ["main", "Directory"],
             "/docs": ["nav", "Docs"],
             "/submit": ["nav", "Submit"],
+            "/mba380/vi3code": ["main", "vi3code"],
             "/privacy": ["footer", "Privacy"]
           },
           "similarity": {
-            "/": 70,
+            "/": 68,
             "/404-nan/dot-moon": 35,
             "/bhekanik/sorted-reply": 43,
             "/decocereus/blood-code": 54,
             "/decocereus/focus": 57,
             "/docs": 70,
             "/docs/cli": 50,
+            "/docs/compare": 66,
             "/docs/publishing": 61,
             "/docs/registries": 43,
             "/docs/schemas": 62,
@@ -1061,18 +1158,20 @@
           "noindex": false,
           "links": {
             "/": ["main", "Directory"],
-            "/docs": ["main", "Connect T3 Code"],
+            "/docs": ["main", "connect the active folder in T3 Code"],
             "/submit": ["nav", "Submit"],
+            "/404-nan/dot-moon": ["main", "Dot Moon"],
             "/privacy": ["footer", "Privacy"]
           },
           "similarity": {
-            "/": 50,
+            "/": 49,
             "/404-nan/dot-moon": 56,
             "/bhekanik/sorted-reply": 36,
             "/decocereus/blood-code": 43,
             "/decocereus/focus": 35,
             "/docs": 49,
             "/docs/cli": 42,
+            "/docs/compare": 45,
             "/docs/publishing": 51,
             "/docs/registries": 32,
             "/docs/schemas": 59,
@@ -1102,18 +1201,19 @@
           "noindex": false,
           "links": {
             "/": ["main", "Directory"],
-            "/docs": ["main", "Connect T3 Code"],
+            "/docs": ["main", "connect the active folder in T3 Code"],
             "/submit": ["nav", "Submit"],
             "/privacy": ["footer", "Privacy"]
           },
           "similarity": {
-            "/": 52,
+            "/": 56,
             "/404-nan/dot-moon": 48,
             "/bhekanik/sorted-reply": 37,
             "/decocereus/blood-code": 42,
             "/decocereus/focus": 32,
             "/docs": 43,
             "/docs/cli": 41,
+            "/docs/compare": 45,
             "/docs/publishing": 53,
             "/docs/registries": 38,
             "/docs/schemas": 37,
@@ -1132,7 +1232,7 @@
           }
         }
       ],
-      "sitemapSize": 24
+      "sitemapSize": 25
     },
     {
       "host": "agents.decocereus.com",
