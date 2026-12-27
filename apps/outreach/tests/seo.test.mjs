@@ -287,3 +287,26 @@ test("exclude site navigation and directory cards from editorial link warnings",
     assert.ok(!["header", "footer", "nav", "directory"].includes(link.area));
   }
 });
+test("prioritize the sitemap index when several URLs are unknown and no submission is listed", () => {
+  const site = { host: "t3extensions.com", pages: [], sitemapSize: 25 };
+  const reports = [
+    {
+      days: [],
+      health: {
+        inspections: ["/docs", "/compare"].map((path) => ({
+          path,
+          status: "URL is unknown to Google",
+          verdict: "NEUTRAL",
+        })),
+        maps: [],
+      },
+      host: site.host,
+      pages: [],
+      property: "sc-domain:t3extensions.com",
+      queries: [],
+    },
+  ];
+  const [item] = review({ dates: sampleDates, reports }, [site]).items;
+  assert.equal(item.path, "/sitemap-index.xml");
+  assert.ok(item.sitemaps.includes("sc-domain%3At3extensions.com"));
+});

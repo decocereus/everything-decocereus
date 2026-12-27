@@ -31,6 +31,11 @@ export function Fortnight({
               </a>
               <h3>{item.action}</h3>
               <p>{item.evidence}</p>
+              {!!item.sitemaps && (
+                <a href={item.sitemaps} rel="noreferrer" target="_blank">
+                  Open Google Sitemaps ↗
+                </a>
+              )}
             </div>
           </li>
         ))}
@@ -44,10 +49,11 @@ export function Fortnight({
       <details>
         <summary>How changes are prioritized</summary>
         <p>
-          Sitemap errors and homepage coverage come first, then weak
-          click-through rates, other coverage issues, rankings within reach,
-          missing submissions and contextual links. Queries within a group are
-          sorted by impressions. Only one action per URL appears.
+          Sitemap errors, multiple unknown URLs without a reported sitemap and
+          homepage coverage come first, then weak click-through rates, other
+          coverage issues, rankings within reach, missing submissions and
+          contextual links. Queries within a group are sorted by impressions.
+          Only one action per URL appears.
         </p>
       </details>
     </section>

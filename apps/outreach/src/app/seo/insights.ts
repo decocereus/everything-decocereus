@@ -81,10 +81,42 @@ interface Recommendation {
   host: string;
   path: string;
   priority: number;
+  sitemaps?: string;
 }
 function countLabel(count: number, label: string) {
   return `${count} ${label}${count === 1 ? "" : "s"}`;
 }
+function missingSubmission(
+  site: Site,
+  report: Report
+): Recommendation | undefined {
+  const { health, property } = report;
+  if (
+    !(health && property) ||
+    health.error ||
+    health.maps.length ||
+    !site.sitemapSize
+  ) {
+    return;
+  }
+  const unknown = health.inspections.filter(
+    (p) => p.status === "URL is unknown to Google"
+  ).length;
+  const path =
+    site.host === "t3extensions.com" ? "/sitemap-index.xml" : "/sitemap.xml";
+  const evidence = unknown
+    ? `Google doesn’t recognize ${unknown} of ${site.sitemapSize} URLs in the crawl. Check the sitemap and submit it if missing.`
+    : `The crawl found ${countLabel(site.sitemapSize, "URL")}. Search Console lists no submitted sitemap for this host.`;
+  return {
+    action: "Check sitemap submission",
+    evidence,
+    host: site.host,
+    path,
+    priority: unknown > 1 ? 98 : 65,
+    sitemaps: `https://search.google.com/search-console/sitemaps?resource_id=${encodeURIComponent(property)}`,
+  };
+}
+
 function diagnostics(site: Site, report: Report): Recommendation[] {
   const { host } = site;
   const items: Recommendation[] = [];
@@ -103,20 +135,18 @@ function diagnostics(site: Site, report: Report): Recommendation[] {
       });
     }
   }
-  if (!(health.error || health.maps.length) && site.sitemapSize) {
-    items.push({
-      action: "Check sitemap submission",
-      evidence: `The crawl found ${countLabel(site.sitemapSize, "URL")}. Search Console lists no submitted sitemap for this host.`,
-      host,
-      path: "/sitemap.xml",
-      priority: 65,
-    });
+  const submission = missingSubmission(site, report);
+  if (submission) {
+    items.push(submission);
   }
   const excluded = health.inspections.filter(
     (p) => p.verdict === "FAIL" || p.verdict === "NEUTRAL"
   );
   if (excluded.length) {
-    const first = excluded.find((p) => p.path === "/") ?? excluded[0];
+    const first =
+      excluded.find((p) => p.path === "/") ??
+      excluded.find((p) => p.verdict === "FAIL") ??
+      excluded[0];
     items.push({
       action: "Inspect page coverage",
       evidence: `${countLabel(excluded.length, "URL")} flagged by Google. ${first.path} · ${first.status}. Check whether exclusion is intentional.`,
