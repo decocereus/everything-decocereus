@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
-import { Mark } from "@/components/ui/icons.tsx";
+import { Icon, Mark } from "@/components/ui/icons.tsx";
 import { Select } from "@/components/ui/select.tsx";
 import { Tab, Tabs, TabsList, TabsPanel } from "@/components/ui/tabs.tsx";
 import { compare, period, queryRows } from "./insights.ts";
@@ -14,19 +14,16 @@ import {
   type Site,
   summarize,
 } from "./model.ts";
-import { Clusters, Fortnight, HealthPanel } from "./panels.tsx";
+import { Overview, TrafficSummary } from "./overview.tsx";
+import { Clusters, HealthPanel } from "./panels.tsx";
 import { SearchConsole } from "./search-console.tsx";
+import { readableTitle, shortDate } from "./visibility.ts";
 import "./seo.css";
 
 import type { SearchData as Data, Report } from "./search.ts";
 
 const fmt = (n: number) => n.toLocaleString("en-US");
-const date = (iso: string) =>
-  new Date(iso).toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "short",
-    timeZone: "UTC",
-  });
+const date = shortDate;
 const metrics = [
   ["clicks", "Clicks"],
   ["impressions", "Impressions"],
@@ -114,7 +111,7 @@ function Trend({
           >
             {label}
             <strong>{format(key, sums[key])}</strong>
-            <small>{delta(key, change?.[key])}</small>
+            {!!change && <small>{delta(key, change[key])}</small>}
           </button>
         ))}
       </div>
@@ -163,8 +160,12 @@ function Trend({
 function Numbers({ values }: { values?: ReturnType<typeof summarize> }) {
   return (
     <>
-      {metrics.map(([key]) => (
-        <td key={key}>{values ? format(key, values[key]) : "—"}</td>
+      {metrics.map(([key, label]) => (
+        <td data-label={label} key={key}>
+          {values && (key !== "ctr" || values.impressions > 0)
+            ? format(key, values[key])
+            : "—"}
+        </td>
       ))}
     </>
   );
@@ -182,53 +183,31 @@ interface Selection {
   reports: Report[];
   sites: Site[];
 }
-function Products({
-  sites,
-  reports,
-  choose,
-}: Selection & { choose: (s: string) => void }) {
-  const selectSite = useCallback(
-    (e: React.MouseEvent<HTMLButtonElement>) => choose(e.currentTarget.value),
-    [choose]
-  );
+function SiteTraffic({ sites, reports }: Selection) {
   return (
-    <div className="seo-table products">
+    <div className="seo-table responsive">
       <table>
         <thead>
           <tr>
-            <th>Product</th>
+            <th>Site</th>
             <Headings />
-            <th>Sitemap URLs</th>
-            <th>Property</th>
           </tr>
         </thead>
         <tbody>
-          {sites.map((s) => {
-            const report = reports.find((r) => r.host === s.host);
+          {sites.map((site) => {
+            const report = reports.find((r) => r.host === site.host);
+            const rows = report?.days ?? [];
             return (
-              <tr key={s.host}>
+              <tr key={site.host}>
                 <td>
-                  <button
-                    className="product"
-                    onClick={selectSite}
-                    type="button"
-                    value={s.host}
-                  >
-                    {s.name} ↗
-                  </button>
-                  <small>{s.host}</small>
-                  <small className="mobile-status">{report?.status}</small>
+                  {site.name}
+                  <small>
+                    {rows.length
+                      ? `${rows.length} ${rows.length === 1 ? "day" : "days"} reported`
+                      : report?.status}
+                  </small>
                 </td>
-                <Numbers
-                  values={
-                    report?.days.length ? summarize(report.days) : undefined
-                  }
-                />
-                <td>{s.sitemapSize}</td>
-                <td>
-                  {report?.status}
-                  <small>{report?.property}</small>
-                </td>
+                <Numbers values={rows.length ? summarize(rows) : undefined} />
               </tr>
             );
           })}
@@ -278,7 +257,7 @@ function Pages({ sites, reports }: Selection) {
         type="search"
         value={filter}
       />
-      <div className="seo-table">
+      <div className="seo-table responsive">
         <table>
           <thead>
             <tr>
@@ -303,9 +282,11 @@ function Pages({ sites, reports }: Selection) {
                   <small>{p?.title}</small>
                 </td>
                 <Numbers values={totals} />
-                <td>{p?.tier || "—"}</td>
-                <td>{s.pages.filter((other) => other.links[path]).length}</td>
-                <td>
+                <td data-label="Tier">{p?.tier || "—"}</td>
+                <td data-label="Links in">
+                  {s.pages.filter((other) => other.links[path]).length}
+                </td>
+                <td data-label="HTML audit">
                   {p ? issues(s, p).join(" · ") || "Clear" : "Outside crawl"}
                 </td>
               </tr>
@@ -323,6 +304,18 @@ function Queries({ reports }: { reports: Report[] }) {
   const rows = all.filter(
     (r) => filter === "all" || (filter === "low" ? r.low : r.near)
   );
+  if (!all.length) {
+    return (
+      <div className="sparse">
+        <h3>No search terms reported</h3>
+        <p>
+          Once Google reports searches, you’ll see which pages people clicked
+          and which titles might need work. You can already check your landing
+          pages above.
+        </p>
+      </div>
+    );
+  }
   return (
     <>
       <div className="spread query-filter">
@@ -348,7 +341,7 @@ function Queries({ reports }: { reports: Report[] }) {
             : "No queries reported for this selection."}
         </p>
       ) : (
-        <div className="seo-table">
+        <div className="seo-table responsive">
           <table>
             <thead>
               <tr>
@@ -386,6 +379,89 @@ function Queries({ reports }: { reports: Report[] }) {
     </>
   );
 }
+function Traffic({
+  sites,
+  reports,
+  days,
+  previous,
+  prior,
+  host,
+  range,
+  setRange,
+  view,
+  setView,
+}: Selection & {
+  days: string[];
+  previous: Entry[];
+  prior: string[];
+  host: string;
+  range: string;
+  setRange: (v: string) => void;
+  view: string;
+  setView: (v: string) => void;
+}) {
+  const rows = reports.flatMap((r) => r.days);
+  const enough =
+    rows.some((r) => r.impressions > 0) &&
+    new Set(rows.map((r) => r.day)).size > 1;
+  return (
+    <section className="traffic">
+      <div className="spread scope-line">
+        <h2>How often do people find you?</h2>
+        <Select
+          ariaLabel="Period"
+          onValueChange={setRange}
+          options={ranges}
+          value={range}
+        />
+      </div>
+      {enough ? (
+        <Trend days={days} previous={previous} prior={prior} rows={rows} />
+      ) : (
+        <div className="sparse">
+          <TrafficSummary days={days} reports={reports} />
+          {rows.length > 0 && (
+            <p>
+              {summarize(rows).clicks} clicks from {summarize(rows).impressions}{" "}
+              impressions on the days Google reported.
+            </p>
+          )}
+        </div>
+      )}
+      <details className="explain">
+        <summary>How to read these numbers</summary>
+        <p>
+          Impressions count appearances in Google. Clicks count visits from
+          those results. CTR is the percentage of impressions that led to
+          clicks. A position closer to 1 means your result appeared higher.
+        </p>
+        <p>
+          Changes compare the preceding period of equal length. Missing days can
+          skew the comparison. CTR changes use percentage points.
+        </p>
+      </details>
+      <div className="spread scope-line">
+        <h3>Explore the data</h3>
+        <Select
+          ariaLabel="Traffic report"
+          onValueChange={setView}
+          options={[
+            { label: "Search terms", value: "queries" },
+            { label: "Landing pages", value: "pages" },
+            { label: "By site", value: "sites" },
+            { label: "Import CSV", value: "csv" },
+          ]}
+          value={view}
+        />
+      </div>
+      {view === "queries" && <Queries reports={reports} />}
+      {view === "sites" && <SiteTraffic reports={reports} sites={sites} />}
+      {view === "pages" && <Pages reports={reports} sites={sites} />}
+      {view === "csv" && <SearchConsole host={host} />}
+    </section>
+  );
+}
+
 function Links({ sites }: { sites: Site[] }) {
   const plans = sites.map((s) => ({ s, ...linkPlan(s) }));
   const suggested = plans.flatMap(({ s, suggested: links }) =>
@@ -396,47 +472,55 @@ function Links({ sites }: { sites: Site[] }) {
   );
   return (
     <div className="link-plan">
-      <Clusters sites={sites} />
-      <h2>{suggested.length} suggested links</h2>
-      <p>
-        Tier 1 is a primary destination, tier 2 a resource, tier 3 a supporting
-        page. Suggestions stay on the same site and point across or up. Scores
-        show cosine similarity × 100 between English page descriptions within a
-        shared topic. Review the fit before adding a link.
+      <h2>Where could a reader go next?</h2>
+      <p className="intro">
+        These pages cover the same task. Add a link only when it helps someone
+        take the next step.
       </p>
-      {suggested.length > 0 && (
-        <div className="seo-table">
-          <table>
-            <thead>
-              <tr>
-                <th>Source → target</th>
-                <th>Suggested anchor</th>
-                <th>Tiers</th>
-                <th>Similarity</th>
-              </tr>
-            </thead>
-            <tbody>
-              {suggested.map(({ from, to, score, anchor, topic, s }) => (
-                <tr key={s.host + from.path}>
-                  <td>
-                    <small>{s.name}</small>
-                    <a href={`https://${s.host}${from.path}`}>{from.path}</a> →{" "}
-                    <a href={`https://${s.host}${to.path}`}>{to.path}</a>
-                  </td>
-                  <td>
-                    {anchor}
-                    <small>{topic}</small>
-                  </td>
-                  <td>
-                    {from.tier} → {to.tier}
-                  </td>
-                  <td>{score}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+      <h3>{suggested.length} suggested links</h3>
+      {!!suggested.length && (
+        <div className="sheet-list">
+          {suggested.map(({ from, to, score, anchor, topic, s }) => (
+            <article className="link-row" key={s.host + from.path}>
+              <small>
+                {s.name} · {topic}
+              </small>
+              <p>
+                On{" "}
+                <a
+                  href={`https://${s.host}${from.path}`}
+                  rel="noreferrer"
+                  target="_blank"
+                >
+                  {readableTitle(from.title) || from.path}
+                </a>
+                , link to{" "}
+                <a
+                  href={`https://${s.host}${to.path}`}
+                  rel="noreferrer"
+                  target="_blank"
+                >
+                  {anchor}
+                </a>
+                .
+              </p>
+              <small>
+                Tier {from.tier} → {to.tier} · Similarity {score}/100
+              </small>
+            </article>
+          ))}
         </div>
       )}
+      <details>
+        <summary>How suggestions work</summary>
+        <p>
+          Tier 1 is a primary destination, tier 2 a resource, tier 3 a
+          supporting page. Links go across or up. Similarity measures how
+          closely the descriptions match within a topic, using cosine similarity
+          × 100.
+        </p>
+      </details>
+      <Clusters sites={sites} />
       <details>
         <summary>{review.length} downward links in content to review</summary>
         <p>
@@ -470,7 +554,8 @@ export function Dashboard({
 }) {
   const [host, setHost] = useState("all");
   const [range, setRange] = useState("28");
-  const [tab, setTab] = useState("products");
+  const [tab, setTab] = useState("overview");
+  const [view, setView] = useState("queries");
   const selected = sites.filter((s) => host === "all" || s.host === host);
   const router = useRouter();
   useEffect(() => {
@@ -482,122 +567,120 @@ export function Dashboard({
   const sources = data.reports.filter((r) => host === "all" || r.host === host);
   const reports = period(sources, days);
   const previous = period(sources, prior).flatMap((r) => r.days);
-  const rows = reports.flatMap((r) => r.days);
+
   const options = [
     { label: "All products", value: "all" },
     ...sites.map((s) => ({ label: s.name, value: s.host })),
   ];
-  const open = useCallback((value: string) => {
+  const open = useCallback((destination: string, value: string) => {
     setHost(value);
-    setTab("pages");
+    if (destination === "queries" || destination === "traffic") {
+      setView("queries");
+    }
+    setTab(destination === "queries" ? "traffic" : destination);
+    window.scrollTo({ top: 0 });
   }, []);
   return (
     <div className="seo">
       <header className="header">
         <div className="wrap spread">
           <Link className="brand" href="/">
-            <Mark /> Outreach
+            <Mark />
+            Outreach <span>/</span> SEO
           </Link>
-          <Link href="/">← Back to outreach</Link>
+          <a
+            className="search-source"
+            href="https://search.google.com/search-console"
+            rel="noreferrer"
+            target="_blank"
+          >
+            Search Console <Icon name="external" />
+          </a>
         </div>
       </header>
       <main className="wrap main">
         <div className="spread controls">
           <div>
-            <h1>Search performance</h1>
+            <h1>Google Search</h1>
             <p>
-              <a
-                href="https://search.google.com/search-console"
-                rel="noreferrer"
-                target="_blank"
-              >
-                Google Search Console ↗
-              </a>{" "}
               {data.at
-                ? "· Checked"
-                : `· ${reports[0]?.status ?? "Sync unavailable"}`}
-              {data.at.length > 0 &&
-                ` · ${date(data.at)} ${data.at.slice(11, 16)} UTC`}
+                ? `Checked ${date(data.at)} at ${data.at.slice(11, 16)} UTC`
+                : "Search Console unavailable"}
             </p>
           </div>
-          <div className="filters">
-            <Select
-              ariaLabel="Product"
-              onValueChange={setHost}
-              options={options}
-              value={host}
-            />
-            <Select
-              ariaLabel="Period"
-              onValueChange={setRange}
-              options={ranges}
-              value={range}
-            />
-          </div>
+          <Select
+            ariaLabel="Product"
+            onValueChange={setHost}
+            options={options}
+            value={host}
+          />
         </div>
-        {data.at.length > 0 ? (
-          <Trend days={days} previous={previous} prior={prior} rows={rows} />
-        ) : (
-          <section className="connect-note">
-            <h2>Search data is unavailable</h2>
-            <p>
-              {reports[0]?.status === "Google approval needed"
-                ? "Connect a Google account with read-only access to your properties."
-                : "Check the Google account and API access shown under Products."}{" "}
-              You can still review the crawl, link plan and CSV exports.
-            </p>
-          </section>
-        )}
         <Tabs onValueChange={setTab} value={tab}>
           <TabsList aria-label="SEO reports" className="reports">
-            {[
-              ["products", "Products"],
-              ["pages", "Pages"],
-              ["queries", "Queries"],
-              ["health", "Indexing"],
-              ["links", "Link plan"],
-              ["review", "Fortnightly"],
-              ["google", "CSV"],
-            ].map(([key, label]) => (
-              <Tab key={key} value={key}>
-                {label}
-              </Tab>
-            ))}
+            <Tab value="overview">
+              <Icon name="pipeline" />
+              Overview
+            </Tab>
+            <Tab value="traffic">
+              <Icon name="activity" />
+              Traffic
+            </Tab>
+            <Tab value="index">
+              <Icon name="search" />
+              Indexing
+            </Tab>
+            <Tab value="links">
+              <Icon name="link" />
+              Links
+            </Tab>
           </TabsList>
-          <TabsPanel value="products">
-            <Products choose={open} reports={reports} sites={selected} />
+          <TabsPanel value="overview">
+            <Overview
+              data={data}
+              days={days}
+              go={open}
+              reports={reports}
+              sites={selected}
+            />
           </TabsPanel>
-          <TabsPanel value="pages">
-            <Pages reports={reports} sites={selected} />
+          <TabsPanel value="traffic">
+            <Traffic
+              days={days}
+              host={host}
+              previous={previous}
+              prior={prior}
+              range={range}
+              reports={reports}
+              setRange={setRange}
+              setView={setView}
+              sites={selected}
+              view={view}
+            />
           </TabsPanel>
-          <TabsPanel value="health">
-            <HealthPanel reports={reports} sites={selected} />
-          </TabsPanel>
-          <TabsPanel value="review">
-            <Fortnight data={data} sites={selected} />
+          <TabsPanel value="index">
+            <HealthPanel key={host} reports={reports} sites={selected} />
           </TabsPanel>
           <TabsPanel value="links">
             <Links sites={selected} />
           </TabsPanel>
-          <TabsPanel value="queries">
-            <Queries reports={reports} />
-          </TabsPanel>
-          <TabsPanel value="google">
-            <SearchConsole host={host} />
-          </TabsPanel>
         </Tabs>
         <footer>
-          <p>
-            Final web results through {date(days.at(-1) ?? days[0])} · Pacific
-            time. Totals use page-level aggregation. Google omits some queries.
-            A dash means no reported data. Agents covers only its homepage.
-          </p>
-          <p>
-            HTML checked {date(checked)} ·{" "}
-            {selected.reduce((n, s) => n + s.pages.length, 0)} pages. Public
-            sitemaps and internal links on Blood Code and T3 Extensions,
-            homepage checks elsewhere. This crawl cannot confirm indexing.
-          </p>
+          <details>
+            <summary>Data sources and timing</summary>
+            <p>
+              Search Console · Final web results through{" "}
+              {date(days.at(-1) ?? days[0])} in Pacific time. Google omits some
+              queries. A dash means no reported data. Agents covers only its
+              homepage.
+            </p>
+            <p>
+              Website crawl · {date(checked)} ·{" "}
+              {selected.reduce((n, s) => n + s.pages.length, 0)} public pages.
+              We checked sitemaps and internal links for Blood Code and T3
+              Extensions, and homepages elsewhere. Google’s URL Inspection API
+              supplies indexing status.
+            </p>
+          </details>
         </footer>
       </main>
     </div>

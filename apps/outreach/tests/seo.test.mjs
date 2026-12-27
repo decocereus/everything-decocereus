@@ -310,3 +310,73 @@ test("prioritize the sitemap index when several URLs are unknown and no submissi
   assert.equal(item.path, "/sitemap-index.xml");
   assert.ok(item.sitemaps.includes("sc-domain%3At3extensions.com"));
 });
+
+import {
+  bySite,
+  indexMessage,
+  inspectionAdvice,
+  priority,
+  reportWindow,
+  visibility,
+} from "../src/app/seo/visibility.ts";
+
+const demoSite = {
+  host: "test.example",
+  name: "Examples",
+  pages: [
+    { links: { "/new": ["body", "New"] }, path: "/" },
+    { links: {}, path: "/new" },
+  ],
+  sitemapSize: 2,
+};
+const reportForTest = {
+  days: [],
+  health: {
+    inspections: [
+      { path: "/", verdict: "PASS" },
+      { path: "/new", status: "URL is unknown to Google", verdict: "NEUTRAL" },
+    ],
+    maps: [{ downloaded: "2026-12-27", errors: 0, pending: false }],
+  },
+  host: demoSite.host,
+  pages: [],
+  property: "sc-domain:test.example",
+  queries: [],
+};
+test("distinguish a processed sitemap from indexed pages and surface the incoming link", () => {
+  const [row] = bySite([demoSite], [reportForTest]);
+  assert.equal(row.coverage.indexed, 1);
+  assert.equal(row.coverage.review, 1);
+  assert.equal(inspectionAdvice(row, "/new").source.path, "/");
+  assert.ok(indexMessage(row).text.includes("Give Google time"));
+  const other = { ...row, site: { ...demoSite, pages: [] } };
+  assert.ok(indexMessage(other).text.includes("couldn’t find a link"));
+});
+test("do not equate unavailable inspection results with a page missing from Google", () => {
+  const result = visibility({
+    ...reportForTest,
+    health: { inspections: [{ path: "/", verdict: "UNKNOWN" }], maps: [] },
+  });
+  assert.equal(result.review, 0);
+  assert.equal(result.unavailable, 1);
+});
+test("prioritize an actual sitemap error over a query opportunity and keep sparse data separate", () => {
+  const reports = [{ ...reportForTest, queries: [sample("2026-12-24")] }];
+  assert.equal(priority(bySite([demoSite], reports)).kind, "query");
+  const error = {
+    ...reports[0],
+    health: { ...reports[0].health, maps: [{ errors: 1 }] },
+  };
+  assert.equal(priority(bySite([demoSite], [error])).kind, "index");
+  assert.equal(reportWindow(reports).count, 0);
+  assert.equal(
+    reportWindow([{ days: [sample("2026-12-24", 0, 0, 0)] }]).count,
+    1
+  );
+});
+test("a fully indexed site needs no missing sitemap reminder", () => {
+  const health = { inspections: [{ path: "/", verdict: "PASS" }], maps: [] };
+  const reports = [{ ...reportForTest, health }];
+  const site = { ...demoSite, pages: [] };
+  assert.equal(review({ dates: sampleDates, reports }, [site]).items.length, 0);
+});

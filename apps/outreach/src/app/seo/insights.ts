@@ -1,3 +1,4 @@
+import type { Inspection } from "./health.ts";
 import {
   type Entry,
   groupRows,
@@ -99,6 +100,12 @@ function missingSubmission(
   ) {
     return;
   }
+  if (
+    health.inspections.length &&
+    health.inspections.every((p) => p.verdict === "PASS")
+  ) {
+    return;
+  }
   const unknown = health.inspections.filter(
     (p) => p.status === "URL is unknown to Google"
   ).length;
@@ -139,23 +146,52 @@ function diagnostics(site: Site, report: Report): Recommendation[] {
   if (submission) {
     items.push(submission);
   }
-  const excluded = health.inspections.filter(
+  const coverage = coverageAction(host, health.inspections, !!submission);
+  if (coverage) {
+    items.push(coverage);
+  }
+  return items;
+}
+function coverageAction(
+  host: string,
+  inspections: Inspection[],
+  hasSubmissionAction: boolean
+): Recommendation | undefined {
+  const excluded = inspections.filter(
     (p) => p.verdict === "FAIL" || p.verdict === "NEUTRAL"
   );
-  if (excluded.length) {
-    const first =
-      excluded.find((p) => p.path === "/") ??
-      excluded.find((p) => p.verdict === "FAIL") ??
-      excluded[0];
-    items.push({
-      action: "Inspect page coverage",
-      evidence: `${countLabel(excluded.length, "URL")} flagged by Google. ${first.path} · ${first.status}. Check whether exclusion is intentional.`,
+  if (!excluded.length) {
+    return;
+  }
+  const first =
+    excluded.find((p) => p.verdict === "FAIL") ??
+    excluded.find((p) => p.status !== "URL is unknown to Google") ??
+    excluded.find((p) => p.path === "/") ??
+    excluded[0];
+  if (first.status !== "URL is unknown to Google") {
+    return {
+      action: "Check why Google excluded this page",
+      evidence: `${first.path} · ${first.status}. If the page should be public, check the indexing rules and the URL Google selected.`,
       host,
       path: first.path,
       priority: first.path === "/" ? 95 : 76,
-    });
+    };
   }
-  return items;
+  if (hasSubmissionAction) {
+    return;
+  }
+  const homepage = first.path === "/";
+  return {
+    action: homepage
+      ? "Should this homepage appear in search?"
+      : `Track discovery of ${countLabel(excluded.length, "page")}`,
+    evidence: homepage
+      ? "If this site is for internal use, leave it alone. If it should be public, link to it from a relevant indexed page."
+      : "Check Indexing next week. If these pages are still missing, inspect a priority URL in Search Console.",
+    host,
+    path: first.path,
+    priority: homepage ? 30 : 60,
+  };
 }
 
 // The first complete edition ends on 24 Dec 2026. Dates use the same Pacific calendar as Search Console.
