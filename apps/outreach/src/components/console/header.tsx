@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Icon, type IconName, Mark } from "@/components/ui/icons.tsx";
 import { Tab, TabsList } from "@/components/ui/tabs.tsx";
 import { timeWithSeconds } from "@/lib/time.ts";
@@ -90,6 +91,9 @@ export function Header({
             ))}
           </TabsList>
           <div className="header-actions">
+            <Link className="btn-quiet press" href="/seo" prefetch={false}>
+              SEO
+            </Link>
             <button
               aria-label="Add prospect"
               className="btn-quiet press header-add"

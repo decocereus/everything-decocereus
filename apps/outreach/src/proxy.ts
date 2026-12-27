@@ -1,7 +1,12 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { hasValidSession, SESSION_COOKIE } from "@/lib/auth.ts";
 
-const PUBLIC = new Set(["/login", "/api/auth/login", "/api/health"]);
+const PUBLIC = new Set([
+  "/login",
+  "/api/auth/login",
+  "/api/health",
+  "/api/seo/sync",
+]);
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -14,7 +19,9 @@ export function proxy(request: NextRequest) {
   if (pathname.startsWith("/api/")) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
-  return NextResponse.redirect(new URL("/login", request.url));
+  return NextResponse.redirect(
+    new URL(pathname === "/seo" ? "/login?next=seo" : "/login", request.url)
+  );
 }
 
 export const config = {

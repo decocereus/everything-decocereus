@@ -76,7 +76,11 @@ export function LoginForm() {
         return;
       }
       if (response.ok) {
-        window.location.replace("/");
+        window.location.replace(
+          new URLSearchParams(window.location.search).get("next") === "seo"
+            ? "/seo"
+            : "/"
+        );
         return;
       }
       if (response.status === 401) {
