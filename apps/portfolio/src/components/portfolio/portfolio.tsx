@@ -17,12 +17,12 @@ import { ContactMenu } from "./contact-menu.tsx";
 import { DeskScene } from "./desk-scene.tsx";
 import { DeskStrip } from "./desk-strip.tsx";
 import { GitHubContributionGraph } from "./github-contributions.tsx";
-import { ArrowIcon, Mark, SocialIcon } from "./icons.tsx";
+import { Header } from "./header.tsx";
+import { ArrowIcon, SocialIcon } from "./icons.tsx";
 import { InterestPopover } from "./interest-popover.tsx";
 import { LinkPreviewPopover } from "./link-preview-popover.tsx";
 import { MusicPlayerProvider } from "./music-player.tsx";
 import styles from "./portfolio.module.css";
-import { ThemeToggle } from "./theme-toggle.tsx";
 
 const DESK = readFileSync(join(process.cwd(), "src/assets/desk.svg"), "utf8");
 
@@ -54,30 +54,6 @@ function Bio({ paragraph }: { paragraph: Paragraph }) {
         <BioSegment key={`${paragraph.id}-${segment.text}`} segment={segment} />
       ))}
     </p>
-  );
-}
-
-function Header() {
-  return (
-    <header className={styles.header}>
-      <div className={styles.mast}>
-        <a aria-label="decocereus home" className={styles.brand} href="#start">
-          <Mark />
-          decocereus
-        </a>
-        <nav aria-label="Main" className={styles.nav}>
-          <a href="#desk">On my desk</a>
-          <a href="#work">Work</a>
-          <a href="#lore">Lore</a>
-        </nav>
-        <div className={styles.mastEnd}>
-          <ThemeToggle />
-          <a className={styles.touch} href="#contact">
-            {PORTFOLIO_CONTACT.cta.button}
-          </a>
-        </div>
-      </div>
-    </header>
   );
 }
 

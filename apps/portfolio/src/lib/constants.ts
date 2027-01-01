@@ -348,24 +348,24 @@ export const PORTFOLIO_CONTACT = {
 
 export const SKILLS = {
   description:
-    "Practical AI skills from Amartya Singh. Learn how to use Claude Privacy Check to inspect your local cache for traces of tracking requests.",
-  intro:
-    "A skill is a set of instructions you can reuse with your AI assistant. Pick a skill to install it and try an example.",
+    "Install AI skills by Amartya Singh for Claude Code, Codex, OpenCode and Antigravity.",
+  intro: "Free tools for Claude Code, Codex, OpenCode and Antigravity.",
   title: "AI skills",
 } as const;
 
 export const SKILL_GUIDES = [
   {
-    how: "Open a new session in the project where you installed the skill. Ask your agent to check only Claude Desktop’s existing cache and report counts.",
+    how: "Start a new chat in the project where you installed the skill.",
     intro:
-      "Look for traces of Sift tracking requests in Claude Desktop’s cache. The check runs locally and reports which fields were present without showing private titles or account IDs.",
+      "The check runs on your computer. It counts cached requests to Sift that included a chat title or account ID, without printing the titles or IDs.",
     name: "Claude Privacy Check",
     prompt:
-      "Use Claude Privacy Check to inspect only my existing Claude Desktop cache. Report counts and any gaps in coverage. Keep raw files on my device. Stop if the skill or cache is missing.",
-    requirements: "The check needs Python 3.9 or newer.",
+      "Use Claude Privacy Check on my Claude Desktop cache only. Show me counts and anything you couldn’t check. Keep the files on my computer and stop if the skill or cache is missing.",
+    requirements: "Requires Python 3.9 or newer.",
     slug: "claude-privacy-check",
-    summary: "Look for traces of tracking requests in Claude’s local cache.",
-    tip: "A cached URL alone can’t tell you whether a request arrived. An empty report means the check found no matching traces in the files it could read.",
+    summary:
+      "See if Claude Desktop cached tracking requests with your chat titles or account ID.",
+    tip: "A cached request doesn’t prove Sift received it. If the cache was cleared, older requests may be missing.",
   },
 ] as const;
 

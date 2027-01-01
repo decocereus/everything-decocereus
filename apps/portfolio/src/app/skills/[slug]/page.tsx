@@ -3,10 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SKILL_GUIDES, skillInstall } from "@/lib/constants.ts";
 import { SITE } from "@/lib/site.ts";
+import { CopyBlock } from "../copy-block.tsx";
 import { pageMetadata } from "../metadata.ts";
 import { SkillArrow } from "../skill-list.tsx";
 import styles from "../skills.module.css";
-import { CopyBlock, Install } from "./install.tsx";
+import { Install } from "./install.tsx";
 
 export function generateStaticParams() {
   return SKILL_GUIDES.map(({ slug }) => ({ slug }));

@@ -1,9 +1,13 @@
 .row {
   display: grid;
-  grid-template-columns: clamp(60px, 6.2vw, 84px) 1fr 28px;
+  grid-template-columns: clamp(60px, 6.2vw, 84px) 1fr auto;
   gap: clamp(21px, 2.4vw, 34px);
   align-items: center;
-  padding-block: clamp(25px, 2.6vw, 38px);
+  padding-block: clamp(25px, 2.6vw, 38px) 20px;
+}
+
+.list li {
+  padding-bottom: 32px;
 }
 
 .list li + li {
@@ -21,15 +25,24 @@
 }
 
 .row p {
-  max-width: 56ch;
+  max-width: 54ch;
   margin-top: 7px;
   font-size: clamp(16px, 1.35vw, 18px);
   line-height: 1.46;
   color: var(--muted);
 }
 
-.row svg {
+.open {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 520;
   color: var(--link);
+}
+
+.open svg {
+  width: 19px;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -53,6 +66,10 @@
     gap: clamp(10px, 3.6vw, 14px);
     align-items: start;
     padding: 24px 0;
+  }
+  .open {
+    gap: 0;
+    font-size: 0;
   }
   .row svg {
     width: 18px;

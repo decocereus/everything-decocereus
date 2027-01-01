@@ -9,6 +9,28 @@
   viewBox="-36 -158 303 245"
   xmlns="http://www.w3.org/2000/svg"
 >
+  <style>
+  @media (prefers-reduced-motion: no-preference) {
+    .tail {
+      transform-origin: 25px -10px;
+      animation: flick 5.6s ease-in-out infinite;
+    }
+    @keyframes flick {
+      0%,
+      70%,
+      100% {
+        transform: rotate(0);
+      }
+      78%,
+      92% {
+        transform: rotate(8deg);
+      }
+      85% {
+        transform: rotate(-3deg);
+      }
+    }
+  }
+  </style>
   <defs>
     <pattern height="5" id="dc-shade" patternUnits="userSpaceOnUse" width="5">
       <g fill="#111e53" stroke="none">
@@ -317,7 +339,7 @@
   <g transform="matrix(1.237 0.111 0 1.146 -21.039 41.831)">
     <g transform="translate(99 -86) scale(1.12)">
       <g transform="translate(2 -13)">
-        <g>
+        <g class="tail">
           <path
             d="M25 -10Q80-3 74-48Q69-69 56-54"
             fill="none"
