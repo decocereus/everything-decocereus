@@ -355,17 +355,17 @@ export const SKILLS = {
 
 export const SKILL_GUIDES = [
   {
-    how: "Start a new chat in the project where you installed the skill.",
+    how: "Start a new chat in the project where you installed the skill. To check an iPhone, export its App Privacy Report to your computer and ask the skill to scan just that file.",
     intro:
-      "The check runs on your computer. It counts cached requests to Sift that included a chat title or account ID, without printing the titles or IDs.",
+      "See whether cached Sift requests included a page title or account ID. The check runs locally on Claude Desktop and browser caches, including Ardia on Mac, and leaves titles and IDs out of the results.",
     name: "Claude Privacy Check",
     prompt:
       "Use Claude Privacy Check on my Claude Desktop cache only. Show me counts and anything you couldn’t check. Keep the files on my computer and stop if the skill or cache is missing.",
     requirements: "Requires Python 3.9 or newer.",
     slug: "claude-privacy-check",
     summary:
-      "See if Claude Desktop cached tracking requests with your chat titles or account ID.",
-    tip: "A cached request doesn’t prove Sift received it. If the cache was cleared, older requests may be missing.",
+      "Check Claude and browser caches for Sift requests, or scan an iPhone App Privacy Report.",
+    tip: "A cached request doesn’t prove Sift received it. The iPhone check counts contacts with s-cdn.anthropic.com, including a separate count for Safari, without showing what was sent.",
   },
 ] as const;
 
