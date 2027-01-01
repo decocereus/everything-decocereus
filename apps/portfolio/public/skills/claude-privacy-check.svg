@@ -1,0 +1,26 @@
+<svg
+  aria-hidden="true"
+  fill="#fff7df"
+  stroke="#111e53"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  stroke-width="2.65"
+  viewBox="0 0 80 80"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <g transform="rotate(-8 37 37)">
+    <path
+      d="M35 8Q47 17 62 17v17Q62 54 35 68Q9 55 9 34V17Q23 17 35 8Z"
+      fill="#a6c7ff"
+    />
+    <path
+      d="M35 16Q45 23 54 23v11Q54 48 35 59Q17 48 17 34V23Q27 23 35 16Z"
+      fill="#fffef6"
+    />
+    <path d="m25 35 7 7 12-15" fill="none" stroke-width="4" />
+  </g>
+  <path d="m54 55 6-6 13 13q4 4 0 8t-8-1Z" fill="#ff7738" />
+  <circle cx="48" cy="44" fill="#668cf3" r="16" />
+  <circle cx="48" cy="44" fill="#fff7df" r="11" />
+  <path d="m43 44 4-4m0 9 6-6" stroke="#668cf3" />
+</svg>

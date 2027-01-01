@@ -345,3 +345,25 @@ export const PORTFOLIO_CONTACT = {
   mailHref: "mailto:amartyasinghkings07@gmail.com",
   resumeHref: "/resume",
 } as const;
+
+export const SKILLS = {
+  description:
+    "Practical AI skills from Amartya Singh. Learn how to use Claude Privacy Check to inspect your local cache for traces of tracking requests.",
+  intro:
+    "A skill is a set of instructions you can reuse with your AI assistant. Here’s how I use mine.",
+  title: "AI skills",
+} as const;
+
+export const SKILL_GUIDES = [
+  {
+    how: "This check needs the Claude Privacy Check skill installed on your computer. Ask your local assistant to check only Claude Desktop’s existing cache. Keep the raw files on your device.",
+    intro:
+      "This skill checks files already on your computer for signs of requests to Sift. It reports what it found without printing private titles or account details.",
+    name: "Claude Privacy Check",
+    prompt:
+      "Use the installed Claude Privacy Check skill to check only my existing Claude Desktop cache. Report counts and tell me what you couldn’t check. Don’t print private data or upload files. If the skill isn’t installed, stop.",
+    slug: "claude-privacy-check",
+    summary: "Look for traces of tracking requests in Claude’s local cache.",
+    tip: "A cached URL alone can’t tell you whether a request arrived. An empty report means the check found no matching traces in the files it could read.",
+  },
+] as const;
