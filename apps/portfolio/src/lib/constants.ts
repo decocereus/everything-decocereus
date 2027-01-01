@@ -350,20 +350,30 @@ export const SKILLS = {
   description:
     "Practical AI skills from Amartya Singh. Learn how to use Claude Privacy Check to inspect your local cache for traces of tracking requests.",
   intro:
-    "A skill is a set of instructions you can reuse with your AI assistant. Here’s how I use mine.",
+    "A skill is a set of instructions you can reuse with your AI assistant. Pick a skill to install it and try an example.",
   title: "AI skills",
 } as const;
 
 export const SKILL_GUIDES = [
   {
-    how: "This check needs the Claude Privacy Check skill installed on your computer. Ask your local assistant to check only Claude Desktop’s existing cache. Keep the raw files on your device.",
+    how: "Open a new session in the project where you installed the skill. Ask your agent to check only Claude Desktop’s existing cache and report counts.",
     intro:
-      "This skill checks files already on your computer for signs of requests to Sift. It reports what it found without printing private titles or account details.",
+      "Look for traces of Sift tracking requests in Claude Desktop’s cache. The check runs locally and reports which fields were present without showing private titles or account IDs.",
     name: "Claude Privacy Check",
     prompt:
-      "Use the installed Claude Privacy Check skill to check only my existing Claude Desktop cache. Report counts and tell me what you couldn’t check. Don’t print private data or upload files. If the skill isn’t installed, stop.",
+      "Use Claude Privacy Check to inspect only my existing Claude Desktop cache. Report counts and any gaps in coverage. Keep raw files on my device. Stop if the skill or cache is missing.",
+    requirements: "The check needs Python 3.9 or newer.",
     slug: "claude-privacy-check",
     summary: "Look for traces of tracking requests in Claude’s local cache.",
     tip: "A cached URL alone can’t tell you whether a request arrived. An empty report means the check found no matching traces in the files it could read.",
   },
 ] as const;
+
+export function skillInstall(slug: string) {
+  const command = `npx skills@latest add decocereus.com --skill ${slug}`;
+  return {
+    agentPrompt: `Install the ${slug} skill for this project using \`${command}\`. Choose only your own agent. Review the files and confirm the skill is available. Stop after installation. Don’t run the skill yet.`,
+    command,
+    download: `/skills/${slug}.zip`,
+  };
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "description": "Check local Claude and browser caches for signs of Sift requests and report redacted results.",
+      "digest": "sha256:2aaddc27a39dfc0cd06beaaee6771b5c3ac6f2a817b1ff735c3ae80598cc95ac",
+      "name": "claude-privacy-check",
+      "type": "archive",
+      "url": "/skills/claude-privacy-check.zip"
+    }
+  ]
+}

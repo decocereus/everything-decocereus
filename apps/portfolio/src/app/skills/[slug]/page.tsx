@@ -1,12 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { SKILL_GUIDES } from "@/lib/constants.ts";
+import { SKILL_GUIDES, skillInstall } from "@/lib/constants.ts";
 import { SITE } from "@/lib/site.ts";
 import { pageMetadata } from "../metadata.ts";
 import { SkillArrow } from "../skill-list.tsx";
 import styles from "../skills.module.css";
-import { ExamplePrompt } from "./example-prompt.tsx";
+import { CopyBlock, Install } from "./install.tsx";
 
 export function generateStaticParams() {
   return SKILL_GUIDES.map(({ slug }) => ({ slug }));
@@ -53,11 +53,14 @@ export default async function Guide({ params }: PageProps<"/skills/[slug]">) {
         </div>
       </div>
       <div className={styles.guide}>
-        <h2>What it does</h2>
-        <p>{guide.intro}</p>
+        <p className={styles.introText}>{guide.intro}</p>
+        <Install
+          {...skillInstall(guide.slug)}
+          requirements={guide.requirements}
+        />
         <h2>How to use it</h2>
         <p>{guide.how}</p>
-        <ExamplePrompt key={guide.slug} prompt={guide.prompt} />
+        <CopyBlock label="Example prompt" text={guide.prompt} />
         <p className={styles.tip}>{guide.tip}</p>
       </div>
     </article>
